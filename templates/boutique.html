@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loading… | Jobseekers.ph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  :root {
+    --bg: #F9F7F4;
+    --surface: #ffffff;
+    --accent: #1A5F5F;
+    --accent-ink: #114545;
+    --accent-soft: #EAF1F0;
+    --ink: #2D2D2D;
+    --ink-muted: #6B6B6B;
+    --line: #E8E4DD;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 400; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  ::selection { background: var(--accent); color: #fff; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 1.5rem; max-width: 1120px; margin: 0 auto;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 800; color: var(--ink); font-size: 0.9375rem;
+  }
+  .brand i { color: var(--accent); }
+  .topbar-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent); color: #fff;
+    padding: 0.625rem 1.1rem; border-radius: 999px;
+    font-weight: 600; font-size: 0.8125rem;
+    transition: background 0.15s;
+  }
+  .topbar-cta:hover { background: var(--accent-ink); text-decoration: none; color: #fff; }
+
+  /* ---------- Section rhythm ---------- */
+  section { padding: 3.5rem 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .eyebrow {
+    display: inline-block; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 2.5rem 0 4.5rem; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.3fr 1fr;
+    gap: 3rem; align-items: center;
+  }
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 0.4rem 0.85rem; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+    margin-bottom: 1.25rem;
+  }
+  .hero-pill i { font-size: 0.7rem; }
+  .hero h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.05; margin: 0 0 1.25rem;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.0625rem; color: var(--ink-muted);
+    margin: 0 0 1.75rem; max-width: 52ch; line-height: 1.7;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 0.5rem; font-weight: 600; font-size: 0.9375rem;
+    padding: 0.85rem 1.4rem; border-radius: 0.6rem;
+    border: 1.5px solid transparent; cursor: pointer;
+    text-decoration: none; transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); text-decoration: none; color: #fff; }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); text-decoration: none; color: var(--ink); }
+  .hero-trust {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8125rem; color: var(--ink-muted);
+  }
+  .hero-trust i { color: var(--accent); }
+
+  .hero-portrait {
+    position: relative; aspect-ratio: 4 / 5;
+    border-radius: 1.25rem; overflow: hidden;
+    background: var(--accent-soft);
+    display: grid; place-items: center;
+    box-shadow: 0 30px 60px -40px rgba(26, 95, 95, 0.4);
+  }
+  .hero-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-portrait .initials {
+    font-size: 5.5rem; font-weight: 800; color: var(--accent);
+    letter-spacing: -0.03em;
+  }
+
+  /* ---------- Metric strip ---------- */
+  .metric-strip {
+    background: var(--ink); color: #fff;
+    border-radius: 1rem; padding: 2rem 2.25rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2rem; margin-top: 1rem;
+  }
+  .metric { display: flex; flex-direction: column; gap: 0.3rem; }
+  .metric-value {
+    font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;
+    color: #fff; line-height: 1;
+  }
+  .metric-value .accent-light { color: #7FC2C2; }
+  .metric-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #BFB9B0;
+  }
+
+  /* ---------- Section headers ---------- */
+  .section-head { margin-bottom: 2.5rem; max-width: 56ch; }
+  .section-head h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.15; margin: 0 0 0.75rem;
+  }
+  .section-head p { color: var(--ink-muted); font-size: 1rem; margin: 0; }
+
+  /* ---------- About ---------- */
+  .about-body {
+    font-size: 1.0625rem; color: var(--ink); line-height: 1.75;
+    max-width: 64ch; white-space: pre-line;
+  }
+
+  /* ---------- Services grid ---------- */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+  .service {
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 1.25rem 1.25rem 1.1rem; border-radius: 0.9rem;
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .service:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .service-dot {
+    flex-shrink: 0; width: 0.7rem; height: 0.7rem; border-radius: 50%;
+    background: var(--accent); margin-top: 0.45rem;
+  }
+  .service-label { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+
+  /* ---------- Principles (numbered) ---------- */
+  .principles {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+  .principle { border-top: 2px solid var(--accent); padding-top: 1.25rem; }
+  .principle-num {
+    font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.1em;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .principle h3 {
+    font-size: 1.1875rem; margin: 0 0 0.5rem; line-height: 1.3;
+  }
+  .principle p { color: var(--ink-muted); margin: 0; font-size: 0.9375rem; line-height: 1.65; }
+
+  /* ---------- Experience timeline ---------- */
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-item {
+    display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid var(--line);
+  }
+  .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .exp-period {
+    font-size: 0.8125rem; font-weight: 600; color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+  .exp-item h3 { font-size: 1.0625rem; margin: 0 0 0.25rem; }
+  .exp-company { font-size: 0.9375rem; color: var(--accent); font-weight: 600; margin: 0 0 0.6rem; }
+  .exp-desc { color: var(--ink-muted); font-size: 0.9375rem; margin: 0; line-height: 1.65; white-space: pre-line; }
+
+  /* ---------- Portfolio ---------- */
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  [data-portfolio-item] {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 0.9rem; overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  [data-portfolio-item]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 36px -24px rgba(45, 45, 45, 0.25);
+  }
+  [data-portfolio-img] {
+    margin: 0; aspect-ratio: 16 / 10;
+    background: var(--accent-soft); display: grid; place-items: center;
+    color: var(--accent); font-size: 1.75rem;
+  }
+  [data-portfolio-img] img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [data-portfolio-body] { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  [data-portfolio-body] h4 { font-size: 0.9375rem; margin: 0; }
+  [data-portfolio-meta] { font-size: 0.75rem; color: var(--ink-muted); }
+  [data-portfolio-desc] { font-size: 0.8125rem; color: var(--ink-muted); margin: 0; line-height: 1.6; }
+  [data-portfolio-skills] {
+    list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem;
+    padding: 0; margin: auto 0 0;
+  }
+  [data-portfolio-skills] li {
+    font-size: 0.6875rem; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); padding: 0.2rem 0.55rem; border-radius: 999px;
+  }
+  [data-portfolio-link] { font-size: 0.8125rem; font-weight: 600; }
+
+  /* ---------- Reviews ---------- */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  [data-review] {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 0.9rem; padding: 1.5rem;
+  }
+  [data-review] header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.9rem;
+  }
+  [data-review] [data-review-stars] { color: #D4A017; font-size: 0.875rem; }
+  [data-review] [data-review-body] {
+    color: var(--ink); font-size: 0.9375rem; line-height: 1.65;
+    margin: 0 0 1rem;
+  }
+  [data-review] [data-review-name] {
+    font-weight: 700; font-size: 0.875rem; color: var(--ink);
+  }
+  [data-review] [data-review-date] { font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.1rem; }
+
+  /* ---------- Two-column side panels ---------- */
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .panel h3 {
+    font-size: 1.125rem; margin: 0 0 1rem; padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .skills, .tools-list {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  [data-skill], [data-tool] {
+    background: var(--surface); border: 1px solid var(--line);
+    color: var(--ink); padding: 0.375rem 0.75rem;
+    border-radius: 0.4rem; font-size: 0.8125rem; font-weight: 500;
+  }
+  .langs { list-style: none; margin: 0; padding: 0; }
+  .langs li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.65rem 0; border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+  .langs li:first-child { border-top: none; padding-top: 0; }
+  .langs li span { color: var(--ink-muted); font-size: 0.8125rem; }
+  .prefs {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+  }
+  .prefs div strong {
+    display: block; color: var(--ink-muted); font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem;
+    font-weight: 700;
+  }
+
+  /* ---------- Education ---------- */
+  .edu-list { display: flex; flex-direction: column; gap: 1rem; }
+  [data-edu] {
+    padding-bottom: 1rem; border-bottom: 1px solid var(--line);
+  }
+  [data-edu]:last-child { border-bottom: none; padding-bottom: 0; }
+  [data-edu] h4 { font-size: 1rem; margin: 0 0 0.2rem; }
+  [data-degree] { font-size: 0.9375rem; color: var(--accent); margin: 0 0 0.1rem; }
+  [data-edu] [data-period] { font-size: 0.8125rem; color: var(--ink-muted); margin: 0; }
+
+  /* ---------- Final CTA ---------- */
+  .final-cta {
+    background: var(--ink); color: #fff;
+    border-radius: 1.25rem; padding: 3.5rem 3rem;
+    text-align: center;
+  }
+  .final-cta h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem); color: #fff;
+    margin: 0 0 0.75rem;
+  }
+  .final-cta p {
+    color: #BFB9B0; font-size: 1.0625rem; margin: 0 0 2rem;
+    max-width: 48ch; margin-left: auto; margin-right: auto;
+  }
+  .final-cta .btn-primary { background: #fff; color: var(--ink); border-color: #fff; }
+  .final-cta .btn-primary:hover { background: #F2EEE7; color: var(--ink); }
+
+  .footer-note {
+    text-align: center; color: var(--ink-muted); font-size: 0.8125rem;
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-portrait { max-width: 320px; margin: 0 auto; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .final-cta { padding: 2.5rem 1.5rem; }
+    section { padding: 2.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="/"><i class="fas fa-briefcase"></i> Jobseekers<span style="color: var(--accent);">.ph</span></a>
+  <a class="topbar-cta" href="#contact"><i class="fas fa-paper-plane"></i> Hire me</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-pill" id="h-pill"><i class="fas fa-circle"></i> <span id="h-pill-text">Available for projects</span></span>
+        <h1><span id="h-first">Loading</span><span class="accent">.</span><br /><span id="h-title">Your title here</span></h1>
+        <p class="hero-sub" id="h-sub"></p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" id="h-cta-primary" href="#contact"><i class="fas fa-paper-plane"></i> Send a message</a>
+          <a class="btn btn-ghost" href="#portfolio"><i class="fas fa-arrow-down"></i> See my work</a>
+        </div>
+        <div class="hero-trust" id="h-trust"></div>
+      </div>
+      <div class="hero-portrait" id="h-portrait">
+        <span class="initials" id="h-initials">—</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRIC STRIP -->
+<section id="s-metrics" style="border-top: none; padding-top: 0;">
+  <div class="wrap">
+    <div class="metric-strip" id="h-metrics"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="s-about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About</span>
+      <h2>A quick introduction.</h2>
+    </div>
+    <p class="about-body" id="h-about"></p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="s-services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What I do</span>
+      <h2>Services I offer.</h2>
+      <p>Pick a problem, I'll pick up the slack. Every engagement scoped around what actually moves the needle.</p>
+    </div>
+    <div class="services-grid" id="h-services"></div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section id="s-principles">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why clients choose me</span>
+      <h2>Three things I promise.</h2>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-num">01</div>
+        <h3>Measurable outcomes.</h3>
+        <p>You'll know exactly what I did and what it produced. Weekly notes, clear scorecards, no vague updates.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">02</div>
+        <h3>Operator mindset.</h3>
+        <p>I own the task from brief to shipped. You get back hours — not another todo list to manage.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">03</div>
+        <h3>Transparent workflow.</h3>
+        <p>Shared tools, shared doc trail, shared calendar. Nothing lives on my machine that you can't see.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="s-exp">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Experience</span>
+      <h2>Where I've worked.</h2>
+    </div>
+    <div class="exp-list" id="h-exp"></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="s-portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Selected projects.</h2>
+    </div>
+    <div class="portfolio-grid" id="h-portfolio"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="s-reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Reviews</span>
+      <h2>What clients say.</h2>
+    </div>
+    <div class="reviews-grid" id="h-reviews"></div>
+  </div>
+</section>
+
+<!-- STACK (skills + tools + languages + prefs) -->
+<section id="s-stack">
+  <div class="wrap">
+    <div class="two-col">
+      <div class="panel" id="p-skills">
+        <h3>Skills</h3>
+        <div class="skills" id="h-skills"></div>
+      </div>
+      <div class="panel" id="p-tools">
+        <h3>Tools</h3>
+        <div class="tools-list" id="h-tools"></div>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top: 2.5rem;">
+      <div class="panel" id="p-langs">
+        <h3>Languages</h3>
+        <ul class="langs" id="h-langs"></ul>
+      </div>
+      <div class="panel" id="p-prefs">
+        <h3>How I work</h3>
+        <div class="prefs" id="h-prefs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="s-edu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Education</span>
+      <h2>Where I studied.</h2>
+    </div>
+    <div class="edu-list" id="h-edu"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="border-top: none;">
+  <div class="wrap">
+    <div class="final-cta">
+      <h2>Let's work together.</h2>
+      <p>Tell me about the role, the goals, and your timeline. I reply within one business day.</p>
+      <a class="btn btn-primary" href="/messages?to=" id="h-contact-btn"><i class="fas fa-paper-plane"></i> Send a message</a>
+    </div>
+    <p class="footer-note">
+      Profile hosted on <a href="/">Jobseekers.ph</a> · Template: Boutique
+    </p>
+  </div>
+</section>
+
+<script src="/js/profile-template.js"></script>
+<script>
+JobseekersProfile.init({ render: function(v) {
+  var JP = JobseekersProfile;
+  var esc = JP.escapeHtml;
+
+  // Hero
+  document.getElementById('h-first').textContent = (v.firstName || v.name || 'Hi').split(' ')[0];
+  document.getElementById('h-title').textContent = v.title || 'Virtual Assistant';
+  var loc = [v.city, v.state].filter(Boolean).join(', ') || 'Philippines';
+  document.getElementById('h-sub').textContent = v.tagline || (
+    'I help clients from ' + loc + ' get more done — reliably, clearly, with a transparent workflow.'
+  );
+  // Pill text
+  var pillText = v.verified ? 'Verified Jobseekers.ph graduate' : 'Available for projects';
+  document.getElementById('h-pill-text').textContent = pillText;
+  // Trust row
+  var trustBits = [];
+  if (v.hireCount && v.hireCount > 0) trustBits.push('<i class="fas fa-handshake"></i> ' + v.hireCount + ' hire' + (v.hireCount === 1 ? '' : 's'));
+  if (v.reviews && v.reviews.count > 0 && v.reviews.average != null) {
+    trustBits.push('<i class="fas fa-star"></i> ' + v.reviews.average.toFixed(1) + ' / 5 (' + v.reviews.count + ' review' + (v.reviews.count === 1 ? '' : 's') + ')');
+  }
+  trustBits.push('<i class="fas fa-map-marker-alt"></i> ' + esc(loc));
+  document.getElementById('h-trust').innerHTML = trustBits.join('<span style="margin: 0 0.6rem; color: var(--line);">·</span>');
+
+  // Avatar
+  var portrait = document.getElementById('h-portrait');
+  var url = JP.avatarUrl(v);
+  if (url) {
+    portrait.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(v.name) + '" />';
+  } else {
+    document.getElementById('h-initials').textContent = JP.initials(v.name);
+  }
+
+  // Contact button → messages with this slug
+  var contactBtn = document.getElementById('h-contact-btn');
+  if (contactBtn) contactBtn.href = '/messages?as=client&to=' + encodeURIComponent(v.slug);
+
+  // Metric strip — pick whichever signals are real; hide the strip if none.
+  var metrics = [];
+  if (v.hireCount && v.hireCount > 0) {
+    metrics.push({ v: v.hireCount, label: 'Successful hires' });
+  }
+  if (v.reviews && v.reviews.count > 0 && v.reviews.average != null) {
+    metrics.push({ v: v.reviews.average.toFixed(1) + '<span class="accent-light">/5</span>', label: 'Avg. rating' });
+  }
+  if (v.years) {
+    metrics.push({ v: esc(v.years) + '<span class="accent-light">+ yrs</span>', label: 'Experience' });
+  }
+  if (v.preferences && v.preferences.responseTime) {
+    metrics.push({ v: esc(v.preferences.responseTime), label: 'Response time' });
+  }
+  if (metrics.length) {
+    document.getElementById('h-metrics').innerHTML = metrics.map(function(m){
+      return '<div class="metric"><span class="metric-value">' + m.v + '</span><span class="metric-label">' + m.label + '</span></div>';
+    }).join('');
+  } else {
+    document.getElementById('s-metrics').style.display = 'none';
+  }
+
+  // About
+  document.getElementById('h-about').textContent = JP.buildAbout(v);
+
+  // Services — reuse skills as service chips if no explicit services array
+  var services = (v.services && v.services.length) ? v.services
+    : (v.skills && v.skills.length ? v.skills.slice(0, 8) : []);
+  if (services.length) {
+    document.getElementById('h-services').innerHTML = services.map(function(s){
+      return '<div class="service"><span class="service-dot"></span><span class="service-label">' + esc(s) + '</span></div>';
+    }).join('');
+  } else {
+    document.getElementById('s-services').style.display = 'none';
+  }
+
+  // Experience
+  if (v.experience && v.experience.length) {
+    document.getElementById('h-exp').innerHTML = v.experience.map(function(e){
+      var period = esc(JP.dateYear(e.startDate || '')) + (e.endDate ? ' – ' + esc(JP.dateYear(e.endDate)) : ' – Present');
+      var company = e.company ? '<p class="exp-company">' + esc(e.company) + '</p>' : '';
+      var desc = e.content ? '<p class="exp-desc">' + esc(e.content) + '</p>'
+        : (e.description ? '<p class="exp-desc">' + esc(e.description) + '</p>' : '');
+      return '<div class="exp-item">' +
+        '<div class="exp-period">' + period + '</div>' +
+        '<div><h3>' + esc(e.role || e.title || '') + '</h3>' + company + desc + '</div>' +
+      '</div>';
+    }).join('');
+  } else {
+    document.getElementById('s-exp').style.display = 'none';
+  }
+
+  // Portfolio (reuse shared renderer)
+  var portfolioHtml = JP.renderPortfolio(v);
+  if (portfolioHtml) document.getElementById('h-portfolio').innerHTML = portfolioHtml;
+  else document.getElementById('s-portfolio').style.display = 'none';
+
+  // Reviews (shared renderer)
+  var reviewsHtml = JP.renderReviews(v);
+  if (reviewsHtml) document.getElementById('h-reviews').innerHTML = reviewsHtml;
+  else document.getElementById('s-reviews').style.display = 'none';
+
+  // Skills
+  var skillsHtml = JP.renderSkills(v);
+  if (skillsHtml) document.getElementById('h-skills').innerHTML = skillsHtml;
+  else document.getElementById('p-skills').style.display = 'none';
+
+  // Tools
+  var toolsHtml = JP.renderTools(v);
+  if (toolsHtml) document.getElementById('h-tools').innerHTML = toolsHtml;
+  else document.getElementById('p-tools').style.display = 'none';
+
+  // Languages
+  var langsHtml = JP.renderLanguages(v);
+  if (langsHtml) document.getElementById('h-langs').innerHTML = langsHtml;
+  else document.getElementById('p-langs').style.display = 'none';
+
+  // Preferences
+  var prefRows = JP.prefsRows(v);
+  if (prefRows.length) {
+    document.getElementById('h-prefs').innerHTML = prefRows.map(function(r){
+      return '<div><strong>' + esc(r.label) + '</strong>' + esc(r.value) + '</div>';
+    }).join('');
+  } else {
+    document.getElementById('p-prefs').style.display = 'none';
+  }
+
+  // Hide the whole stack section if both top rows collapsed
+  var stackAnyVisible = ['p-skills','p-tools','p-langs','p-prefs'].some(function(id){
+    var el = document.getElementById(id);
+    return el && el.style.display !== 'none';
+  });
+  if (!stackAnyVisible) document.getElementById('s-stack').style.display = 'none';
+
+  // Education
+  var eduHtml = JP.renderEducation(v);
+  if (eduHtml) document.getElementById('h-edu').innerHTML = eduHtml;
+  else document.getElementById('s-edu').style.display = 'none';
+}});
+</script>
+</body>
+</html>
