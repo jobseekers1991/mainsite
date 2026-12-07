@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Loading… | Jobseekers.ph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#fff1f2;color:#0f172a;font-family:'Manrope',sans-serif;line-height:1.65;overflow-x:hidden;}
+  a{color:#be123c;text-decoration:none;}
+  .wrap{max-width:1140px;margin:0 auto;padding:2.5rem 1.5rem 6rem;}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes fadeInLeft{from{opacity:0;transform:translateX(-24px);}to{opacity:1;transform:translateX(0);}}
+  @keyframes pop{from{opacity:0;transform:scale(0.92);}to{opacity:1;transform:scale(1);}}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  .brand{display:inline-flex;gap:0.5rem;align-items:center;color:#be123c;font-weight:800;margin-bottom:2rem;opacity:0;animation:fadeInLeft 0.6s ease-out forwards;}
+  .brand i{animation:float 3s ease-in-out infinite;}
+  .hero{background:#fff;border-radius:2rem;padding:2.5rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;margin-bottom:1.75rem;box-shadow:0 20px 60px -30px rgba(190,18,60,0.3);border:1px solid rgba(190,18,60,0.1);opacity:0;animation:fadeInUp 0.7s ease-out 0.1s forwards;transition:transform 0.4s ease,box-shadow 0.4s ease;}
+  .hero:hover{transform:translateY(-4px);box-shadow:0 30px 80px -30px rgba(190,18,60,0.45);}
+  .avatar{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#be123c,#f43f5e);display:grid;place-items:center;font-weight:800;font-size:3rem;color:#fff;overflow:hidden;box-shadow:0 20px 40px -10px rgba(190,18,60,0.5);transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+  .avatar:hover{transform:scale(1.05) rotate(-3deg);}
+  .avatar img{width:100%;height:100%;object-fit:cover;}
+  h1#h-name{margin:0;font-size:clamp(2rem,4vw,2.75rem);font-weight:800;letter-spacing:-0.025em;color:#0f172a;}
+  #h-title{margin:0.3rem 0 1rem;font-size:1.0625rem;color:#be123c;font-weight:600;}
+  .meta{display:flex;flex-wrap:wrap;gap:0.5rem;font-size:0.8125rem;color:#334155;margin-bottom:0.75rem;}
+  .meta span{padding:0.3rem 0.7rem;background:#fff1f2;border-radius:999px;transition:transform 0.3s ease;}
+  .meta span:hover{transform:translateY(-2px);}
+  .badges{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  .badges [data-badge]{background:#fff1f2;color:#be123c;padding:0.3rem 0.75rem;border-radius:999px;font-size:0.75rem;font-weight:700;border:1px solid rgba(190,18,60,0.2);transition:transform 0.3s ease,background 0.3s ease;}
+  .badges [data-badge]:hover{transform:translateY(-2px);background:#be123c;color:#fff;}
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;}
+  section{background:#fff;border-radius:1.25rem;padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 8px 30px -20px rgba(15,23,42,0.15);border:1px solid rgba(190,18,60,0.08);opacity:0;animation:fadeInUp 0.7s ease-out forwards;transition:transform 0.3s ease,box-shadow 0.3s ease;}
+  section:hover{transform:translateY(-3px);box-shadow:0 20px 50px -25px rgba(190,18,60,0.25);}
+  #c-about{animation-delay:0.2s;}#c-exp{animation-delay:0.3s;}#c-portfolio{animation-delay:0.4s;}#c-edu{animation-delay:0.5s;}#c-reviews{animation-delay:0.6s;}
+  #c-skills{animation-delay:0.25s;}#c-langs{animation-delay:0.35s;}#c-tools{animation-delay:0.45s;}#c-prefs{animation-delay:0.55s;}
+  section h3{margin:0 0 1rem;font-size:1.0625rem;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:0.5rem;}
+  section h3 i{color:#be123c;transition:transform 0.3s ease;}
+  section:hover h3 i{transform:rotate(-10deg) scale(1.15);}
+  .skills{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  [data-skill]{background:linear-gradient(135deg,#fff1f2,#ffe4e6);color:#be123c;padding:0.4rem 0.9rem;border-radius:999px;font-size:0.8125rem;font-weight:700;opacity:0;animation:pop 0.5s ease-out forwards;transition:transform 0.3s ease;cursor:default;}
+  [data-skill]:hover{transform:translateY(-3px) scale(1.05);}
+  [data-skill]:nth-child(1){animation-delay:0.3s;}[data-skill]:nth-child(2){animation-delay:0.35s;}[data-skill]:nth-child(3){animation-delay:0.4s;}[data-skill]:nth-child(4){animation-delay:0.45s;}[data-skill]:nth-child(5){animation-delay:0.5s;}[data-skill]:nth-child(n+6){animation-delay:0.55s;}
+  [data-exp],[data-edu]{padding:1rem 0;border-top:1px solid #fecdd3;opacity:0;animation:fadeInLeft 0.6s ease-out forwards;animation-delay:0.4s;}
+  [data-exp]:first-child,[data-edu]:first-child{border-top:none;padding-top:0;}
+  [data-exp]:nth-child(2),[data-edu]:nth-child(2){animation-delay:0.5s;}
+  [data-exp]:nth-child(3),[data-edu]:nth-child(3){animation-delay:0.6s;}
+  [data-exp] h4,[data-edu] h4{margin:0 0 0.2rem;font-size:1.0625rem;font-weight:800;color:#0f172a;}
+  [data-exp] [data-company],[data-edu] [data-degree]{color:#be123c;margin:0;font-weight:600;}
+  [data-exp] [data-period],[data-edu] [data-period]{color:#64748b;font-size:0.8125rem;margin:0.15rem 0 0;}
+  [data-exp-body]{color:#334155;margin:0.5rem 0 0;font-size:0.9375rem;}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+  [data-portfolio-item]{background:#fff1f2;border-radius:1rem;overflow:hidden;opacity:0;animation:pop 0.6s ease-out forwards;animation-delay:0.5s;transition:transform 0.4s ease,box-shadow 0.4s ease;}
+  [data-portfolio-item]:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 20px 40px -20px rgba(190,18,60,0.4);}
+  [data-portfolio-img]{margin:0;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#ffe4e6,#fecdd3);}
+  [data-portfolio-img] img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;}
+  [data-portfolio-item]:hover [data-portfolio-img] img{transform:scale(1.08);}
+  [data-portfolio-body]{padding:1rem;}
+  [data-portfolio-body] h4{margin:0 0 0.25rem;font-weight:800;color:#0f172a;}
+  [data-portfolio-meta]{margin:0 0 0.4rem;color:#64748b;font-size:0.75rem;}
+  [data-portfolio-desc]{margin:0;font-size:0.8125rem;color:#334155;}
+  [data-portfolio-skills]{list-style:none;padding:0;margin:0.4rem 0 0;display:flex;flex-wrap:wrap;gap:0.3rem;}
+  [data-portfolio-skills] li{background:#fff;color:#be123c;padding:0.1rem 0.5rem;border-radius:999px;font-size:0.65rem;font-weight:700;}
+  [data-portfolio-link]{display:inline-block;margin-top:0.5rem;color:#be123c;font-weight:700;font-size:0.8125rem;transition:transform 0.3s ease;}
+  [data-portfolio-link]:hover{transform:translateX(4px);}
+  ul.langs{list-style:none;padding:0;margin:0;}
+  ul.langs li{padding:0.6rem 0;border-top:1px solid #fecdd3;display:flex;justify-content:space-between;opacity:0;animation:fadeInLeft 0.5s ease-out forwards;animation-delay:0.4s;}
+  ul.langs li:first-child{border-top:none;padding-top:0;}
+  ul.langs li:nth-child(2){animation-delay:0.5s;}ul.langs li:nth-child(3){animation-delay:0.6s;}
+  ul.langs li span{color:#64748b;font-size:0.8125rem;}
+  [data-tool]{background:#fff1f2;color:#be123c;padding:0.3rem 0.65rem;border-radius:0.4rem;font-size:0.75rem;font-weight:600;margin:0.2rem 0.2rem 0 0;display:inline-block;opacity:0;animation:pop 0.5s ease-out forwards;animation-delay:0.5s;transition:transform 0.3s ease;}
+  [data-tool]:hover{transform:translateY(-2px) scale(1.05);}
+  .prefs{display:grid;grid-template-columns:repeat(2,1fr);gap:0.7rem;}
+  .prefs > div{background:#fff1f2;padding:0.75rem;border-radius:0.6rem;font-size:0.875rem;border-left:3px solid #be123c;transition:transform 0.3s ease;}
+  .prefs > div:hover{transform:translateX(4px);}
+  .prefs > div strong{display:block;color:#be123c;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.15rem;font-weight:800;}
+  [data-review]{padding:1rem 0;border-top:1px solid #fecdd3;opacity:0;animation:fadeInUp 0.6s ease-out forwards;animation-delay:0.5s;}
+  [data-review]:first-child{border-top:none;padding-top:0;}
+  [data-review]:nth-child(2){animation-delay:0.6s;}
+  [data-review] header{display:flex;justify-content:space-between;margin-bottom:0.3rem;}
+  [data-review] [data-review-stars]{color:#eab308;}
+  [data-review] [data-review-body]{margin:0.3rem 0;color:#334155;font-size:0.9375rem;}
+  [data-review] footer time{color:#94a3b8;font-size:0.75rem;}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;padding:2rem 1.5rem;}.avatar{margin:0 auto;}.grid{grid-template-columns:1fr;}.meta,.badges{justify-content:center;}.prefs{grid-template-columns:1fr;}}
+</style>
+</head><body>
+<div class="wrap">
+  <a class="brand" href="/"><i class="fas fa-wave-square"></i> Jobseekers.ph</a>
+  <section class="hero">
+    <div class="avatar" id="h-avatar"></div>
+    <div><h1 id="h-name">Loading…</h1><p id="h-title"></p><div class="meta" id="h-meta"></div><div class="badges" id="h-badges"></div></div>
+  </section>
+  <div class="grid">
+    <div>
+      <section id="c-about"><h3><i class="fas fa-user"></i> About</h3><p id="h-about" style="margin:0;"></p></section>
+      <section id="c-exp"><h3><i class="fas fa-briefcase"></i> Experience</h3><div id="h-exp"></div></section>
+      <section id="c-portfolio"><h3><i class="fas fa-images"></i> Portfolio</h3><div class="portfolio-grid" id="h-portfolio"></div></section>
+      <section id="c-edu"><h3><i class="fas fa-graduation-cap"></i> Education</h3><div id="h-edu"></div></section>
+      <section id="c-reviews"><h3><i class="fas fa-star"></i> Reviews</h3><div id="h-reviews"></div></section>
+    </div>
+    <div>
+      <section id="c-skills"><h3><i class="fas fa-bolt"></i> Skills</h3><div class="skills" id="h-skills"></div></section>
+      <section id="c-langs"><h3><i class="fas fa-globe"></i> Languages</h3><ul class="langs" id="h-langs"></ul></section>
+      <section id="c-tools"><h3><i class="fas fa-tools"></i> Tools</h3><div id="h-tools"></div></section>
+      <section id="c-prefs"><h3><i class="fas fa-sliders-h"></i> Preferences</h3><div class="prefs" id="h-prefs"></div></section>
+    </div>
+  </div>
+</div>
+<script src="/js/profile-template.js"></script>
+<script>
+JobseekersProfile.init({render:function(v){var JP=JobseekersProfile,esc=JP.escapeHtml,av=document.getElementById('h-avatar'),url=JP.avatarUrl(v);if(url)av.innerHTML='<img src="'+esc(url)+'" alt="'+esc(v.name)+'" />';else av.textContent=JP.initials(v.name);var loc=[v.city,v.state].filter(Boolean).join(', ')||'Philippines',prefsRows=JP.prefsRows(v);JP.wire({name:{id:'h-name',text:v.name},title:{id:'h-title',text:v.title},meta:{id:'h-meta',html:'<span>'+esc(loc)+'</span><span>UTC+8</span>'+(v.hireCount?'<span>'+v.hireCount+' hires</span>':'')},badges:{id:'h-badges',html:JP.renderBadges(v)},about:{id:'h-about',text:JP.buildAbout(v)},skills:{id:'h-skills',html:JP.renderSkills(v),hideWrapId:'c-skills'},exp:{id:'h-exp',html:JP.renderExperience(v),hideWrapId:'c-exp'},port:{id:'h-portfolio',html:JP.renderPortfolio(v),hideWrapId:'c-portfolio'},edu:{id:'h-edu',html:JP.renderEducation(v),hideWrapId:'c-edu'},langs:{id:'h-langs',html:JP.renderLanguages(v),hideWrapId:'c-langs'},tools:{id:'h-tools',html:JP.renderTools(v),hideWrapId:'c-tools'},prefs:{id:'h-prefs',html:prefsRows.map(function(r){return'<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>';}).join(''),hideWrapId:'c-prefs'},reviews:{id:'h-reviews',html:JP.renderReviews(v),hideWrapId:'c-reviews'}});}});
+</script></body></html>

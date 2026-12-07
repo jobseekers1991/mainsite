@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loading… | Jobseekers.ph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  *,*::before,*::after { box-sizing: border-box; }
+  html,body { margin:0; padding:0; background:#eff6ff; color:#0f172a; font-family:'Inter',sans-serif; line-height:1.6; min-height:100vh; }
+  a { color:#2563eb; text-decoration:none; }
+  .wrap { max-width:1200px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+  .brand { display:inline-flex; align-items:center; gap:0.5rem; color:#1e3a8a; font-weight:700; font-family:'Poppins',sans-serif; margin-bottom:1.5rem; }
+  .hero { background:linear-gradient(135deg,#2563eb,#1e3a8a); color:#fff; border-radius:1.5rem; padding:2.25rem; margin-bottom:1.5rem; display:grid; grid-template-columns:auto 1fr; gap:1.75rem; align-items:center; box-shadow:0 20px 40px -20px rgba(29,78,216,0.5); }
+  .avatar { width:110px; height:110px; border-radius:50%; background:rgba(255,255,255,0.15); display:grid; place-items:center; font-weight:700; font-size:2.25rem; font-family:'Poppins',sans-serif; overflow:hidden; backdrop-filter:blur(8px); border:3px solid rgba(255,255,255,0.3); }
+  .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero h1 { font-family:'Poppins',sans-serif; font-weight:800; font-size:2rem; margin:0 0 0.25rem; letter-spacing:-0.01em; }
+  .hero h2 { font-weight:500; font-size:1.0625rem; opacity:0.9; margin:0 0 1rem; }
+  .meta { display:flex; flex-wrap:wrap; gap:1.25rem; font-size:0.875rem; opacity:0.85; margin-bottom:0.75rem; }
+  .badges { display:flex; flex-wrap:wrap; gap:0.4rem; }
+  .badges [data-badge] { background:rgba(255,255,255,0.2); color:#fff; padding:0.3rem 0.7rem; border-radius:999px; font-size:0.75rem; font-weight:600; backdrop-filter:blur(8px); }
+  .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:1.25rem; }
+  .card { background:#fff; border-radius:1.25rem; padding:1.5rem; box-shadow:0 2px 8px rgba(30,58,138,0.06); transition:transform 0.2s, box-shadow 0.2s; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(30,58,138,0.1); }
+  .card h3 { margin:0 0 1rem; font-family:'Poppins',sans-serif; font-weight:700; font-size:1.0625rem; display:flex; align-items:center; gap:0.5rem; }
+  .card h3 .ico { width:32px; height:32px; background:#eff6ff; border-radius:0.5rem; display:grid; place-items:center; color:#2563eb; font-size:0.875rem; }
+  .c-6 { grid-column:span 6; } .c-4 { grid-column:span 4; } .c-8 { grid-column:span 8; } .c-12 { grid-column:span 12; }
+  .skills { display:flex; flex-wrap:wrap; gap:0.4rem; }
+  .skills [data-skill] { background:#eff6ff; color:#1e3a8a; padding:0.4rem 0.8rem; border-radius:0.4rem; font-size:0.8125rem; font-weight:600; }
+  [data-tool] { background:#f1f5f9; color:#334155; padding:0.3rem 0.6rem; border-radius:0.35rem; font-size:0.75rem; display:inline-block; margin:0.2rem 0.2rem 0 0; }
+  [data-exp], [data-edu] { background:#f8fafc; border-radius:0.75rem; padding:1rem 1.1rem; margin-bottom:0.75rem; border-left:3px solid #2563eb; }
+  [data-exp]:last-child, [data-edu]:last-child { margin-bottom:0; }
+  [data-exp] h4, [data-edu] h4 { margin:0 0 0.2rem; font-family:'Poppins',sans-serif; font-weight:700; font-size:0.9375rem; }
+  [data-exp] [data-company], [data-edu] [data-degree] { margin:0; color:#2563eb; font-weight:500; font-size:0.875rem; }
+  [data-exp] [data-period], [data-edu] [data-period] { margin:0.15rem 0 0; color:#94a3b8; font-size:0.75rem; }
+  [data-exp-body] { margin:0.5rem 0 0; color:#475569; font-size:0.875rem; }
+  .portfolio-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:0.75rem; }
+  [data-portfolio-item] { background:#f8fafc; border-radius:0.75rem; overflow:hidden; border:1px solid #e2e8f0; }
+  [data-portfolio-img] { margin:0; aspect-ratio:4/3; background:#e2e8f0; overflow:hidden; }
+  [data-portfolio-img] img { width:100%; height:100%; object-fit:cover; display:block; }
+  [data-portfolio-body] { padding:0.75rem; }
+  [data-portfolio-body] h4 { margin:0 0 0.2rem; font-size:0.875rem; font-family:'Poppins',sans-serif; font-weight:700; }
+  [data-portfolio-meta] { margin:0 0 0.35rem; color:#94a3b8; font-size:0.7rem; }
+  [data-portfolio-desc] { margin:0; font-size:0.8125rem; color:#475569; }
+  [data-portfolio-skills] { list-style:none; display:flex; flex-wrap:wrap; gap:0.25rem; padding:0; margin:0.4rem 0 0; }
+  [data-portfolio-skills] li { background:#eff6ff; color:#1e3a8a; padding:0.1rem 0.4rem; border-radius:999px; font-size:0.65rem; }
+  [data-portfolio-link] { font-size:0.75rem; font-weight:600; display:inline-block; margin-top:0.4rem; color:#2563eb; }
+  ul.langs { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr; gap:0.5rem; }
+  ul.langs li { background:#f8fafc; padding:0.65rem 0.85rem; border-radius:0.5rem; display:flex; justify-content:space-between; font-size:0.9375rem; }
+  ul.langs li span { color:#64748b; font-size:0.8125rem; }
+  .prefs { display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; }
+  .prefs > div { background:#f8fafc; padding:0.7rem 0.9rem; border-radius:0.5rem; font-size:0.875rem; }
+  .prefs > div strong { display:block; color:#94a3b8; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.15rem; }
+  [data-review] { background:#f8fafc; padding:1rem 1.1rem; border-radius:0.75rem; margin-bottom:0.75rem; }
+  [data-review]:last-child { margin-bottom:0; }
+  [data-review] header { display:flex; justify-content:space-between; margin-bottom:0.3rem; }
+  [data-review] [data-review-stars] { color:#f59e0b; }
+  [data-review] [data-review-body] { margin:0.35rem 0 0; color:#475569; font-size:0.875rem; }
+  @media (max-width:880px) { .c-6, .c-4, .c-8, .c-12 { grid-column:span 12; } .hero { grid-template-columns:1fr; text-align:center; } .avatar { margin:0 auto; } .meta { justify-content:center; } .badges { justify-content:center; } .prefs { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="brand" href="/"><i class="fas fa-briefcase"></i> Jobseekers.ph</a>
+  <section class="hero">
+    <div class="avatar" id="h-avatar"></div>
+    <div>
+      <h1 id="h-name">Loading…</h1>
+      <h2 id="h-title"></h2>
+      <div class="meta" id="h-meta"></div>
+      <div class="badges" id="h-badges"></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card c-8" id="c-about"><h3><span class="ico"><i class="fas fa-user"></i></span> About</h3><p id="h-about" style="margin:0;color:#475569;"></p></div>
+    <div class="card c-4" id="c-skills"><h3><span class="ico"><i class="fas fa-bolt"></i></span> Skills</h3><div class="skills" id="h-skills"></div></div>
+    <div class="card c-8" id="c-exp"><h3><span class="ico"><i class="fas fa-briefcase"></i></span> Experience</h3><div id="h-exp"></div></div>
+    <div class="card c-4" id="c-langs"><h3><span class="ico"><i class="fas fa-globe"></i></span> Languages</h3><ul class="langs" id="h-langs"></ul></div>
+    <div class="card c-12" id="c-portfolio"><h3><span class="ico"><i class="fas fa-images"></i></span> Portfolio</h3><div class="portfolio-grid" id="h-portfolio"></div></div>
+    <div class="card c-6" id="c-edu"><h3><span class="ico"><i class="fas fa-graduation-cap"></i></span> Education</h3><div id="h-edu"></div></div>
+    <div class="card c-6" id="c-prefs"><h3><span class="ico"><i class="fas fa-sliders-h"></i></span> Work preferences</h3><div class="prefs" id="h-prefs"></div></div>
+    <div class="card c-6" id="c-tools"><h3><span class="ico"><i class="fas fa-tools"></i></span> Tools</h3><div id="h-tools"></div></div>
+    <div class="card c-6" id="c-reviews"><h3><span class="ico"><i class="fas fa-star"></i></span> Reviews</h3><div id="h-reviews"></div></div>
+  </div>
+</div>
+
+<script src="/js/profile-template.js"></script>
+<script>
+JobseekersProfile.init({ render: function(v) {
+  var JP = JobseekersProfile, esc = JP.escapeHtml;
+  var av = document.getElementById('h-avatar');
+  var url = JP.avatarUrl(v);
+  if (url) av.innerHTML = '<img src="'+esc(url)+'" alt="'+esc(v.name)+'" />'; else av.textContent = JP.initials(v.name);
+  var loc = [v.city, v.state].filter(Boolean).join(', ') || 'Philippines';
+  var since = v.createdAt ? new Date(v.createdAt).toLocaleDateString('en-US',{month:'long',year:'numeric'}) : '';
+  var prefsRows = JP.prefsRows(v);
+  JP.wire({
+    name:   { id:'h-name',   text:v.name },
+    title:  { id:'h-title',  text:v.title },
+    meta:   { id:'h-meta',   html:'<span><i class="fas fa-map-marker-alt"></i> '+esc(loc)+'</span><span><i class="fas fa-clock"></i> UTC+8</span>'+(since?'<span><i class="fas fa-calendar"></i> '+esc(since)+'</span>':'') },
+    badges: { id:'h-badges', html:JP.renderBadges(v) },
+    about:  { id:'h-about',  text:JP.buildAbout(v) },
+    skills: { id:'h-skills', html:JP.renderSkills(v), hideWrapId:'c-skills' },
+    exp:    { id:'h-exp',    html:JP.renderExperience(v), hideWrapId:'c-exp' },
+    port:   { id:'h-portfolio', html:JP.renderPortfolio(v), hideWrapId:'c-portfolio' },
+    edu:    { id:'h-edu',    html:JP.renderEducation(v), hideWrapId:'c-edu' },
+    langs:  { id:'h-langs',  html:JP.renderLanguages(v), hideWrapId:'c-langs' },
+    tools:  { id:'h-tools',  html:JP.renderTools(v), hideWrapId:'c-tools' },
+    prefs:  { id:'h-prefs',  html:prefsRows.map(function(r){ return '<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>'; }).join(''), hideWrapId:'c-prefs' },
+    reviews:{ id:'h-reviews',html:JP.renderReviews(v), hideWrapId:'c-reviews' },
+  });
+}});
+</script>
+</body>
+</html>

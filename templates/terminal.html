@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Loading… | Jobseekers.ph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0a0a0a;color:#22c55e;font-family:'JetBrains Mono',monospace;line-height:1.6;font-size:14px;}
+  a{color:#4ade80;text-decoration:none;}a:hover{text-decoration:underline;}
+  .wrap{max-width:960px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+  .term{background:#000;border:1px solid #22c55e;border-radius:6px;overflow:hidden;margin-bottom:1.5rem;box-shadow:0 0 40px rgba(34,197,94,0.1);}
+  .term-bar{background:#1a1a1a;padding:0.5rem 1rem;border-bottom:1px solid #22c55e;display:flex;align-items:center;gap:0.5rem;}
+  .term-bar .dot{width:0.75rem;height:0.75rem;border-radius:50%;background:#333;}
+  .term-bar .dot.r{background:#ef4444;}.term-bar .dot.y{background:#eab308;}.term-bar .dot.g{background:#22c55e;}
+  .term-bar .title{color:#888;font-size:0.8rem;margin-left:0.75rem;}
+  .term-body{padding:1.5rem;}
+  .prompt{color:#22c55e;}.prompt .user{color:#4ade80;}.prompt .path{color:#86efac;}.prompt .sep{color:#555;}
+  .hero-term .prompt-line{margin-bottom:0.75rem;color:#888;}
+  .hero-term .prompt-line::before{content:'$ ';color:#22c55e;font-weight:700;}
+  .hero-grid{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;margin-top:1.25rem;}
+  .avatar{width:120px;height:120px;border:2px solid #22c55e;background:#0a0a0a;color:#22c55e;display:grid;place-items:center;font-weight:700;font-size:2.5rem;overflow:hidden;}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) sepia(1) hue-rotate(60deg) saturate(2);}
+  h1#h-name{font-weight:700;font-size:1.75rem;margin:0 0 0.3rem;color:#4ade80;}
+  h1#h-name::before{content:'> ';color:#22c55e;}
+  #h-title{margin:0 0 0.75rem;color:#86efac;}
+  #h-title::before{content:'// ';color:#555;}
+  .meta{display:flex;flex-wrap:wrap;gap:1rem;font-size:0.8rem;color:#888;margin-bottom:0.6rem;}
+  .meta span::before{content:'[';color:#22c55e;}.meta span::after{content:']';color:#22c55e;}
+  .badges{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  .badges [data-badge]{background:transparent;color:#22c55e;border:1px solid #22c55e;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:500;}
+  .badges [data-badge]::before{content:'+ ';}
+  section.block{background:#000;border:1px solid #22c55e;border-radius:6px;margin-bottom:1.25rem;padding:1.25rem 1.5rem;}
+  section h3{font-weight:600;font-size:0.95rem;margin:0 0 1rem;color:#4ade80;letter-spacing:0.05em;}
+  section h3::before{content:'╔══ ';color:#22c55e;}
+  section h3::after{content:' ══╗';color:#22c55e;}
+  #h-about{margin:0;color:#86efac;}
+  #h-about::before{content:'cat about.txt\A\A';white-space:pre;color:#555;font-size:0.75rem;}
+  .skills{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  .skills [data-skill]{background:transparent;color:#22c55e;border:1px solid rgba(34,197,94,0.4);padding:0.3rem 0.7rem;font-size:0.8rem;}
+  .skills [data-skill]::before{content:'./';color:#555;}
+  [data-tool]{display:inline-block;color:#22c55e;margin:0.2rem 0.75rem 0 0;font-size:0.85rem;}
+  [data-tool]::before{content:'$ apt install ';color:#555;font-size:0.75rem;}
+  [data-exp],[data-edu]{padding:1rem 0;border-top:1px dashed #22c55e;}
+  [data-exp]:first-child,[data-edu]:first-child{border-top:none;padding-top:0;}
+  [data-exp] h4,[data-edu] h4{margin:0 0 0.25rem;font-weight:700;font-size:1rem;color:#4ade80;}
+  [data-exp] h4::before,[data-edu] h4::before{content:'[+] ';color:#22c55e;}
+  [data-company],[data-degree]{color:#86efac;margin:0;font-size:0.875rem;}
+  [data-company]::before{content:'@ ';color:#555;}[data-degree]::before{content:'-- ';color:#555;}
+  [data-period]{color:#666;font-size:0.78rem;margin:0.2rem 0 0;}
+  [data-period]::before{content:'# ';}
+  [data-exp-body]{margin:0.65rem 0 0;color:#86efac;font-size:0.875rem;padding-left:1rem;border-left:2px solid rgba(34,197,94,0.3);}
+  #h-portfolio{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;}
+  [data-portfolio-item]{background:#0a0a0a;border:1px solid rgba(34,197,94,0.4);padding:0;overflow:hidden;}
+  [data-portfolio-img]{margin:0;aspect-ratio:16/10;overflow:hidden;background:#000;}
+  [data-portfolio-img] img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) sepia(1) hue-rotate(60deg) saturate(1.5) brightness(0.9);}
+  [data-portfolio-body]{padding:0.9rem 1rem;}
+  [data-portfolio-body] h4{margin:0 0 0.3rem;color:#4ade80;font-size:0.95rem;}
+  [data-portfolio-body] h4::before{content:'./';color:#555;}
+  [data-portfolio-meta]{margin:0 0 0.4rem;color:#666;font-size:0.72rem;}
+  [data-portfolio-desc]{margin:0;font-size:0.8rem;color:#86efac;}
+  [data-portfolio-skills]{list-style:none;padding:0;margin:0.5rem 0 0;display:flex;flex-wrap:wrap;gap:0.25rem;}
+  [data-portfolio-skills] li{color:#22c55e;font-size:0.7rem;}
+  [data-portfolio-skills] li::before{content:'#';color:#555;}
+  [data-portfolio-link]{display:inline-block;margin-top:0.5rem;color:#4ade80;font-size:0.8rem;}
+  [data-portfolio-link]::before{content:'curl ';color:#555;}
+  ul.langs{list-style:none;padding:0;margin:0;}
+  ul.langs li{padding:0.5rem 0;border-top:1px dashed rgba(34,197,94,0.3);display:flex;justify-content:space-between;}
+  ul.langs li:first-child{border-top:none;padding-top:0;}
+  ul.langs li strong::before{content:'* ';color:#22c55e;}
+  ul.langs li span{color:#666;font-size:0.8rem;}
+  ul.langs li span::before{content:'[';}ul.langs li span::after{content:']';}
+  .prefs{display:grid;grid-template-columns:1fr;gap:0;}
+  .prefs > div{padding:0.5rem 0;border-top:1px dashed rgba(34,197,94,0.3);font-size:0.85rem;color:#86efac;}
+  .prefs > div:first-child{border-top:none;padding-top:0;}
+  .prefs > div strong{display:inline-block;color:#22c55e;font-weight:600;margin-right:0.5rem;}
+  .prefs > div strong::before{content:'export ';color:#555;}
+  .prefs > div strong::after{content:'=';color:#22c55e;}
+  [data-review]{padding:1rem 0;border-top:1px dashed rgba(34,197,94,0.3);}
+  [data-review]:first-child{border-top:none;}
+  [data-review] header{display:flex;justify-content:space-between;color:#4ade80;}
+  [data-review] strong::before{content:'@';color:#555;}
+  [data-review-stars]{color:#eab308;}
+  [data-review-body]{margin:0.4rem 0 0;color:#86efac;font-size:0.875rem;padding-left:1rem;border-left:2px solid rgba(34,197,94,0.3);}
+  [data-review] footer{color:#555;font-size:0.75rem;margin-top:0.4rem;}
+  [data-review] footer::before{content:'# ';}
+  .cursor{display:inline-block;width:10px;height:1em;background:#22c55e;animation:blink 1s step-end infinite;vertical-align:text-bottom;}
+  @keyframes blink{50%{opacity:0;}}
+  @media(max-width:700px){.hero-grid{grid-template-columns:1fr;}.avatar{margin:0 auto;}}
+</style></head><body>
+<div class="wrap">
+  <div class="term hero-term">
+    <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">root@jobseekers.ph:~/profile</span></div>
+    <div class="term-body">
+      <div class="prompt-line">whoami</div>
+      <div class="prompt"><span class="user">root</span><span class="sep">@</span><span class="path">jobseekers</span><span class="sep">:</span><span class="path">~/profile</span><span class="sep">$</span> cat ./identity.json<span class="cursor"></span></div>
+      <div class="hero-grid">
+        <div class="avatar" id="h-avatar"></div>
+        <div><h1 id="h-name">Loading…</h1><p id="h-title"></p><div class="meta" id="h-meta"></div><div class="badges" id="h-badges"></div></div>
+      </div>
+    </div>
+  </div>
+  <section class="block" id="c-about"><h3>about</h3><p id="h-about"></p></section>
+  <section class="block" id="c-skills"><h3>skills.list</h3><div class="skills" id="h-skills"></div></section>
+  <section class="block" id="c-exp"><h3>experience.log</h3><div id="h-exp"></div></section>
+  <section class="block" id="c-portfolio"><h3>portfolio/</h3><div id="h-portfolio"></div></section>
+  <section class="block" id="c-edu"><h3>education</h3><div id="h-edu"></div></section>
+  <section class="block" id="c-tools"><h3>installed.packages</h3><div id="h-tools"></div></section>
+  <section class="block" id="c-langs"><h3>locale --all</h3><ul class="langs" id="h-langs"></ul></section>
+  <section class="block" id="c-prefs"><h3>config.env</h3><div class="prefs" id="h-prefs"></div></section>
+  <section class="block" id="c-reviews"><h3>reviews.feed</h3><div id="h-reviews"></div></section>
+</div>
+<script src="/js/profile-template.js"></script>
+<script>
+JobseekersProfile.init({render:function(v){var JP=JobseekersProfile,esc=JP.escapeHtml,av=document.getElementById('h-avatar'),url=JP.avatarUrl(v);if(url)av.innerHTML='<img src="'+esc(url)+'" alt="'+esc(v.name)+'" />';else av.textContent=JP.initials(v.name);var loc=[v.city,v.state].filter(Boolean).join(', ')||'Philippines',prefsRows=JP.prefsRows(v);JP.wire({name:{id:'h-name',text:v.name},title:{id:'h-title',text:v.title},meta:{id:'h-meta',html:'<span>'+esc(loc)+'</span><span>UTC+8</span>'+(v.hireCount?'<span>'+v.hireCount+' hires</span>':'')},badges:{id:'h-badges',html:JP.renderBadges(v)},about:{id:'h-about',text:JP.buildAbout(v)},skills:{id:'h-skills',html:JP.renderSkills(v),hideWrapId:'c-skills'},exp:{id:'h-exp',html:JP.renderExperience(v),hideWrapId:'c-exp'},port:{id:'h-portfolio',html:JP.renderPortfolio(v),hideWrapId:'c-portfolio'},edu:{id:'h-edu',html:JP.renderEducation(v),hideWrapId:'c-edu'},langs:{id:'h-langs',html:JP.renderLanguages(v),hideWrapId:'c-langs'},tools:{id:'h-tools',html:JP.renderTools(v),hideWrapId:'c-tools'},prefs:{id:'h-prefs',html:prefsRows.map(function(r){return'<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>';}).join(''),hideWrapId:'c-prefs'},reviews:{id:'h-reviews',html:JP.renderReviews(v),hideWrapId:'c-reviews'}});}});
+</script></body></html>

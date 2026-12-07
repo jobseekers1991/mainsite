@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loading… | Jobseekers.ph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  *,*::before,*::after { box-sizing:border-box; }
+  html,body { margin:0; padding:0; background:#ecfeff; color:#164e63; font-family:'Inter',sans-serif; line-height:1.6; }
+  a { color:#0891b2; text-decoration:none; }
+  .wrap { max-width:960px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+  .brand { color:#0e7490; font-weight:700; font-family:'Poppins',sans-serif; display:inline-flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem; }
+  .hero { background:#fff; border-radius:1.25rem; padding:2.5rem; text-align:center; margin-bottom:3rem; box-shadow:0 4px 20px rgba(14,116,144,0.08); }
+  .avatar { width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg,#0891b2,#06b6d4); color:#fff; display:grid; place-items:center; font-weight:700; font-size:2.5rem; font-family:'Poppins',sans-serif; margin:0 auto 1.25rem; overflow:hidden; box-shadow:0 10px 30px -10px rgba(8,145,178,0.5); }
+  .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero h1 { font-family:'Poppins',sans-serif; font-weight:800; font-size:2rem; margin:0 0 0.25rem; color:#0f172a; }
+  .hero h2 { font-weight:500; color:#0891b2; margin:0 0 1rem; font-size:1.0625rem; }
+  .meta { display:flex; flex-wrap:wrap; gap:1.25rem; justify-content:center; font-size:0.875rem; color:#64748b; margin-bottom:1rem; }
+  .badges { display:flex; flex-wrap:wrap; gap:0.4rem; justify-content:center; }
+  .badges [data-badge] { background:#ecfeff; color:#0e7490; padding:0.3rem 0.7rem; border-radius:999px; font-size:0.75rem; font-weight:600; border:1px solid #cffafe; }
+  section { background:#fff; border-radius:1rem; padding:1.5rem 1.75rem; margin-bottom:1.25rem; box-shadow:0 2px 8px rgba(14,116,144,0.06); }
+  section h3 { margin:0 0 1.25rem; font-family:'Poppins',sans-serif; font-weight:700; font-size:1.125rem; color:#0f172a; display:flex; align-items:center; gap:0.5rem; }
+  section h3 i { color:#0891b2; }
+  .timeline { position:relative; padding-left:2rem; }
+  .timeline::before { content:''; position:absolute; left:8px; top:8px; bottom:8px; width:2px; background:#cffafe; }
+  .timeline [data-exp], .timeline [data-edu] { position:relative; padding:0 0 1.5rem; }
+  .timeline [data-exp]:last-child, .timeline [data-edu]:last-child { padding-bottom:0; }
+  .timeline [data-exp]::before, .timeline [data-edu]::before { content:''; position:absolute; left:-24px; top:6px; width:16px; height:16px; border-radius:50%; background:#fff; border:3px solid #0891b2; box-shadow:0 0 0 3px #ecfeff; }
+  .timeline h4 { margin:0; font-family:'Poppins',sans-serif; font-weight:700; font-size:1.0625rem; color:#0f172a; }
+  .timeline [data-company], .timeline [data-degree] { margin:0.1rem 0 0.15rem; color:#0891b2; font-weight:500; font-size:0.9375rem; }
+  .timeline [data-period] { margin:0; color:#64748b; font-size:0.8125rem; font-variant-numeric:tabular-nums; }
+  .timeline [data-exp-body] { margin:0.6rem 0 0; color:#334155; font-size:0.9375rem; }
+  .skills, .side-row { display:flex; flex-wrap:wrap; gap:0.4rem; }
+  .skills [data-skill] { background:#ecfeff; color:#0e7490; padding:0.4rem 0.8rem; border-radius:999px; font-size:0.8125rem; font-weight:600; border:1px solid #cffafe; }
+  [data-tool] { background:#f1f5f9; color:#334155; padding:0.3rem 0.65rem; border-radius:0.4rem; font-size:0.75rem; margin:0.2rem 0.2rem 0 0; display:inline-block; }
+  ul.langs { list-style:none; padding:0; margin:0; }
+  ul.langs li { padding:0.6rem 0; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; font-size:0.9375rem; }
+  ul.langs li:first-child { border-top:none; padding-top:0; }
+  ul.langs li span { color:#64748b; font-size:0.8125rem; }
+  .prefs { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.75rem; }
+  .prefs > div { background:#f8fafc; padding:0.7rem 0.9rem; border-radius:0.5rem; }
+  .prefs > div strong { display:block; color:#94a3b8; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.15rem; }
+  .portfolio-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; }
+  [data-portfolio-item] { background:#f8fafc; border-radius:0.75rem; overflow:hidden; border:1px solid #e0f2fe; }
+  [data-portfolio-img] { margin:0; aspect-ratio:4/3; background:#e0f2fe; overflow:hidden; }
+  [data-portfolio-img] img { width:100%; height:100%; object-fit:cover; display:block; }
+  [data-portfolio-body] { padding:0.9rem 1rem; }
+  [data-portfolio-body] h4 { margin:0 0 0.25rem; font-size:0.9375rem; font-family:'Poppins',sans-serif; }
+  [data-portfolio-meta] { margin:0 0 0.4rem; color:#94a3b8; font-size:0.72rem; }
+  [data-portfolio-desc] { margin:0; font-size:0.8125rem; color:#475569; }
+  [data-portfolio-skills] { list-style:none; display:flex; flex-wrap:wrap; gap:0.25rem; padding:0; margin:0.4rem 0 0; }
+  [data-portfolio-skills] li { background:#ecfeff; color:#0e7490; padding:0.1rem 0.4rem; border-radius:999px; font-size:0.65rem; }
+  [data-review] { padding:1rem 0; border-top:1px solid #f1f5f9; }
+  [data-review]:first-child { border-top:none; padding-top:0; }
+  [data-review] header { display:flex; justify-content:space-between; margin-bottom:0.25rem; }
+  [data-review] [data-review-stars] { color:#f59e0b; }
+  [data-review] [data-review-body] { margin:0.3rem 0 0; color:#334155; font-size:0.9375rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/"><i class="fas fa-briefcase"></i> Jobseekers.ph</a>
+  <section class="hero">
+    <div class="avatar" id="h-avatar"></div>
+    <h1 id="h-name">Loading…</h1>
+    <h2 id="h-title"></h2>
+    <div class="meta" id="h-meta"></div>
+    <div class="badges" id="h-badges"></div>
+  </section>
+  <section id="c-about"><h3><i class="fas fa-user"></i> About</h3><p id="h-about" style="margin:0;color:#334155;"></p></section>
+  <section id="c-skills"><h3><i class="fas fa-bolt"></i> Skills</h3><div class="skills" id="h-skills"></div></section>
+  <section id="c-exp"><h3><i class="fas fa-briefcase"></i> Experience journey</h3><div class="timeline" id="h-exp"></div></section>
+  <section id="c-edu"><h3><i class="fas fa-graduation-cap"></i> Education</h3><div class="timeline" id="h-edu"></div></section>
+  <section id="c-portfolio"><h3><i class="fas fa-images"></i> Portfolio</h3><div class="portfolio-grid" id="h-portfolio"></div></section>
+  <section id="c-langs"><h3><i class="fas fa-globe"></i> Languages</h3><ul class="langs" id="h-langs"></ul></section>
+  <section id="c-tools"><h3><i class="fas fa-tools"></i> Tools</h3><div id="h-tools"></div></section>
+  <section id="c-prefs"><h3><i class="fas fa-sliders-h"></i> Work preferences</h3><div class="prefs" id="h-prefs"></div></section>
+  <section id="c-reviews"><h3><i class="fas fa-star"></i> Reviews</h3><div id="h-reviews"></div></section>
+</div>
+<script src="/js/profile-template.js"></script>
+<script>
+JobseekersProfile.init({ render: function(v) {
+  var JP = JobseekersProfile, esc = JP.escapeHtml;
+  var av = document.getElementById('h-avatar');
+  var url = JP.avatarUrl(v);
+  if (url) av.innerHTML = '<img src="'+esc(url)+'" alt="'+esc(v.name)+'" />'; else av.textContent = JP.initials(v.name);
+  var loc = [v.city, v.state].filter(Boolean).join(', ') || 'Philippines';
+  var prefsRows = JP.prefsRows(v);
+  JP.wire({
+    name:    { id:'h-name', text:v.name },
+    title:   { id:'h-title', text:v.title },
+    meta:    { id:'h-meta', html:'<span><i class="fas fa-map-marker-alt"></i> '+esc(loc)+'</span><span><i class="fas fa-clock"></i> UTC+8</span>' },
+    badges:  { id:'h-badges', html:JP.renderBadges(v) },
+    about:   { id:'h-about', text:JP.buildAbout(v) },
+    skills:  { id:'h-skills', html:JP.renderSkills(v), hideWrapId:'c-skills' },
+    exp:     { id:'h-exp', html:JP.renderExperience(v), hideWrapId:'c-exp' },
+    edu:     { id:'h-edu', html:JP.renderEducation(v), hideWrapId:'c-edu' },
+    port:    { id:'h-portfolio', html:JP.renderPortfolio(v), hideWrapId:'c-portfolio' },
+    langs:   { id:'h-langs', html:JP.renderLanguages(v), hideWrapId:'c-langs' },
+    tools:   { id:'h-tools', html:JP.renderTools(v), hideWrapId:'c-tools' },
+    prefs:   { id:'h-prefs', html:prefsRows.map(function(r){ return '<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>'; }).join(''), hideWrapId:'c-prefs' },
+    reviews: { id:'h-reviews', html:JP.renderReviews(v), hideWrapId:'c-reviews' },
+  });
+}});
+</script>
+</body>
+</html>

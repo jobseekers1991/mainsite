@@ -4,6 +4,9 @@ const path = require('path');
 const crypto = require('crypto');
 const { sendVerificationEmail, sendPasswordResetEmail, sendNotificationEmail } = require('./mail');
 const db = require('./db');
+const plans = require('./plans');
+const paymongo = require('./paymongo');
+const profileTemplates = require('./profile-templates');
 
 const PORT = process.env.PORT || 3004;
 const ROOT = __dirname;
@@ -105,6 +108,16 @@ function verifyPassword(password, salt, expected) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+// Legacy bcrypt check. PHP's password_hash() emits $2y$ — bcryptjs understands
+// $2a$/$2b$/$2y$ directly, so we just feed it through. Any error (truncated
+// or malformed hash) must count as a failed login, not a crash.
+const bcrypt = require('bcryptjs');
+function verifyLegacyPassword(password, legacyHash) {
+  if (!legacyHash) return false;
+  try { return bcrypt.compareSync(password, legacyHash); }
+  catch (_e) { return false; }
+}
+
 function hashToken(raw) {
   return crypto.createHash('sha256').update(String(raw)).digest('hex');
 }
@@ -187,20 +200,28 @@ setInterval(() => {
 }, 10 * 60 * 1000).unref();
 
 const ACCOUNT_COLUMNS = `id, role, email, password_hash AS "passwordHash", password_salt AS "passwordSalt",
+  legacy_password_hash AS "legacyPasswordHash",
   first_name AS "firstName", last_name AS "lastName", verified,
   verify_token_hash AS "verifyTokenHash", verify_expires AS "verifyExpires",
   company_name AS "companyName", company_size AS "companySize", source,
   mobile, city, skill, years, title, tagline, profile_data AS "profileData",
-  (avatar_data IS NOT NULL) AS "hasAvatar", created_at AS "createdAt"`;
+  (avatar_data IS NOT NULL) AS "hasAvatar", created_at AS "createdAt",
+  plan_id AS "planId", plan_status AS "planStatus", plan_renews_at AS "planRenewsAt",
+  plan_cancel_at_period_end AS "planCancelAtPeriodEnd",
+  profile_template_id AS "profileTemplateId"`;
 
 // Same column list, but qualified with the accounts alias — needed whenever
 // we JOIN another table that also has an `id` column (e.g. sessions).
 const ACCOUNT_COLUMNS_A = `a.id, a.role, a.email, a.password_hash AS "passwordHash", a.password_salt AS "passwordSalt",
+  a.legacy_password_hash AS "legacyPasswordHash",
   a.first_name AS "firstName", a.last_name AS "lastName", a.verified,
   a.verify_token_hash AS "verifyTokenHash", a.verify_expires AS "verifyExpires",
   a.company_name AS "companyName", a.company_size AS "companySize", a.source,
   a.mobile, a.city, a.skill, a.years, a.title, a.tagline, a.profile_data AS "profileData",
-  (a.avatar_data IS NOT NULL) AS "hasAvatar", a.created_at AS "createdAt"`;
+  (a.avatar_data IS NOT NULL) AS "hasAvatar", a.created_at AS "createdAt",
+  a.plan_id AS "planId", a.plan_status AS "planStatus", a.plan_renews_at AS "planRenewsAt",
+  a.plan_cancel_at_period_end AS "planCancelAtPeriodEnd",
+  a.profile_template_id AS "profileTemplateId"`;
 
 async function findAccountByEmail(email) {
   const r = await db.query(`SELECT ${ACCOUNT_COLUMNS} FROM accounts WHERE email = $1`, [email]);
@@ -325,8 +346,31 @@ async function handleAuth(req, res, urlPath) {
     const password = String(body.password || '');
     if (!email || !password) return sendJson(res, 400, { ok: false, error: 'Email and password are required.' });
     const account = await findAccountByEmail(email);
-    if (!account || !verifyPassword(password, account.passwordSalt, account.passwordHash)) {
+    if (!account) {
       return sendJson(res, 401, { ok: false, error: 'Email or password is incorrect.' });
+    }
+    let passwordOk = verifyPassword(password, account.passwordSalt, account.passwordHash);
+    let upgradedFromLegacy = false;
+    if (!passwordOk && account.legacyPasswordHash) {
+      // Imported-from-PHP account: the real hash lives in legacy_password_hash
+      // (bcrypt $2y$10$). If it matches, re-hash with scrypt, write it back,
+      // and drop the legacy column so subsequent logins take the fast path.
+      if (verifyLegacyPassword(password, account.legacyPasswordHash)) {
+        passwordOk = true;
+        upgradedFromLegacy = true;
+      }
+    }
+    if (!passwordOk) {
+      return sendJson(res, 401, { ok: false, error: 'Email or password is incorrect.' });
+    }
+    if (upgradedFromLegacy) {
+      const { salt, hash } = hashPassword(password);
+      await db.query(
+        `UPDATE accounts SET password_hash = $1, password_salt = $2,
+                              legacy_password_hash = NULL
+           WHERE id = $3`,
+        [hash, salt, account.id]
+      );
     }
     // Admin portal: /portal/login POSTs { portal: true }. Reject anyone who
     // isn't an admin before issuing a session so a VA/client who guesses the
@@ -580,6 +624,7 @@ async function findVaAccountBySlug(slug) {
     `SELECT id, first_name AS "firstName", last_name AS "lastName", email,
             title, tagline, city, skill, years, verified,
             profile_data AS "profileData",
+            profile_template_id AS "profileTemplateId",
             (avatar_data IS NOT NULL) AS "hasAvatar",
             created_at AS "createdAt"
        FROM accounts
@@ -680,6 +725,7 @@ async function accountToVaShape(acc) {
     brownoutStatus,         // 'pending' | 'verified' | null
     brownoutVerified,       // true once Trust & Safety approves the claim
     academyCertified: certR.rows.some(r => (r.title || '').includes('Academy')) || certR.rows.length > 0,
+    profileTemplateId: profileTemplates.exists(acc.profileTemplateId) ? acc.profileTemplateId : profileTemplates.DEFAULT_TEMPLATE_ID,
   };
 }
 
@@ -4098,6 +4144,573 @@ async function handleForum(req, res, urlPath) {
   return false;
 }
 
+// ============================================================
+// Billing: plan catalog, subscription state, PayMongo Checkout Session
+// checkout, cancel, server-side confirm (fallback for when the webhook
+// is slow), and the signed webhook that is the source of truth for
+// activating a subscription. Prices live in plans.js; the PayMongo REST
+// calls live in paymongo.js.
+//
+// PayMongo Checkout Sessions is a hosted page — the user picks card /
+// GCash / PayMaya / GrabPay there, so we don't need a method picker in
+// our UI. The webhook (checkout_session.payment.paid) tells us when
+// a session has been paid; we also expose /api/subscription/confirm,
+// which re-fetches the session on demand in case the webhook hasn't
+// landed yet when the user returns to /upgrade.
+// ============================================================
+
+const SUB_COLUMNS = `id, account_id AS "accountId", plan_id AS "planId", status, method,
+  amount_centavos AS "amountCentavos", currency,
+  paymongo_session_id AS "paymongoSessionId",
+  paymongo_payment_id AS "paymongoPaymentId",
+  current_period_start AS "currentPeriodStart",
+  current_period_end AS "currentPeriodEnd",
+  canceled_at AS "canceledAt",
+  created_at AS "createdAt", updated_at AS "updatedAt"`;
+
+async function findActiveSubscription(accountId) {
+  const r = await db.query(
+    `SELECT ${SUB_COLUMNS} FROM subscriptions
+     WHERE account_id = $1 AND status IN ('pending','active','past_due')
+     ORDER BY created_at DESC LIMIT 1`,
+    [accountId]
+  );
+  return r.rows[0] || null;
+}
+
+function publicSub(sub) {
+  return {
+    id: sub.id,
+    planId: sub.planId,
+    status: sub.status,
+    method: sub.method,
+    amountCentavos: Number(sub.amountCentavos),
+    currency: sub.currency,
+    currentPeriodStart: sub.currentPeriodStart ? Number(sub.currentPeriodStart) : null,
+    currentPeriodEnd:   sub.currentPeriodEnd   ? Number(sub.currentPeriodEnd)   : null,
+    createdAt: Number(sub.createdAt),
+  };
+}
+
+// Pull the payment id + method out of a PayMongo checkout session payload.
+// The session object nests paid Payment records under
+// attributes.payments[]; the first one with status 'paid' is the winning
+// charge. attributes.payment_method_used is populated after payment.
+function extractPaidPayment(session) {
+  const attrs = session && session.data && session.data.attributes;
+  if (!attrs) return null;
+  const paidStatuses = new Set(['paid']);
+  const payments = Array.isArray(attrs.payments) ? attrs.payments : [];
+  const paid = payments.find(p => p && p.attributes && paidStatuses.has(p.attributes.status));
+  if (!paid) return null;
+  const methodUsed = (paid.attributes && paid.attributes.source && paid.attributes.source.type)
+    || attrs.payment_method_used
+    || null;
+  return { paymentId: paid.id, method: methodUsed };
+}
+
+// Mark the subscription + account as active after PayMongo confirms the
+// payment succeeded. Idempotent — safe to call from both the webhook and
+// the /confirm fallback.
+async function activateSubscription(subId, paymentId, method) {
+  const now = Date.now();
+  const periodEnd = now + 30 * 86400 * 1000; // monthly period
+  await db.query(
+    `UPDATE subscriptions
+       SET status = 'active',
+           paymongo_payment_id = COALESCE($1, paymongo_payment_id),
+           method = COALESCE($2, method),
+           current_period_start = COALESCE(current_period_start, $3),
+           current_period_end   = $4,
+           updated_at = $3
+     WHERE id = $5 AND status != 'canceled'`,
+    [paymentId, method, now, periodEnd, subId]
+  );
+  const r = await db.query(`SELECT account_id, plan_id FROM subscriptions WHERE id = $1`, [subId]);
+  const sub = r.rows[0];
+  if (!sub) return null;
+  await db.query(
+    `UPDATE accounts SET plan_id = $1, plan_status = 'active', plan_renews_at = $2,
+                         plan_cancel_at_period_end = FALSE
+      WHERE id = $3`,
+    [sub.plan_id, periodEnd, sub.account_id]
+  );
+  // Best-effort email receipt.
+  try {
+    const acc = await findAccountById(sub.account_id);
+    const planDef = plans.getPlan(sub.plan_id);
+    if (acc && planDef) {
+      await sendNotificationEmail({
+        to: acc.email,
+        firstName: acc.firstName,
+        heading: `You're on ${planDef.name}`,
+        intro: `Your Jobseekers.ph ${planDef.name} plan is active. It renews on ${new Date(periodEnd).toLocaleDateString()}. We'll email you a few days before.`,
+        ctaLabel: 'Open dashboard',
+        ctaPath: acc.role === 'va' ? '/dashboard-va' : '/dashboard-client',
+      });
+    }
+  } catch (_e) { /* mail failures are non-fatal */ }
+  return { planId: sub.plan_id, periodEnd };
+}
+
+async function handleBilling(req, res, urlPath) {
+  // Public plan catalog. Used by pricing.html and upgrade.html.
+  if (urlPath === '/api/plans' && req.method === 'GET') {
+    return sendJson(res, 200, {
+      ok: true,
+      plans: plans.catalog(),
+      paymongo: {
+        configured: paymongo.isConfigured(),
+        methods: paymongo.supportedMethods(),
+      },
+    });
+  }
+
+  if (urlPath === '/api/subscription' && req.method === 'GET') {
+    const user = await currentUser(req);
+    if (!user) return sendJson(res, 401, { ok: false });
+    const sub = await findActiveSubscription(user.id);
+    const defaultPlanId = plans.defaultPlanIdFor(user.role);
+    const effectivePlanId = (user.planStatus === 'active' && user.planId) ? user.planId : defaultPlanId;
+    const planDef = plans.catalog()[effectivePlanId] || null;
+    return sendJson(res, 200, {
+      ok: true,
+      planId: effectivePlanId,
+      plan: planDef,
+      status: user.planStatus || 'free',
+      renewsAt: user.planRenewsAt ? Number(user.planRenewsAt) : null,
+      cancelAtPeriodEnd: !!user.planCancelAtPeriodEnd,
+      subscription: sub ? publicSub(sub) : null,
+    });
+  }
+
+  if (urlPath === '/api/subscription/checkout' && req.method === 'POST') {
+    const user = await currentUser(req);
+    if (!user) return sendJson(res, 401, { ok: false, error: 'Not signed in.' });
+    if (!user.verified) return sendJson(res, 403, { ok: false, error: 'Verify your email before upgrading.' });
+    if (!paymongo.isConfigured()) return sendJson(res, 503, { ok: false, error: 'Payments are not configured. Try again later.' });
+    if (!rateLimit('checkout:' + user.id, 10, 10 * 60 * 1000)) {
+      return sendJson(res, 429, { ok: false, error: 'Too many checkout attempts. Try again in a few minutes.' });
+    }
+
+    let body;
+    try { body = JSON.parse(await readBody(req)); }
+    catch (e) { return sendJson(res, 400, { ok: false, error: 'Invalid JSON' }); }
+    const planId = String(body.planId || '');
+    const plan = plans.getPlan(planId);
+    if (!plan || plan.tier !== 'paid') return sendJson(res, 400, { ok: false, error: 'Pick a paid plan.' });
+    if (plan.role !== user.role) return sendJson(res, 400, { ok: false, error: `This plan is for ${plan.role} accounts.` });
+
+    const now = Date.now();
+    const subId = 'sub_' + crypto.randomBytes(10).toString('hex');
+    const description = `Jobseekers.ph ${plan.name} (${plan.role}) — monthly`;
+    const baseUrl = (process.env.BASE_URL || '').replace(/\/+$/, '');
+
+    try {
+      const session = await paymongo.createCheckoutSession({
+        amountCentavos: plan.phpCentavos,
+        currency: 'PHP',
+        description,
+        lineItemName: `${plan.name} plan (monthly)`,
+        successUrl: `${baseUrl}/upgrade?result=success&sub=${subId}`,
+        cancelUrl:  `${baseUrl}/upgrade?result=failed&sub=${subId}`,
+        customerEmail: user.email,
+        metadata: { subscription_id: subId, account_id: user.id, plan_id: planId },
+      });
+      const sessionId  = session && session.data && session.data.id;
+      const checkoutUrl = session && session.data && session.data.attributes
+        && session.data.attributes.checkout_url;
+      if (!sessionId || !checkoutUrl) throw new Error('PayMongo returned no checkout_url');
+
+      await db.query(
+        `INSERT INTO subscriptions (id, account_id, plan_id, status, amount_centavos,
+           currency, paymongo_session_id, created_at, updated_at)
+         VALUES ($1,$2,$3,'pending',$4,'PHP',$5,$6,$6)`,
+        [subId, user.id, planId, plan.phpCentavos, sessionId, now]
+      );
+
+      return sendJson(res, 200, {
+        ok: true,
+        subscriptionId: subId,
+        redirectUrl: checkoutUrl,
+      });
+    } catch (err) {
+      console.error('[checkout] paymongo error:', err && err.body ? err.body : err.message);
+      return sendJson(res, 502, { ok: false, error: 'Payment provider error. Try again in a moment.' });
+    }
+  }
+
+  // Fallback confirmation when the user returns to /upgrade before our
+  // webhook has landed. Re-fetches the checkout session from PayMongo and
+  // activates the sub if any payment on it is marked 'paid'. The webhook
+  // remains the primary activation path.
+  if (urlPath === '/api/subscription/confirm' && req.method === 'POST') {
+    const user = await currentUser(req);
+    if (!user) return sendJson(res, 401, { ok: false, error: 'Not signed in.' });
+    let body;
+    try { body = JSON.parse(await readBody(req)); }
+    catch (_e) { return sendJson(res, 400, { ok: false, error: 'Invalid JSON' }); }
+    const subId = String(body.subscriptionId || '');
+    if (!subId) return sendJson(res, 400, { ok: false, error: 'Missing subscriptionId' });
+
+    const r = await db.query(
+      `SELECT ${SUB_COLUMNS} FROM subscriptions WHERE id = $1 AND account_id = $2`,
+      [subId, user.id]
+    );
+    const sub = r.rows[0];
+    if (!sub) return sendJson(res, 404, { ok: false, error: 'Subscription not found.' });
+    if (sub.status === 'active') {
+      return sendJson(res, 200, { ok: true, status: 'active' });
+    }
+    if (!sub.paymongoSessionId) return sendJson(res, 409, { ok: false, error: 'No session to confirm.' });
+
+    try {
+      const session = await paymongo.retrieveCheckoutSession(sub.paymongoSessionId);
+      const paid = extractPaidPayment(session);
+      if (paid) {
+        await activateSubscription(subId, paid.paymentId, paid.method);
+        return sendJson(res, 200, { ok: true, status: 'active' });
+      }
+      return sendJson(res, 200, { ok: true, status: 'pending' });
+    } catch (err) {
+      console.error('[confirm] paymongo error:', err && err.body ? err.body : err.message);
+      return sendJson(res, 502, { ok: false, error: 'Could not reach payment provider.' });
+    }
+  }
+
+  // PayMongo webhook. Must verify Paymongo-Signature with the raw body
+  // before trusting anything. We only act on checkout_session.payment.paid
+  // (the event that fires once a hosted-checkout session has been paid);
+  // other events are acknowledged but ignored. Idempotent — activation
+  // is a no-op if the sub is already active.
+  if (urlPath === '/api/webhooks/paymongo' && req.method === 'POST') {
+    if (!paymongo.webhookConfigured()) {
+      console.warn('[webhook] PAYMONGO_WEBHOOK_SECRET not set — dropping event');
+      return sendJson(res, 503, { ok: false, error: 'Webhook not configured' });
+    }
+    const raw = await readBody(req, 256 * 1024);
+    const sigHeader = req.headers['paymongo-signature'];
+    const sig = paymongo.verifyWebhookSignature(sigHeader, raw);
+    if (!sig.ok) {
+      console.warn('[webhook] signature rejected:', sig.reason);
+      return sendJson(res, 400, { ok: false, error: 'Bad signature' });
+    }
+    let payload;
+    try { payload = JSON.parse(raw); }
+    catch (_e) { return sendJson(res, 400, { ok: false, error: 'Invalid JSON' }); }
+
+    const event = payload && payload.data && payload.data.attributes;
+    const type  = event && event.type;
+    const sessionObj = event && event.data; // the checkout_session object
+
+    if (type === 'checkout_session.payment.paid' && sessionObj) {
+      const sessionId = sessionObj.id;
+      const metadata  = (sessionObj.attributes && sessionObj.attributes.metadata) || {};
+
+      // Template unlocks share the same webhook; metadata.purchase_type
+      // tells us which flow this payment belongs to.
+      if (metadata.purchase_type === 'profile_template') {
+        const unlockId = metadata.unlock_id;
+        if (!unlockId) {
+          console.warn('[webhook] paid template session missing unlock_id:', sessionId);
+          return sendJson(res, 200, { ok: true, ignored: 'no_unlock_id' });
+        }
+        const r0 = await db.query(
+          `SELECT id, paymongo_session_id FROM va_template_unlocks WHERE id = $1`,
+          [unlockId]
+        );
+        const row = r0.rows[0];
+        if (!row || row.paymongo_session_id !== sessionId) {
+          console.warn('[webhook] template unlock/session mismatch', { unlockId, sessionId });
+          return sendJson(res, 200, { ok: true, ignored: 'mismatch' });
+        }
+        try {
+          const session = await paymongo.retrieveCheckoutSession(sessionId);
+          const paid = extractPaidPayment(session);
+          if (paid) {
+            await activateTemplateUnlock(unlockId, paid.paymentId, paid.method);
+            return sendJson(res, 200, { ok: true });
+          }
+        } catch (err) {
+          console.error('[webhook] template retrieve failed:', err && err.body ? err.body : err.message);
+          return sendJson(res, 502, { ok: false, error: 'Retrieve failed' });
+        }
+        return sendJson(res, 200, { ok: true });
+      }
+
+      const subId = metadata.subscription_id;
+      if (!subId) {
+        console.warn('[webhook] paid session missing subscription_id metadata:', sessionId);
+        return sendJson(res, 200, { ok: true, ignored: 'no_subscription_id' });
+      }
+      // Guard against spoofed metadata by requiring the session_id we stored.
+      const r = await db.query(
+        `SELECT id, paymongo_session_id FROM subscriptions WHERE id = $1`,
+        [subId]
+      );
+      const row = r.rows[0];
+      if (!row || row.paymongo_session_id !== sessionId) {
+        console.warn('[webhook] subscription/session mismatch', { subId, sessionId });
+        return sendJson(res, 200, { ok: true, ignored: 'mismatch' });
+      }
+      // Re-fetch rather than trusting the event body for payment details.
+      try {
+        const session = await paymongo.retrieveCheckoutSession(sessionId);
+        const paid = extractPaidPayment(session);
+        if (paid) {
+          await activateSubscription(subId, paid.paymentId, paid.method);
+          return sendJson(res, 200, { ok: true });
+        }
+      } catch (err) {
+        console.error('[webhook] retrieve session failed:', err && err.body ? err.body : err.message);
+        return sendJson(res, 502, { ok: false, error: 'Retrieve failed' });
+      }
+    }
+
+    return sendJson(res, 200, { ok: true, ignored: type || 'unknown' });
+  }
+
+  if (urlPath === '/api/subscription/cancel' && req.method === 'POST') {
+    const user = await currentUser(req);
+    if (!user) return sendJson(res, 401, { ok: false, error: 'Not signed in.' });
+    const sub = await findActiveSubscription(user.id);
+    if (!sub) return sendJson(res, 404, { ok: false, error: 'No active subscription.' });
+    const now = Date.now();
+    await db.query(
+      `UPDATE subscriptions SET status = 'canceled', canceled_at = $1, updated_at = $1
+       WHERE id = $2 AND status IN ('active','pending','past_due')`,
+      [now, sub.id]
+    );
+    await db.query(
+      `UPDATE accounts SET plan_cancel_at_period_end = TRUE WHERE id = $1`,
+      [user.id]
+    );
+    return sendJson(res, 200, { ok: true });
+  }
+}
+
+// ============================================================
+// Profile templates. The ₱500 one-time unlock flow lives here, alongside
+// template listing and selection. Catalog is in profile-templates.js.
+// The PayMongo webhook for template unlocks is handled inside
+// handleBilling's /api/webhooks/paymongo branch (metadata.purchase_type
+// === 'profile_template') so there's a single signed endpoint.
+// ============================================================
+
+async function activateTemplateUnlock(unlockId, paymentId, method) {
+  const now = Date.now();
+  await db.query(
+    `UPDATE va_template_unlocks
+        SET status = 'active',
+            paymongo_payment_id = COALESCE($1, paymongo_payment_id),
+            method = COALESCE($2, method),
+            activated_at = COALESCE(activated_at, $3)
+      WHERE id = $4 AND status = 'pending'`,
+    [paymentId, method, now, unlockId]
+  );
+  // Best-effort email receipt — mirrors the subscription activation flow.
+  try {
+    const r = await db.query(
+      `SELECT u.account_id, u.template_id, u.amount_centavos,
+              a.email, a.first_name AS "firstName"
+         FROM va_template_unlocks u
+         JOIN accounts a ON a.id = u.account_id
+        WHERE u.id = $1`,
+      [unlockId]
+    );
+    const row = r.rows[0];
+    const tpl = row && profileTemplates.get(row.template_id);
+    if (row && tpl) {
+      await sendNotificationEmail({
+        to: row.email,
+        firstName: row.firstName,
+        heading: `Template unlocked: ${tpl.name}`,
+        intro: `Your ${tpl.name} profile template is now unlocked. Pick it as your active template any time from your dashboard — it's yours for good.`,
+        ctaLabel: 'Pick template',
+        ctaPath: '/template-picker',
+      });
+    }
+  } catch (_e) { /* mail is non-fatal */ }
+}
+
+async function listUnlockedTemplateIdsFor(accountId) {
+  const r = await db.query(
+    `SELECT DISTINCT template_id FROM va_template_unlocks
+      WHERE account_id = $1 AND status = 'active'`,
+    [accountId]
+  );
+  return r.rows.map(row => row.template_id);
+}
+
+async function hasUnlocked(accountId, templateId) {
+  if (profileTemplates.isFree(templateId)) return true;
+  const r = await db.query(
+    `SELECT 1 FROM va_template_unlocks
+      WHERE account_id = $1 AND template_id = $2 AND status = 'active'
+      LIMIT 1`,
+    [accountId, templateId]
+  );
+  return r.rows.length > 0;
+}
+
+async function handleProfileTemplates(req, res, urlPath) {
+  // Catalog + per-user unlock + selection state. Readable by anyone;
+  // unlocks/selection are only filled in when the request is signed in.
+  if (urlPath === '/api/profile-templates' && req.method === 'GET') {
+    const user = await currentUser(req);
+    const unlocked = {};
+    let activeId = profileTemplates.DEFAULT_TEMPLATE_ID;
+    if (user && user.role === 'va') {
+      const ids = await listUnlockedTemplateIdsFor(user.id);
+      for (const id of ids) unlocked[id] = true;
+      if (user.profileTemplateId && profileTemplates.exists(user.profileTemplateId)) {
+        activeId = user.profileTemplateId;
+      }
+    }
+    return sendJson(res, 200, {
+      ok: true,
+      templates: profileTemplates.publicCatalog(),
+      defaultId: profileTemplates.DEFAULT_TEMPLATE_ID,
+      activeId,
+      unlocked,
+      currency: 'PHP',
+      pricePhp: profileTemplates.PREMIUM_PRICE_CENTAVOS / 100,
+      paymongo: {
+        configured: paymongo.isConfigured(),
+      },
+    });
+  }
+
+  // Change active template. Free = always allowed. Premium = must own.
+  if (urlPath === '/api/profile-templates/select' && req.method === 'POST') {
+    const user = await currentUser(req);
+    if (!user) return sendJson(res, 401, { ok: false, error: 'Not signed in.' });
+    if (user.role !== 'va') return sendJson(res, 403, { ok: false, error: 'VAs only.' });
+    let body;
+    try { body = JSON.parse(await readBody(req)); }
+    catch (_e) { return sendJson(res, 400, { ok: false, error: 'Invalid JSON' }); }
+    const templateId = String(body.templateId || '').trim();
+    if (!profileTemplates.exists(templateId)) {
+      return sendJson(res, 400, { ok: false, error: 'Unknown template.' });
+    }
+    if (profileTemplates.isPremium(templateId)) {
+      const owns = await hasUnlocked(user.id, templateId);
+      if (!owns) return sendJson(res, 402, { ok: false, error: 'Unlock this template first.' });
+    }
+    await db.query(
+      `UPDATE accounts SET profile_template_id = $1 WHERE id = $2`,
+      [templateId, user.id]
+    );
+    return sendJson(res, 200, { ok: true, activeId: templateId });
+  }
+
+  // Initiate PayMongo checkout for a single premium template. Reuses the
+  // same Checkout Session mechanism as plan upgrades; the webhook branch
+  // in handleBilling uses metadata.purchase_type to route the activation.
+  if (urlPath === '/api/profile-templates/purchase' && req.method === 'POST') {
+    const user = await currentUser(req);
+    if (!user) return sendJson(res, 401, { ok: false, error: 'Not signed in.' });
+    if (user.role !== 'va') return sendJson(res, 403, { ok: false, error: 'VAs only.' });
+    if (!user.verified) return sendJson(res, 403, { ok: false, error: 'Verify your email before purchasing.' });
+    if (!paymongo.isConfigured()) return sendJson(res, 503, { ok: false, error: 'Payments are not configured. Try again later.' });
+    if (!rateLimit('tpl_checkout:' + user.id, 10, 10 * 60 * 1000)) {
+      return sendJson(res, 429, { ok: false, error: 'Too many checkout attempts. Try again in a few minutes.' });
+    }
+    let body;
+    try { body = JSON.parse(await readBody(req)); }
+    catch (_e) { return sendJson(res, 400, { ok: false, error: 'Invalid JSON' }); }
+    const templateId = String(body.templateId || '').trim();
+    const tpl = profileTemplates.get(templateId);
+    if (!tpl) return sendJson(res, 400, { ok: false, error: 'Unknown template.' });
+    if (tpl.tier !== 'premium') return sendJson(res, 400, { ok: false, error: 'This template is free — just select it.' });
+
+    // Short-circuit if the VA already owns it.
+    if (await hasUnlocked(user.id, templateId)) {
+      return sendJson(res, 409, { ok: false, error: 'You already own this template.' });
+    }
+
+    const now = Date.now();
+    const unlockId = 'tpl_' + crypto.randomBytes(10).toString('hex');
+    const amountCentavos = profileTemplates.PREMIUM_PRICE_CENTAVOS;
+    const baseUrl = (process.env.BASE_URL || '').replace(/\/+$/, '');
+
+    try {
+      const session = await paymongo.createCheckoutSession({
+        amountCentavos,
+        currency: 'PHP',
+        description: `Jobseekers.ph — ${tpl.name} profile template`,
+        lineItemName: `${tpl.name} profile template (lifetime unlock)`,
+        successUrl: `${baseUrl}/template-picker?result=success&unlock=${unlockId}`,
+        cancelUrl:  `${baseUrl}/template-picker?result=failed&unlock=${unlockId}`,
+        customerEmail: user.email,
+        metadata: {
+          purchase_type: 'profile_template',
+          unlock_id: unlockId,
+          account_id: user.id,
+          template_id: templateId,
+        },
+      });
+      const sessionId  = session && session.data && session.data.id;
+      const checkoutUrl = session && session.data && session.data.attributes
+        && session.data.attributes.checkout_url;
+      if (!sessionId || !checkoutUrl) throw new Error('PayMongo returned no checkout_url');
+
+      await db.query(
+        `INSERT INTO va_template_unlocks
+           (id, account_id, template_id, status, amount_centavos, currency,
+            paymongo_session_id, created_at)
+         VALUES ($1,$2,$3,'pending',$4,'PHP',$5,$6)`,
+        [unlockId, user.id, templateId, amountCentavos, sessionId, now]
+      );
+      return sendJson(res, 200, {
+        ok: true,
+        unlockId,
+        redirectUrl: checkoutUrl,
+      });
+    } catch (err) {
+      console.error('[tpl checkout] paymongo error:', err && err.body ? err.body : err.message);
+      return sendJson(res, 502, { ok: false, error: 'Payment provider error. Try again in a moment.' });
+    }
+  }
+
+  // Fallback confirm when the user returns to /template-picker before our
+  // webhook has landed. Re-fetches the session, activates on 'paid'.
+  if (urlPath === '/api/profile-templates/confirm' && req.method === 'POST') {
+    const user = await currentUser(req);
+    if (!user) return sendJson(res, 401, { ok: false, error: 'Not signed in.' });
+    let body;
+    try { body = JSON.parse(await readBody(req)); }
+    catch (_e) { return sendJson(res, 400, { ok: false, error: 'Invalid JSON' }); }
+    const unlockId = String(body.unlockId || '');
+    if (!unlockId) return sendJson(res, 400, { ok: false, error: 'Missing unlockId' });
+
+    const r = await db.query(
+      `SELECT id, account_id, template_id, status, paymongo_session_id
+         FROM va_template_unlocks WHERE id = $1`,
+      [unlockId]
+    );
+    const row = r.rows[0];
+    if (!row || row.account_id !== user.id) return sendJson(res, 404, { ok: false, error: 'Unlock not found.' });
+    if (row.status === 'active') return sendJson(res, 200, { ok: true, status: 'active', templateId: row.template_id });
+    if (!row.paymongo_session_id) return sendJson(res, 409, { ok: false, error: 'No session to confirm.' });
+
+    try {
+      const session = await paymongo.retrieveCheckoutSession(row.paymongo_session_id);
+      const paid = extractPaidPayment(session);
+      if (paid) {
+        await activateTemplateUnlock(unlockId, paid.paymentId, paid.method);
+        return sendJson(res, 200, { ok: true, status: 'active', templateId: row.template_id });
+      }
+      return sendJson(res, 200, { ok: true, status: 'pending' });
+    } catch (err) {
+      console.error('[tpl confirm] paymongo error:', err && err.body ? err.body : err.message);
+      return sendJson(res, 502, { ok: false, error: 'Could not reach payment provider.' });
+    }
+  }
+
+  return false;
+}
+
 // Speed test endpoints for setup-check.html
 const SPEED_CHUNK = crypto.randomBytes(1024 * 1024); // random so it can't be compressed
 const MAX_TEST_BYTES = 50 * 1024 * 1024;
@@ -4200,6 +4813,10 @@ const server = http.createServer(async (req, res) => {
       if (handledReports) return;
       const handledForum = await handleForum(req, res, urlPath);
       if (handledForum) return;
+      const handledBilling = await handleBilling(req, res, urlPath);
+      if (handledBilling) return;
+      const handledProfileTpl = await handleProfileTemplates(req, res, urlPath);
+      if (handledProfileTpl) return;
       const handled = await handleAuth(req, res, urlPath);
       if (handled) return;
     } catch (err) {
@@ -4241,9 +4858,23 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       // Check real VA accounts too so signed-up users have a vanity URL.
+      // Real signups also pick a profile template — serve that file if
+      // it exists on disk; fall back to the default renderer otherwise.
       try {
         const acc = await findVaAccountBySlug(slugLower);
-        if (acc) { tryServe(res, path.join(ROOT, 'va-profile.html')); return; }
+        if (acc) {
+          const tplId = profileTemplates.exists(acc.profileTemplateId)
+            ? acc.profileTemplateId
+            : profileTemplates.DEFAULT_TEMPLATE_ID;
+          const tplFile = profileTemplates.fileFor(tplId);
+          const candidate = tplFile ? path.join(ROOT, tplFile) : null;
+          if (candidate && candidate.startsWith(ROOT + path.sep) && fs.existsSync(candidate)) {
+            tryServe(res, candidate);
+          } else {
+            tryServe(res, path.join(ROOT, 'va-profile.html'));
+          }
+          return;
+        }
       } catch (e) { /* fall through to 404 */ }
       notFound(res);
     });

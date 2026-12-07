@@ -492,6 +492,12 @@ ALTER TABLE accounts ADD COLUMN IF NOT EXISTS suspend_reason  TEXT;
 ALTER TABLE accounts ADD COLUMN IF NOT EXISTS last_seen_at    BIGINT;
 ALTER TABLE accounts ADD COLUMN IF NOT EXISTS admin_notes     TEXT;
 
+-- Legacy bcrypt ($2y$ / $2a$ / $2b$) hash carried over from the old PHP site
+-- during the user import. Login tries scrypt first (new/upgraded accounts),
+-- then falls back to bcrypt here; on a successful bcrypt match the password
+-- is re-hashed with scrypt and this column is cleared.
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS legacy_password_hash TEXT;
+
 CREATE INDEX IF NOT EXISTS idx_accounts_role     ON accounts (role);
 CREATE INDEX IF NOT EXISTS idx_accounts_created  ON accounts (created_at DESC);
 
@@ -602,3 +608,99 @@ ALTER TABLE contact_messages ADD COLUMN IF NOT EXISTS admin_note   TEXT;
 
 CREATE INDEX IF NOT EXISTS idx_contact_messages_unhandled
   ON contact_messages (created_at DESC) WHERE handled_at IS NULL;
+
+-- ============================================================
+-- Subscriptions. Paid-plan state for an account. PayMongo is the processor;
+-- v1 uses the Checkout Sessions flow (hosted page — cards, GCash, PayMaya,
+-- GrabPay, and online banking where the merchant is approved). No stored
+-- card on day 1: every renewal period we email a pay-now link ahead of
+-- plan_renews_at and downgrade on expiry if the user skips it.
+--
+-- `method` is NULL at insert (we don't know which method the user will pick
+-- on PayMongo's page) and populated from the webhook/confirm once the
+-- payment succeeds. No CHECK on the value — we trust what PayMongo reports
+-- (card, gcash, paymaya, grab_pay, dob, dob_ubp, brankas_*, qrph, …).
+-- ============================================================
+
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS plan_id        TEXT;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS plan_status    TEXT NOT NULL DEFAULT 'free'
+                                   CHECK (plan_status IN ('free','trialing','active','past_due','canceled'));
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS plan_renews_at BIGINT;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS plan_cancel_at_period_end BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE TABLE IF NOT EXISTS subscriptions (
+  id                       TEXT PRIMARY KEY,
+  account_id               TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  plan_id                  TEXT NOT NULL,
+  status                   TEXT NOT NULL
+                             CHECK (status IN ('pending','active','past_due','canceled')),
+  method                   TEXT,
+  billing_cycle            TEXT NOT NULL DEFAULT 'monthly'
+                             CHECK (billing_cycle IN ('monthly')),
+  amount_centavos          BIGINT NOT NULL,
+  currency                 TEXT NOT NULL DEFAULT 'PHP',
+  paymongo_session_id      TEXT,
+  paymongo_payment_id      TEXT,
+  current_period_start     BIGINT,
+  current_period_end       BIGINT,
+  canceled_at              BIGINT,
+  created_at               BIGINT NOT NULL,
+  updated_at               BIGINT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_subs_account ON subscriptions (account_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_subs_active  ON subscriptions (account_id) WHERE status = 'active';
+
+-- Migration path for existing dev DBs that were created against the old
+-- Magpie schema. Idempotent: on a fresh install these are no-ops. The
+-- auto-generated CHECK name `subscriptions_method_check` was created by
+-- the old enum constraint on `method` — drop it so PayMongo can report
+-- values like `card` / `grab_pay` without blowing up the insert.
+ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS paymongo_session_id TEXT;
+ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS paymongo_payment_id TEXT;
+ALTER TABLE subscriptions ALTER COLUMN method DROP NOT NULL;
+ALTER TABLE subscriptions DROP CONSTRAINT IF EXISTS subscriptions_method_check;
+ALTER TABLE subscriptions DROP COLUMN IF EXISTS magpie_latest_source_id;
+ALTER TABLE subscriptions DROP COLUMN IF EXISTS magpie_latest_charge_id;
+CREATE INDEX IF NOT EXISTS idx_subs_due     ON subscriptions (current_period_end) WHERE status = 'active';
+
+-- ============================================================
+-- Profile templates. A VA can pick one "skin" for their public /<slug>
+-- page. Seven templates are free; the other thirty are premium at ₱500
+-- each, unlocked individually via PayMongo Checkout. The catalog lives
+-- in profile-templates.js — this schema only stores:
+--   * which template each VA is currently using
+--   * which premium templates they've paid to unlock
+--
+-- `profile_template_id` on `accounts` is the active selection. Free
+-- templates are always valid; premium templates must have a matching
+-- `va_template_unlocks` row with status='active' before `/api/profile-
+-- templates/select` will accept them.
+-- ============================================================
+
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS profile_template_id TEXT NOT NULL DEFAULT 'classic';
+
+CREATE TABLE IF NOT EXISTS va_template_unlocks (
+  id                   TEXT PRIMARY KEY,
+  account_id           TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  template_id          TEXT NOT NULL,
+  status               TEXT NOT NULL
+                         CHECK (status IN ('pending', 'active', 'refunded')),
+  amount_centavos      BIGINT NOT NULL,
+  currency             TEXT NOT NULL DEFAULT 'PHP',
+  paymongo_session_id  TEXT,
+  paymongo_payment_id  TEXT,
+  method               TEXT,
+  created_at           BIGINT NOT NULL,
+  activated_at         BIGINT
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_va_template_unlocks_one_active_per_tpl
+  ON va_template_unlocks (account_id, template_id)
+  WHERE status = 'active';
+
+CREATE INDEX IF NOT EXISTS idx_va_template_unlocks_account
+  ON va_template_unlocks (account_id);
+
+CREATE INDEX IF NOT EXISTS idx_va_template_unlocks_session
+  ON va_template_unlocks (paymongo_session_id);

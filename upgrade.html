@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upgrade your plan — Jobseekers.ph</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .up-wrap { max-width: 920px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+    .up-topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; }
+    .up-hero h1 { font-family: Poppins, Arial, sans-serif; font-size: 1.875rem; font-weight: 800; color: var(--dark); margin: 0 0 0.25rem; }
+    .up-hero p  { color: var(--text-light); margin: 0 0 1.75rem; }
+    .up-card { background:#fff; border:1px solid var(--border); border-radius: 1rem; padding: 1.5rem; }
+    .up-current { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom: 1.5rem; }
+    .up-current-chip { display:inline-flex; align-items:center; gap:0.5rem; background:#EEF2FF; color:#4338CA; font-weight:600; font-size:0.8125rem; padding:0.375rem 0.75rem; border-radius:999px; }
+    .up-plans { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .up-plan { background:#fff; border:2px solid var(--border); border-radius:1rem; padding: 1.25rem; cursor: pointer; transition: all 0.15s; position: relative; }
+    .up-plan:hover { border-color: #C7D2FE; }
+    .up-plan.selected { border-color: var(--primary); background: #F5F3FF; }
+    .up-plan.current { opacity: 0.6; cursor: not-allowed; }
+    .up-plan-name { font-family: Poppins, Arial, sans-serif; font-weight: 700; font-size: 1.125rem; color: var(--dark); margin: 0 0 0.25rem; }
+    .up-plan-price { font-family: Poppins, Arial, sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--dark); margin: 0.5rem 0 0.125rem; }
+    .up-plan-price small { font-weight: 400; color: var(--text-light); font-size: 0.8125rem; }
+    .up-plan-usd { font-size: 0.75rem; color: var(--text-light); margin-bottom: 0.75rem; }
+    .up-plan-feats { list-style: none; padding: 0; margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--text); line-height: 1.75; }
+    .up-plan-feats li i { color: var(--success); margin-right: 0.375rem; }
+    .up-methods-section { margin-top: 0.75rem; }
+    .up-method-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); margin: 0.75rem 0 0.5rem; }
+    .up-methods { display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.625rem; }
+    .up-method { border:2px solid var(--border); border-radius: 0.75rem; padding: 0.75rem 0.5rem; cursor: pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.375rem; transition: all 0.15s; background:#fff; font-size: 0.8125rem; font-weight: 600; color: var(--dark); min-height: 72px; }
+    .up-method:hover { border-color: #C7D2FE; }
+    .up-method.selected { border-color: var(--primary); background: #F5F3FF; color: var(--primary); }
+    .up-method i { font-size: 1.375rem; }
+    .err { color: var(--danger); font-size: 0.8125rem; margin-top: 0.5rem; }
+    .trust { display:flex; align-items:flex-start; gap:0.5rem; font-size: 0.75rem; color: var(--text-light); margin-top: 0.75rem; }
+    .trust i { margin-top: 0.125rem; }
+  </style>
+</head>
+<body style="background:#F8FAFC;">
+
+<div class="up-wrap">
+  <div class="up-topbar">
+    <a href="index" class="navbar-logo">
+      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      Jobseekers<span class="dot">.ph</span>
+    </a>
+    <a href="#" id="backLink" class="btn btn-ghost btn-sm"><i class="fas fa-arrow-left"></i> Back</a>
+  </div>
+
+  <div class="up-hero">
+    <h1>Upgrade your plan</h1>
+    <p>Unlock more applications, priority placement, and lower platform fees. Billed monthly, cancel any time.</p>
+  </div>
+
+  <!-- Return banner (PayMongo redirects here after the hosted checkout page) -->
+  <div id="returnBanner" hidden class="up-card" style="margin-bottom:1.25rem; border-left:4px solid var(--primary);">
+    <div id="returnSuccess" hidden>
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <i class="fas fa-spinner fa-spin" style="font-size:1.5rem; color:var(--primary);"></i>
+        <div>
+          <strong style="color:var(--dark);">Confirming your payment with PayMongo…</strong>
+          <p style="margin:0.25rem 0 0; color:var(--text-light); font-size:0.875rem;">This usually takes a few seconds. We'll take you to your dashboard once it clears.</p>
+        </div>
+      </div>
+    </div>
+    <div id="returnPending" hidden>
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <i class="fas fa-hourglass-half" style="font-size:1.5rem; color:var(--accent);"></i>
+        <div>
+          <strong style="color:var(--dark);">Payment is still processing.</strong>
+          <p style="margin:0.25rem 0 0; color:var(--text-light); font-size:0.875rem;">Give it a minute. We'll email you when it clears — or reload this page.</p>
+        </div>
+      </div>
+    </div>
+    <div id="returnFailed" hidden>
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <i class="fas fa-triangle-exclamation" style="font-size:1.75rem; color:var(--danger);"></i>
+        <div>
+          <strong style="color:var(--dark);">Payment didn't go through.</strong>
+          <p style="margin:0.25rem 0 0; color:var(--text-light); font-size:0.875rem;">No charge was made. Pick a plan below to try again.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loaded state -->
+  <div id="upRoot" hidden>
+    <div class="up-current">
+      <div>
+        <div style="font-size:0.75rem; color:var(--text-light); text-transform:uppercase; letter-spacing:0.05em; font-weight:600;">Current plan</div>
+        <div id="curName" style="font-family:Poppins,Arial,sans-serif; font-weight:700; font-size:1.25rem; color:var(--dark);">—</div>
+      </div>
+      <div id="curChip" class="up-current-chip" hidden><i class="fas fa-check-circle"></i> <span id="curChipText"></span></div>
+    </div>
+
+    <h2 class="dash-section-title" style="margin:1.25rem 0 0.75rem;"><i class="fas fa-rocket" style="color:var(--primary);"></i> Choose a plan</h2>
+    <div class="up-plans" id="planList"></div>
+
+    <div id="checkoutCard" class="up-card" hidden>
+      <h2 class="dash-section-title" style="margin:0 0 0.5rem;"><i class="fas fa-credit-card" style="color:var(--primary);"></i> Secure checkout</h2>
+      <p style="color:var(--text-light); font-size:0.875rem; margin:0 0 0.75rem;">You'll be redirected to PayMongo's secure checkout to pay with your preferred method.</p>
+      <div class="up-methods" style="grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));">
+        <div class="up-method" style="cursor:default;"><i class="fas fa-credit-card"></i> Card</div>
+        <div class="up-method" style="cursor:default;"><i class="fas fa-mobile-alt"></i> GCash</div>
+        <div class="up-method" style="cursor:default;"><i class="fas fa-wallet"></i> PayMaya</div>
+        <div class="up-method" style="cursor:default;"><i class="fas fa-car"></i> GrabPay</div>
+      </div>
+
+      <div class="trust">
+        <i class="fas fa-info-circle"></i>
+        <span>We'll email you a renewal link each month before your plan expires. Cancel any time from your dashboard.</span>
+      </div>
+
+      <div class="err" id="payErr" hidden></div>
+
+      <div style="margin-top:1.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:0.75rem; color:var(--text-light);">You'll be charged</div>
+          <div id="payAmount" style="font-family:Poppins,Arial,sans-serif; font-weight:800; font-size:1.375rem; color:var(--dark);">—</div>
+          <div id="payUsd" style="font-size:0.75rem; color:var(--text-light);"></div>
+        </div>
+        <button id="payBtn" class="btn btn-primary" disabled><i class="fas fa-lock"></i> Continue to PayMongo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading / unauth / error states -->
+  <div id="upLoading" class="up-card" style="text-align:center;">
+    <i class="fas fa-spinner fa-spin" style="font-size:1.5rem; color:var(--primary);"></i>
+    <p style="margin:0.75rem 0 0; color:var(--text-light);">Loading your plan…</p>
+  </div>
+  <div id="upUnauth" class="up-card" hidden style="text-align:center;">
+    <i class="fas fa-lock" style="font-size:2rem; color:var(--primary); margin-bottom:0.5rem;"></i>
+    <h3>Sign in to upgrade</h3>
+    <p style="color:var(--text-light);">You need an account to upgrade. It's free to create one.</p>
+    <a href="auth" class="btn btn-primary">Sign in or register</a>
+  </div>
+  <div id="upOffline" class="up-card" hidden style="text-align:center;">
+    <i class="fas fa-triangle-exclamation" style="font-size:2rem; color:var(--warning); margin-bottom:0.5rem;"></i>
+    <h3>Payments aren't live yet</h3>
+    <p style="color:var(--text-light);">Our billing is being switched on. Check back shortly, or email <a href="mailto:support@jobseekers.ph">support@jobseekers.ph</a>.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const centavos = n => '₱' + (Number(n || 0) / 100).toLocaleString('en-PH', { minimumFractionDigits: 2 });
+  const money = n => '$' + Number(n || 0).toFixed(2);
+  const show = (id, v = true) => { const el = $(id); if (el) el.hidden = !v; };
+  const q = new URLSearchParams(location.search);
+
+  let me = null;
+  let plansMap = {};
+  let currentPlanId = null;
+  let targetPlanId  = q.get('plan') || null;
+  let configured = false;
+  let submitting = false;
+
+  async function load() {
+    const [subRes, planRes] = await Promise.all([
+      fetch('/api/subscription', { cache: 'no-store' }),
+      fetch('/api/plans',        { cache: 'no-store' }),
+    ]);
+    if (subRes.status === 401) { show('upLoading', false); show('upUnauth', true); return; }
+    const sub = await subRes.json();
+    const plansJson = await planRes.json();
+    plansMap = plansJson.plans || {};
+    configured = !!(plansJson.paymongo && plansJson.paymongo.configured);
+
+    const meRes = await fetch('/api/me', { cache: 'no-store' });
+    me = (await meRes.json()).user;
+    currentPlanId = sub.planId;
+
+    if (!configured) { show('upLoading', false); show('upOffline', true); return; }
+
+    renderCurrent(sub);
+    renderPlans();
+    renderCheckout();
+    await handleReturn(sub);
+    show('upLoading', false);
+    show('upRoot', true);
+  }
+
+  async function handleReturn(sub) {
+    const result = q.get('result');
+    const subId  = q.get('sub');
+    if (!result) return;
+    show('returnBanner', true);
+    if (result === 'failed' || !subId) {
+      show('returnFailed', true);
+      return;
+    }
+    show('returnSuccess', true);
+
+    // The redirect URL alone isn't proof of payment — the webhook is the
+    // source of truth. While we wait for it to land, poll /confirm, which
+    // re-fetches the checkout session from PayMongo and activates if any
+    // payment on it is 'paid'.
+    const target = async () => (me && me.role === 'va') ? 'dashboard-va' : 'dashboard-client';
+    let tries = 0;
+    while (tries < 10) {
+      try {
+        const r = await (await fetch('/api/subscription/confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subscriptionId: subId }),
+        })).json();
+        if (r.ok && r.status === 'active') {
+          location.href = await target();
+          return;
+        }
+      } catch (_e) {}
+      tries++;
+      await new Promise(res => setTimeout(res, 1500));
+    }
+    // Still pending after ~15s — show "still processing" state. The
+    // webhook will catch up and activate even after they leave.
+    show('returnSuccess', false);
+    show('returnPending', true);
+  }
+
+  function renderCurrent(sub) {
+    const p = plansMap[currentPlanId];
+    $('curName').textContent = p ? p.name : '—';
+    if (sub && sub.status === 'active') {
+      const ends = sub.renewsAt ? new Date(sub.renewsAt).toLocaleDateString() : null;
+      $('curChipText').textContent = ends ? ('Renews ' + ends) : 'Active';
+      show('curChip', true);
+    }
+  }
+
+  function renderPlans() {
+    const role = me && me.role;
+    const paid = Object.values(plansMap)
+      .filter(p => p.role === role && p.tier === 'paid')
+      .sort((a, b) => (a.phpCentavos || 0) - (b.phpCentavos || 0));
+    const html = paid.map(p => {
+      const isCurrent = p.id === currentPlanId;
+      const feats = featureHighlights(p);
+      return `
+        <div class="up-plan ${p.id === targetPlanId ? 'selected' : ''} ${isCurrent ? 'current' : ''}" data-plan="${p.id}">
+          <div class="up-plan-name">${p.name}</div>
+          <div class="up-plan-price">${centavos(p.phpCentavos)}<small>/mo</small></div>
+          <div class="up-plan-usd">≈ ${money(p.usd)} / month</div>
+          <ul class="up-plan-feats">${feats.map(f => '<li><i class="fas fa-check"></i>' + f + '</li>').join('')}</ul>
+          ${isCurrent ? '<div style="margin-top:0.75rem; font-size:0.75rem; color:var(--text-light); font-weight:600;">Your current plan</div>' : ''}
+        </div>`;
+    }).join('');
+    $('planList').innerHTML = html || '<div class="up-card" style="text-align:center;">No paid plans available for your account type.</div>';
+    $('planList').querySelectorAll('.up-plan').forEach(el => {
+      el.addEventListener('click', () => {
+        if (el.classList.contains('current')) return;
+        targetPlanId = el.dataset.plan;
+        $('planList').querySelectorAll('.up-plan').forEach(e => e.classList.toggle('selected', e.dataset.plan === targetPlanId));
+        renderCheckout();
+      });
+    });
+  }
+
+  function featureHighlights(p) {
+    const out = [];
+    if (p.platformFeePercent != null) out.push(`${p.platformFeePercent}% platform fee`);
+    if (p.limits) {
+      if (p.limits.monthlyApplications === null) out.push('Unlimited applications');
+      if (p.limits.activeJobs === null)          out.push('Unlimited job posts');
+      if (p.limits.featured)                     out.push('Featured profile badge');
+      if (p.limits.prioritySearch)               out.push('Priority search placement');
+      if (p.limits.topPlacement)                 out.push('Top search placement');
+      if (p.limits.priorityMatch)                out.push('Priority candidate matching');
+      if (p.limits.featuredPostsPerMonth === null) out.push('Unlimited featured posts');
+      else if (p.limits.featuredPostsPerMonth)   out.push(`${p.limits.featuredPostsPerMonth} featured posts/mo`);
+      if (p.limits.accountManager)               out.push('Dedicated account manager');
+    }
+    return out.slice(0, 5);
+  }
+
+  function renderCheckout() {
+    const plan = targetPlanId && plansMap[targetPlanId];
+    show('checkoutCard', !!plan);
+    if (!plan) return;
+    $('payAmount').textContent = centavos(plan.phpCentavos) + ' / month';
+    $('payUsd').textContent = '≈ ' + money(plan.usd) + ' / month';
+    updatePayBtn();
+  }
+
+  function updatePayBtn() {
+    const ready = !!targetPlanId && !submitting;
+    $('payBtn').disabled = !ready;
+    $('payBtn').innerHTML = submitting
+      ? '<i class="fas fa-spinner fa-spin"></i> Redirecting…'
+      : '<i class="fas fa-lock"></i> Continue to PayMongo';
+  }
+
+  $('payBtn').addEventListener('click', async () => {
+    if (submitting) return;
+    $('payErr').hidden = true;
+    submitting = true; updatePayBtn();
+    try {
+      const r = await (await fetch('/api/subscription/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planId: targetPlanId }),
+      })).json();
+      if (!r.ok) throw new Error(r.error || 'Checkout failed');
+      if (!r.redirectUrl) throw new Error('Payment provider did not return a checkout URL.');
+      location.href = r.redirectUrl;
+    } catch (err) {
+      $('payErr').textContent = err.message || 'Payment failed. Try again.';
+      $('payErr').hidden = false;
+      submitting = false; updatePayBtn();
+    }
+  });
+
+  $('backLink').addEventListener('click', e => {
+    e.preventDefault();
+    if (document.referrer && new URL(document.referrer).origin === location.origin) history.back();
+    else location.href = 'pricing';
+  });
+
+  load().catch(err => {
+    console.error('upgrade load failed:', err);
+    $('upLoading').innerHTML = '<p style="color:var(--danger);">Failed to load your plan. Reload the page?</p>';
+  });
+})();
+</script>
+</body>
+</html>

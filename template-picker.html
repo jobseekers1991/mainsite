@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Templates — Jobseekers.ph</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&family=Playfair+Display:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&family=DM+Serif+Display&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .tp-page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .tp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .tp-head h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 0.35rem;
+    }
+    .tp-head p {
+      color: #64748b;
+      font-size: 0.9375rem;
+      max-width: 60ch;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .tp-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 9999px;
+      padding: 4px;
+      margin: 1.5rem 0 1.25rem;
+    }
+    .tp-tab {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #475569;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tp-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .tp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .tp-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .tp-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 32px -24px rgba(15, 23, 42, 0.25);
+      border-color: #cbd5e1;
+    }
+    .tp-card.active-card {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .tp-preview {
+      aspect-ratio: 16 / 10;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+    }
+    .tp-preview-inner {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    .tp-preview-text {
+      position: relative;
+      text-align: center;
+      padding: 1.25rem;
+      z-index: 2;
+    }
+    .tp-preview-text .big {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    .tp-preview-text .small {
+      font-size: 0.75rem;
+      opacity: 0.75;
+      font-weight: 500;
+    }
+    .tp-lock {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .tp-lock.free  { background: rgba(5, 150, 105, 0.9); }
+    .tp-lock.owned { background: rgba(37, 99, 235, 0.9); }
+    .tp-active-pill {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .tp-body {
+      padding: 1rem 1.1rem 1.25rem;
+    }
+    .tp-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: #0f172a;
+      margin: 0 0 0.2rem;
+    }
+    .tp-tagline {
+      font-size: 0.8125rem;
+      color: #64748b;
+      margin: 0 0 0.9rem;
+      line-height: 1.5;
+    }
+    .tp-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .tp-price {
+      margin-left: auto;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .tp-price.free { color: #059669; }
+    .tp-btn {
+      font-family: inherit;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s;
+    }
+    .tp-btn-primary { background: #2563eb; color: #ffffff; }
+    .tp-btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    .tp-btn-ghost { background: #f1f5f9; color: #0f172a; }
+    .tp-btn-ghost:hover:not(:disabled) { background: #e2e8f0; }
+    .tp-btn-success { background: #059669; color: #ffffff; }
+    .tp-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .tp-swatch {
+      display: inline-flex;
+      gap: 3px;
+      margin-top: 0.1rem;
+    }
+    .tp-swatch span {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .tp-empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #64748b;
+    }
+    .tp-toast {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1rem;
+      border-radius: 0.6rem;
+      font-size: 0.875rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.3);
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .tp-toast.show { opacity: 1; transform: translateY(0); }
+    .tp-toast.err  { background: #dc2626; }
+    .tp-toast.ok   { background: #059669; }
+    .tp-modal-wrap {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      display: none; align-items: center; justify-content: center;
+      z-index: 9998; padding: 1rem;
+    }
+    .tp-modal-wrap.show { display: flex; }
+    .tp-modal {
+      background: #ffffff; max-width: 440px; width: 100%;
+      border-radius: 1rem; padding: 1.75rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .tp-modal h3 {
+      font-family: 'Poppins', sans-serif; font-size: 1.25rem; font-weight: 700;
+      color: #0f172a; margin: 0 0 0.5rem;
+    }
+    .tp-modal p { color: #475569; font-size: 0.9375rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    .tp-modal .tp-summary {
+      background: #f8fafc; border-radius: 0.6rem; padding: 0.9rem 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.25rem; font-size: 0.9375rem;
+    }
+    .tp-modal .tp-summary strong { color: #0f172a; }
+    .tp-modal-actions { display: flex; gap: 0.6rem; justify-content: flex-end; }
+    .tp-signin-note {
+      margin-top: 1.5rem;
+      padding: 0.9rem 1rem;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      border-radius: 0.6rem;
+      font-size: 0.875rem;
+      color: #92400e;
+      display: none;
+    }
+    .tp-signin-note.show { display: block; }
+  </style>
+</head>
+<body style="background:#f8fafc;min-height:100vh;">
+
+<div class="tp-page">
+
+  <div class="tp-head">
+    <div>
+      <h1>Choose your profile template</h1>
+      <p>Your public profile is your pitch. Pick a template that fits your brand — switch any time. Seven are free; the premium collection unlocks one-at-a-time for ₱500 each, forever.</p>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-shrink:0;">
+      <a href="/edit-profile" class="btn btn-ghost btn-sm"><i class="fas fa-arrow-left"></i> Back to editor</a>
+      <a id="tpViewLink" href="#" target="_blank" class="btn btn-outline-primary btn-sm"><i class="fas fa-external-link-alt"></i> View my profile</a>
+    </div>
+  </div>
+
+  <div class="tp-signin-note" id="tpSignInNote">
+    <i class="fas fa-info-circle"></i>
+    You need to be signed in as a VA to pick a template. <a href="/auth" style="color:#92400e;font-weight:700;">Sign in</a>.
+  </div>
+
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab active" data-filter="all"     role="tab">All (37)</button>
+    <button class="tp-tab"        data-filter="free"    role="tab">Free (7)</button>
+    <button class="tp-tab"        data-filter="premium" role="tab">Premium (30)</button>
+    <button class="tp-tab"        data-filter="owned"   role="tab">My library</button>
+  </div>
+
+  <div id="tpGrid" class="tp-grid"></div>
+  <div id="tpEmpty" class="tp-empty" style="display:none;">No templates to show in this view yet.</div>
+</div>
+
+<div class="tp-modal-wrap" id="tpModal" role="dialog" aria-modal="true" aria-labelledby="tpModalTitle">
+  <div class="tp-modal">
+    <h3 id="tpModalTitle">Unlock this template</h3>
+    <p id="tpModalBody">You'll be redirected to PayMongo to pay via GCash, PayMaya, card, or GrabPay. Once paid, the template is yours forever — switch to it any time.</p>
+    <div class="tp-summary">
+      <div>
+        <div style="font-size:0.75rem;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.2rem;">You're unlocking</div>
+        <strong id="tpModalTpl">—</strong>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:0.75rem;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.2rem;">One-time</div>
+        <strong id="tpModalPrice">₱500</strong>
+      </div>
+    </div>
+    <div class="tp-modal-actions">
+      <button class="tp-btn tp-btn-ghost"   id="tpModalCancel">Cancel</button>
+      <button class="tp-btn tp-btn-primary" id="tpModalConfirm"><i class="fas fa-lock-open"></i> Continue to pay</button>
+    </div>
+  </div>
+</div>
+
+<div class="tp-toast" id="tpToast"></div>
+
+<script>
+  var state = {
+    templates: {},
+    unlocked: {},
+    activeId: 'classic',
+    me: null,
+    filter: 'all',
+    chosen: null,
+  };
+
+  function toast(msg, kind) {
+    var t = document.getElementById('tpToast');
+    t.className = 'tp-toast' + (kind ? ' ' + kind : '') + ' show';
+    t.textContent = msg;
+    clearTimeout(window.__tpToastTimer);
+    window.__tpToastTimer = setTimeout(function(){ t.className = 'tp-toast'; }, 3200);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  // Build a mini visual preview per template using its palette. Not a
+  // screenshot — a stylized hint at the aesthetic (bg / accent / type).
+  function previewFor(id, tpl) {
+    var p = tpl.palette || ['#1e293b', '#e2e8f0', '#38bdf8'];
+    var styles = {
+      classic:   'linear-gradient(135deg,'+p[0]+' 0%,'+p[2]+' 100%)',
+      minimal:   p[1],
+      cards:     'linear-gradient(180deg,'+p[1]+' 0%,'+p[0]+'20 100%)',
+      timeline:  'linear-gradient(180deg,'+p[1]+' 0%,'+p[0]+'15 100%)',
+      sidebar:   'linear-gradient(90deg,'+p[2]+' 0%,'+p[2]+' 40%,'+p[1]+' 40%,'+p[1]+' 100%)',
+      centered:  p[1],
+      compact:   p[1],
+      aurora:    'radial-gradient(circle at 20% 20%,'+p[0]+'40,transparent 40%),radial-gradient(circle at 80% 70%,'+p[2]+'40,transparent 50%),linear-gradient(135deg,#0f0f23,#1e1b4b)',
+      monolith:  p[1],
+      studio:    p[0],
+      atelier:   p[1],
+      citrus:    'linear-gradient(135deg,'+p[0]+' 0%,'+p[1]+' 100%)',
+      cobalt:    'linear-gradient(135deg,'+p[0]+' 0%,'+p[2]+' 100%)',
+      parallax:  'linear-gradient(135deg,'+p[0]+' 0%,'+p[2]+' 100%)',
+      split:     'linear-gradient(90deg,'+p[0]+' 50%,'+p[2]+' 50%)',
+      terminal:  p[0],
+      gallery:   'linear-gradient(135deg,'+p[0]+',#334155)',
+      pulse:     'linear-gradient(135deg,'+p[0]+','+p[1]+','+p[2]+')',
+      neomorph:  p[0],
+      magazine:  p[1],
+      noir:      p[0],
+      bauhaus:   'conic-gradient(from 45deg,'+p[0]+' 0 25%,'+p[1]+' 0 50%,'+p[2]+' 0 75%,#0a0a0a 0)',
+      scribe:    p[1],
+      kinetic:   'linear-gradient(135deg,'+p[0]+','+p[2]+')',
+      grid:      p[1],
+      organic:   'radial-gradient(circle at 70% 30%,'+p[2]+',transparent 50%),linear-gradient(135deg,'+p[0]+','+p[1]+')',
+      neon:      'radial-gradient(circle at 30% 70%,'+p[1]+'80,transparent 50%),radial-gradient(circle at 70% 30%,'+p[2]+'80,transparent 50%),'+p[0],
+      pastel:    'linear-gradient(135deg,'+p[0]+','+p[1]+','+p[2]+')',
+      orbit:     'radial-gradient(circle at 50% 50%,'+p[2]+'20,'+p[0]+')',
+      paper:     p[1],
+      sketch:    p[1],
+      arcade:    'linear-gradient(0deg,#0a0a23 0,#0a0a23 2px,'+p[0]+' 2px,'+p[0]+' 6px)',
+      luxe:      'linear-gradient(135deg,#000 0%,'+p[0]+' 100%)',
+      kyoto:     p[1],
+      loft:      'linear-gradient(135deg,'+p[0]+','+p[1]+')',
+      sunset:    'linear-gradient(135deg,'+p[0]+','+p[2]+','+p[1]+')',
+      slate:     'linear-gradient(135deg,'+p[0]+','+p[1]+')',
+    };
+    var bg = styles[id] || ('linear-gradient(135deg,'+p[0]+','+p[2]+')');
+
+    var dark = (tpl.tier === 'premium' && ['monolith','atelier','magazine','scribe','grid','paper','sketch','minimal','pastel','kyoto','centered','cards','timeline','compact'].indexOf(id) < 0)
+      || ['studio','terminal','gallery','neomorph','noir','neon','luxe','loft','slate','classic','sidebar','parallax','aurora','pulse','sunset','citrus','cobalt','orbit','kinetic','split','arcade','organic','bauhaus'].indexOf(id) >= 0;
+    var color = dark ? '#ffffff' : '#0f172a';
+    var sub   = dark ? 'rgba(255,255,255,0.75)' : 'rgba(15,23,42,0.6)';
+    var font  = ({
+      aurora:'Space Grotesk, sans-serif', monolith:'Poppins, sans-serif',
+      studio:'Space Grotesk, sans-serif', atelier:'Playfair Display, serif',
+      magazine:'Playfair Display, serif', scribe:'DM Serif Display, serif',
+      noir:'Playfair Display, serif', terminal:'JetBrains Mono, monospace',
+      bauhaus:'Poppins, sans-serif', kyoto:'DM Serif Display, serif',
+      arcade:'Press Start 2P, monospace', neon:'Space Grotesk, sans-serif',
+    })[id] || 'Poppins, sans-serif';
+
+    var sampleBig = ({
+      terminal: '$ whoami', arcade: 'READY', monolith: 'VA.', bauhaus: '◉',
+      orbit: '◎', scribe: '"A."', magazine: 'Vol.1',
+    })[id] || (tpl.name || id);
+
+    return '' +
+      '<div class="tp-preview" style="background:'+bg+';color:'+color+';font-family:'+font+';">' +
+        '<div class="tp-preview-text">' +
+          '<div class="big" style="font-family:'+font+';">' + esc(sampleBig) + '</div>' +
+          '<div class="small" style="color:'+sub+';">' + esc(tpl.tagline || '') + '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function render() {
+    var grid = document.getElementById('tpGrid');
+    var empty = document.getElementById('tpEmpty');
+    var items = Object.values(state.templates);
+    var filtered = items.filter(function(t){
+      if (state.filter === 'free') return t.tier === 'free';
+      if (state.filter === 'premium') return t.tier === 'premium';
+      if (state.filter === 'owned') return t.tier === 'free' || state.unlocked[t.id];
+      return true;
+    });
+    if (!filtered.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+
+    grid.innerHTML = filtered.map(function(t){
+      var isActive = t.id === state.activeId;
+      var isFree = t.tier === 'free';
+      var isUnlocked = isFree || !!state.unlocked[t.id];
+      var lockBadge = isFree
+        ? '<span class="tp-lock free"><i class="fas fa-check"></i> Free</span>'
+        : (isUnlocked
+          ? '<span class="tp-lock owned"><i class="fas fa-check"></i> Unlocked</span>'
+          : '<span class="tp-lock"><i class="fas fa-lock"></i> ₱500</span>');
+      var activePill = isActive ? '<span class="tp-active-pill"><i class="fas fa-circle" style="font-size:7px;color:#2563eb;"></i> Current</span>' : '';
+      var btn;
+      if (isActive) {
+        btn = '<button class="tp-btn tp-btn-success" disabled><i class="fas fa-check"></i> Active</button>';
+      } else if (isUnlocked) {
+        btn = '<button class="tp-btn tp-btn-primary" data-select="'+esc(t.id)+'"><i class="fas fa-magic"></i> Use this</button>';
+      } else {
+        btn = '<button class="tp-btn tp-btn-primary" data-unlock="'+esc(t.id)+'"><i class="fas fa-lock-open"></i> Unlock ₱500</button>';
+      }
+      var priceHtml = isFree
+        ? '<span class="tp-price free">Free</span>'
+        : (isUnlocked ? '<span class="tp-price" style="color:#64748b;">Owned</span>' : '<span class="tp-price">₱500</span>');
+      var swatch = (t.palette || []).map(function(c){ return '<span style="background:'+esc(c)+'"></span>'; }).join('');
+      return '' +
+        '<article class="tp-card ' + (isActive ? 'active-card' : '') + '" data-id="'+esc(t.id)+'">' +
+          activePill + lockBadge +
+          previewFor(t.id, t) +
+          '<div class="tp-body">' +
+            '<h3 class="tp-name">' + esc(t.name) + '</h3>' +
+            '<p class="tp-tagline">' + esc(t.tagline || '') + '</p>' +
+            '<div class="tp-swatch">' + swatch + '</div>' +
+            '<div class="tp-actions" style="margin-top:0.9rem;">' +
+              btn + priceHtml +
+            '</div>' +
+          '</div>' +
+        '</article>';
+    }).join('');
+
+    grid.querySelectorAll('[data-select]').forEach(function(b){
+      b.addEventListener('click', function(){ selectTemplate(b.getAttribute('data-select')); });
+    });
+    grid.querySelectorAll('[data-unlock]').forEach(function(b){
+      b.addEventListener('click', function(){ openPurchaseModal(b.getAttribute('data-unlock')); });
+    });
+  }
+
+  function openPurchaseModal(id) {
+    if (!state.me) {
+      toast('Please sign in first.', 'err');
+      return;
+    }
+    var tpl = state.templates[id];
+    if (!tpl) return;
+    state.chosen = id;
+    document.getElementById('tpModalTitle').textContent = 'Unlock ' + tpl.name;
+    document.getElementById('tpModalTpl').textContent = tpl.name;
+    document.getElementById('tpModalPrice').textContent = '₱' + (tpl.pricePhp || 500).toFixed(0);
+    document.getElementById('tpModal').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('tpModal').classList.remove('show');
+    state.chosen = null;
+  }
+
+  async function selectTemplate(id) {
+    try {
+      var r = await fetch('/api/profile-templates/select', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ templateId: id }),
+      });
+      var data = await r.json();
+      if (r.ok && data.ok) {
+        state.activeId = id;
+        toast('Template switched to ' + state.templates[id].name, 'ok');
+        render();
+        updateViewLink();
+      } else {
+        toast(data.error || 'Could not switch template.', 'err');
+      }
+    } catch (_e) {
+      toast('Network error.', 'err');
+    }
+  }
+
+  async function startPurchase() {
+    var id = state.chosen;
+    if (!id) return;
+    var btn = document.getElementById('tpModalConfirm');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Opening PayMongo…';
+    try {
+      var r = await fetch('/api/profile-templates/purchase', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ templateId: id }),
+      });
+      var data = await r.json();
+      if (r.ok && data.ok && data.redirectUrl) {
+        sessionStorage.setItem('tp_pending_unlock', data.unlockId);
+        location.href = data.redirectUrl;
+        return;
+      }
+      toast(data.error || 'Could not start checkout.', 'err');
+    } catch (_e) {
+      toast('Network error.', 'err');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-lock-open"></i> Continue to pay';
+    }
+  }
+
+  function updateViewLink() {
+    var link = document.getElementById('tpViewLink');
+    if (!state.me) { link.style.display = 'none'; return; }
+    link.style.display = '';
+    var slug = ((state.me.firstName || '') + (state.me.lastName || '')).toLowerCase().replace(/[^a-z0-9]/g, '');
+    link.href = '/' + slug;
+  }
+
+  async function confirmPendingUnlock() {
+    var qs = new URLSearchParams(location.search);
+    var pendingId = qs.get('unlock') || sessionStorage.getItem('tp_pending_unlock');
+    if (!pendingId) return;
+    try {
+      var r = await fetch('/api/profile-templates/confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ unlockId: pendingId }),
+      });
+      var data = await r.json();
+      if (r.ok && data.ok && data.status === 'active') {
+        sessionStorage.removeItem('tp_pending_unlock');
+        toast('Template unlocked!', 'ok');
+        // Reload catalog so the lock state flips.
+        await load();
+      } else if (r.ok && data.status === 'pending') {
+        toast('Payment is still processing — refresh in a few seconds.', 'ok');
+      }
+    } catch (_e) { /* best-effort */ }
+    // Clean URL so a refresh doesn't re-confirm.
+    if (qs.has('unlock') || qs.has('result')) {
+      history.replaceState(null, '', location.pathname);
+    }
+  }
+
+  async function load() {
+    try {
+      var meR = await fetch('/api/me', { cache: 'no-store' });
+      if (meR.ok) {
+        var meData = await meR.json();
+        if (meData.user) {
+          state.me = meData.user;
+          if (state.me.role !== 'va') {
+            document.getElementById('tpSignInNote').innerHTML =
+              '<i class="fas fa-info-circle"></i> Profile templates are for VA accounts. You\'re signed in as a client.';
+            document.getElementById('tpSignInNote').classList.add('show');
+          }
+        }
+      }
+    } catch (_e) { /* not signed in */ }
+    if (!state.me) {
+      document.getElementById('tpSignInNote').classList.add('show');
+    }
+
+    var r = await fetch('/api/profile-templates', { cache: 'no-store' });
+    var data = await r.json();
+    if (!r.ok || !data.ok) { toast('Could not load templates.', 'err'); return; }
+    state.templates = data.templates;
+    state.unlocked = data.unlocked || {};
+    state.activeId = data.activeId || 'classic';
+    updateViewLink();
+    render();
+  }
+
+  document.querySelectorAll('.tp-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.tp-tab').forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      state.filter = tab.getAttribute('data-filter');
+      render();
+    });
+  });
+  document.getElementById('tpModalCancel').addEventListener('click', closeModal);
+  document.getElementById('tpModalConfirm').addEventListener('click', startPurchase);
+  document.getElementById('tpModal').addEventListener('click', function(e){
+    if (e.target.id === 'tpModal') closeModal();
+  });
+
+  load().then(confirmPendingUnlock);
+</script>
+
+</body>
+</html>

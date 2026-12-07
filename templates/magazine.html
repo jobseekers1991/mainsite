@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Loading… | Jobseekers.ph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#fef2f2;color:#1c1917;font-family:'Source Sans 3',sans-serif;line-height:1.65;}
+  a{color:#450a0a;text-decoration:underline;text-underline-offset:3px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+  .masthead{border-top:6px double #450a0a;border-bottom:1px solid #450a0a;padding:1rem 0;margin-bottom:2.5rem;display:flex;justify-content:space-between;align-items:center;}
+  .masthead .brand{font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:#450a0a;letter-spacing:-0.02em;text-decoration:none;}
+  .masthead .issue{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.2em;color:#1c1917;}
+  .kicker{text-transform:uppercase;letter-spacing:0.25em;font-size:0.75rem;color:#450a0a;font-weight:700;margin-bottom:0.5rem;}
+  h1#h-name{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.75rem,6vw,4.5rem);line-height:1;margin:0 0 0.75rem;color:#1c1917;letter-spacing:-0.03em;}
+  #h-title{font-family:'Playfair Display',serif;font-style:italic;font-size:1.375rem;margin:0 0 1.25rem;color:#450a0a;}
+  .hero{display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:start;padding-bottom:2rem;border-bottom:1px solid #450a0a;}
+  .avatar{width:280px;height:340px;background:#450a0a;color:#fef2f2;display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:900;font-size:4rem;overflow:hidden;}
+  .avatar img{width:100%;height:100%;object-fit:cover;filter:grayscale(0.2) contrast(1.05);}
+  .meta{display:flex;flex-wrap:wrap;gap:0.75rem 1.5rem;font-size:0.8125rem;color:#1c1917;margin:0 0 1rem;text-transform:uppercase;letter-spacing:0.08em;}
+  .badges{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  .badges [data-badge]{border:1px solid #450a0a;color:#450a0a;padding:0.25rem 0.7rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
+  section{padding:2.5rem 0;border-bottom:1px solid rgba(69,10,10,0.25);}
+  section h3{font-family:'Playfair Display',serif;font-weight:700;font-size:2rem;margin:0 0 1.5rem;color:#450a0a;}
+  section h3::before{content:'';display:inline-block;width:40px;height:2px;background:#450a0a;vertical-align:middle;margin-right:1rem;}
+  #c-about p{column-count:2;column-gap:2.5rem;font-size:1.0625rem;}
+  #c-about p::first-letter{font-family:'Playfair Display',serif;font-weight:900;float:left;font-size:4.5rem;line-height:0.85;padding:0.3rem 0.6rem 0 0;color:#450a0a;}
+  .skills{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  [data-skill]{background:#450a0a;color:#fef2f2;padding:0.35rem 0.8rem;font-size:0.8125rem;font-weight:600;letter-spacing:0.02em;}
+  #h-exp{column-count:2;column-gap:2.5rem;}
+  [data-exp],[data-edu]{break-inside:avoid;padding:1rem 0;border-top:1px solid rgba(69,10,10,0.15);}
+  [data-exp]:first-child,[data-edu]:first-child{border-top:none;padding-top:0;}
+  [data-exp] h4,[data-edu] h4{margin:0 0 0.2rem;font-family:'Playfair Display',serif;font-weight:700;font-size:1.25rem;color:#1c1917;}
+  [data-exp] [data-company],[data-edu] [data-degree]{color:#450a0a;margin:0;font-style:italic;}
+  [data-exp] [data-period],[data-edu] [data-period]{color:#78716c;font-size:0.8125rem;margin:0.15rem 0 0;text-transform:uppercase;letter-spacing:0.08em;}
+  [data-exp-body]{color:#1c1917;margin:0.5rem 0 0;font-size:0.9375rem;}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;}
+  [data-portfolio-item]{border-top:3px solid #450a0a;padding-top:0.75rem;}
+  [data-portfolio-img]{margin:0 0 0.75rem;aspect-ratio:4/3;overflow:hidden;background:#450a0a;}
+  [data-portfolio-img] img{width:100%;height:100%;object-fit:cover;filter:grayscale(0.15);}
+  [data-portfolio-body] h4{margin:0 0 0.25rem;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1875rem;color:#1c1917;}
+  [data-portfolio-meta]{margin:0 0 0.4rem;color:#78716c;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;}
+  [data-portfolio-desc]{margin:0;font-size:0.9375rem;}
+  [data-portfolio-skills]{list-style:none;padding:0;margin:0.5rem 0 0;display:flex;flex-wrap:wrap;gap:0.3rem;}
+  [data-portfolio-skills] li{background:#fef2f2;border:1px solid #450a0a;color:#450a0a;padding:0.1rem 0.5rem;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+  [data-portfolio-link]{display:inline-block;margin-top:0.5rem;color:#450a0a;font-weight:700;font-size:0.8125rem;}
+  ul.langs{list-style:none;padding:0;margin:0;columns:2;column-gap:2rem;}
+  ul.langs li{padding:0.55rem 0;border-top:1px solid rgba(69,10,10,0.15);display:flex;justify-content:space-between;break-inside:avoid;}
+  ul.langs li:first-child{border-top:none;padding-top:0;}
+  ul.langs li strong{font-family:'Playfair Display',serif;font-weight:700;}
+  ul.langs li span{color:#78716c;font-size:0.8125rem;font-style:italic;}
+  [data-tool]{background:transparent;border:1px solid #1c1917;color:#1c1917;padding:0.3rem 0.65rem;font-size:0.75rem;font-weight:600;margin:0.25rem 0.25rem 0 0;display:inline-block;letter-spacing:0.02em;}
+  .prefs{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+  .prefs > div{border-left:3px solid #450a0a;padding:0.3rem 0 0.3rem 1rem;font-size:0.9375rem;}
+  .prefs > div strong{display:block;color:#450a0a;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.2rem;font-weight:700;}
+  [data-review]{padding:2rem 0;border-top:1px solid rgba(69,10,10,0.15);position:relative;}
+  [data-review]:first-child{border-top:none;}
+  [data-review] [data-review-body]{font-family:'Playfair Display',serif;font-style:italic;font-size:1.375rem;line-height:1.5;color:#1c1917;margin:0 0 1rem;position:relative;padding-left:2.5rem;}
+  [data-review] [data-review-body]::before{content:'“';position:absolute;left:0;top:-0.5rem;font-size:4rem;color:#450a0a;line-height:1;font-family:'Playfair Display',serif;}
+  [data-review] header{display:flex;justify-content:space-between;margin-bottom:0.3rem;}
+  [data-review] header strong{font-family:'Playfair Display',serif;color:#450a0a;}
+  [data-review] [data-review-stars]{color:#450a0a;}
+  [data-review] footer time{color:#78716c;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;}.avatar{width:100%;height:280px;}#c-about p,#h-exp,ul.langs{column-count:1;}.prefs{grid-template-columns:1fr;}}
+</style>
+</head><body>
+<div class="wrap">
+  <div class="masthead"><a class="brand" href="/">Jobseekers.ph</a><span class="issue">Vol. 1 · The Talent Issue</span></div>
+  <section class="hero">
+    <div>
+      <div class="kicker">Virtual Assistant · Profile</div>
+      <h1 id="h-name">Loading…</h1>
+      <p id="h-title"></p>
+      <div class="meta" id="h-meta"></div>
+      <div class="badges" id="h-badges"></div>
+    </div>
+    <div class="avatar" id="h-avatar"></div>
+  </section>
+  <section id="c-about"><h3>About</h3><p id="h-about" style="margin:0;"></p></section>
+  <section id="c-exp"><h3>Experience</h3><div id="h-exp"></div></section>
+  <section id="c-portfolio"><h3>Portfolio</h3><div class="portfolio-grid" id="h-portfolio"></div></section>
+  <section id="c-skills"><h3>Skills</h3><div class="skills" id="h-skills"></div></section>
+  <section id="c-tools"><h3>Tools</h3><div id="h-tools"></div></section>
+  <section id="c-edu"><h3>Education</h3><div id="h-edu"></div></section>
+  <section id="c-langs"><h3>Languages</h3><ul class="langs" id="h-langs"></ul></section>
+  <section id="c-prefs"><h3>Preferences</h3><div class="prefs" id="h-prefs"></div></section>
+  <section id="c-reviews"><h3>Reviews</h3><div id="h-reviews"></div></section>
+</div>
+<script src="/js/profile-template.js"></script>
+<script>
+JobseekersProfile.init({render:function(v){var JP=JobseekersProfile,esc=JP.escapeHtml,av=document.getElementById('h-avatar'),url=JP.avatarUrl(v);if(url)av.innerHTML='<img src="'+esc(url)+'" alt="'+esc(v.name)+'" />';else av.textContent=JP.initials(v.name);var loc=[v.city,v.state].filter(Boolean).join(', ')||'Philippines',prefsRows=JP.prefsRows(v);JP.wire({name:{id:'h-name',text:v.name},title:{id:'h-title',text:v.title},meta:{id:'h-meta',html:'<span>'+esc(loc)+'</span><span>UTC+8</span>'+(v.hireCount?'<span>'+v.hireCount+' hires</span>':'')},badges:{id:'h-badges',html:JP.renderBadges(v)},about:{id:'h-about',text:JP.buildAbout(v)},skills:{id:'h-skills',html:JP.renderSkills(v),hideWrapId:'c-skills'},exp:{id:'h-exp',html:JP.renderExperience(v),hideWrapId:'c-exp'},port:{id:'h-portfolio',html:JP.renderPortfolio(v),hideWrapId:'c-portfolio'},edu:{id:'h-edu',html:JP.renderEducation(v),hideWrapId:'c-edu'},langs:{id:'h-langs',html:JP.renderLanguages(v),hideWrapId:'c-langs'},tools:{id:'h-tools',html:JP.renderTools(v),hideWrapId:'c-tools'},prefs:{id:'h-prefs',html:prefsRows.map(function(r){return'<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>';}).join(''),hideWrapId:'c-prefs'},reviews:{id:'h-reviews',html:JP.renderReviews(v),hideWrapId:'c-reviews'}});}});
+</script></body></html>

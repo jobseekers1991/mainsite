@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Loading… | Jobseekers.ph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#fff;color:#0a0a0a;font-family:'Poppins',sans-serif;line-height:1.55;}
+  a{color:#2563eb;text-decoration:none;font-weight:700;}
+  .wrap{max-width:1180px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+  .brand{display:inline-flex;gap:0.6rem;align-items:center;font-weight:900;font-size:1.125rem;color:#0a0a0a;margin-bottom:2rem;text-transform:uppercase;letter-spacing:-0.02em;}
+  .brand::before{content:'';width:22px;height:22px;background:#dc2626;border-radius:50%;}
+  .brand::after{content:'';width:22px;height:22px;background:#2563eb;}
+  .hero{display:grid;grid-template-columns:200px 1fr auto;gap:1.5rem;align-items:center;padding:1.5rem;border:4px solid #0a0a0a;position:relative;background:#fff;margin-bottom:1.5rem;}
+  .hero::before{content:'';position:absolute;top:-4px;left:-4px;width:30px;height:30px;background:#dc2626;}
+  .hero::after{content:'';position:absolute;bottom:-4px;right:-4px;width:50px;height:50px;background:#2563eb;border-radius:50%;}
+  .avatar{width:200px;height:200px;background:#eab308;border:4px solid #0a0a0a;display:grid;place-items:center;font-weight:900;font-size:4rem;color:#0a0a0a;overflow:hidden;}
+  .avatar img{width:100%;height:100%;object-fit:cover;}
+  h1#h-name{margin:0;font-size:clamp(2.25rem,4.5vw,3.25rem);font-weight:900;letter-spacing:-0.03em;line-height:0.95;text-transform:uppercase;color:#0a0a0a;}
+  #h-title{margin:0.75rem 0 1rem;font-size:1.0625rem;font-weight:600;color:#dc2626;text-transform:uppercase;letter-spacing:0.02em;}
+  .meta{display:flex;flex-wrap:wrap;gap:0.5rem;font-size:0.75rem;font-weight:700;margin-bottom:0.75rem;}
+  .meta span{padding:0.3rem 0.65rem;background:#0a0a0a;color:#fff;text-transform:uppercase;letter-spacing:0.05em;}
+  .badges{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  .badges [data-badge]{padding:0.3rem 0.65rem;font-size:0.7rem;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;background:#eab308;color:#0a0a0a;border:2px solid #0a0a0a;}
+  .badges [data-badge="rating"]{background:#dc2626;color:#fff;}
+  .badges [data-badge="featured"]{background:#2563eb;color:#fff;}
+  .hero-shape{width:80px;height:80px;background:#dc2626;}
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;}
+  section{border:4px solid #0a0a0a;padding:1.75rem;background:#fff;margin-bottom:1.5rem;position:relative;}
+  section h3{margin:0 0 1.25rem;font-size:1.25rem;font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;color:#0a0a0a;display:flex;align-items:center;gap:0.75rem;}
+  section h3::before{content:'';width:24px;height:24px;background:#dc2626;flex-shrink:0;}
+  #c-about h3::before{background:#dc2626;}
+  #c-exp h3::before{background:#2563eb;border-radius:50%;}
+  #c-portfolio h3::before{background:#eab308;}
+  #c-edu h3::before{background:#dc2626;border-radius:50%;}
+  #c-reviews h3::before{background:#2563eb;}
+  #c-skills h3::before{background:#eab308;border-radius:50%;}
+  #c-langs h3::before{background:#dc2626;}
+  #c-tools h3::before{background:#2563eb;border-radius:50%;}
+  #c-prefs h3::before{background:#eab308;}
+  .skills{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  [data-skill]{background:#eab308;color:#0a0a0a;padding:0.4rem 0.85rem;font-size:0.8125rem;font-weight:800;border:2px solid #0a0a0a;text-transform:uppercase;letter-spacing:0.02em;}
+  [data-exp],[data-edu]{padding:1rem;margin-bottom:0.75rem;border-left:6px solid #2563eb;background:#f8fafc;}
+  [data-edu]{border-left-color:#dc2626;}
+  [data-exp] h4,[data-edu] h4{margin:0 0 0.2rem;font-size:1.0625rem;font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;}
+  [data-exp] [data-company],[data-edu] [data-degree]{color:#2563eb;margin:0;font-weight:700;font-size:0.875rem;}
+  [data-edu] [data-degree]{color:#dc2626;}
+  [data-exp] [data-period],[data-edu] [data-period]{color:#52525b;font-size:0.75rem;margin:0.15rem 0 0;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+  [data-exp-body]{color:#0a0a0a;margin:0.5rem 0 0;font-size:0.9375rem;}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;}
+  [data-portfolio-item]{border:3px solid #0a0a0a;overflow:hidden;background:#fff;}
+  [data-portfolio-img]{margin:0;aspect-ratio:4/3;background:#eab308;border-bottom:3px solid #0a0a0a;overflow:hidden;}
+  [data-portfolio-img] img{width:100%;height:100%;object-fit:cover;}
+  [data-portfolio-body]{padding:0.9rem;}
+  [data-portfolio-body] h4{margin:0 0 0.25rem;font-weight:900;text-transform:uppercase;font-size:1rem;}
+  [data-portfolio-meta]{margin:0 0 0.4rem;color:#52525b;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+  [data-portfolio-desc]{margin:0;font-size:0.8125rem;}
+  [data-portfolio-skills]{list-style:none;padding:0;margin:0.4rem 0 0;display:flex;flex-wrap:wrap;gap:0.3rem;}
+  [data-portfolio-skills] li{background:#0a0a0a;color:#fff;padding:0.15rem 0.5rem;font-size:0.65rem;font-weight:800;text-transform:uppercase;}
+  [data-portfolio-link]{display:inline-block;margin-top:0.5rem;color:#2563eb;font-weight:900;font-size:0.8125rem;text-transform:uppercase;}
+  ul.langs{list-style:none;padding:0;margin:0;}
+  ul.langs li{padding:0.6rem 0.8rem;margin-bottom:0.4rem;background:#fff;border:2px solid #0a0a0a;display:flex;justify-content:space-between;align-items:center;font-weight:700;}
+  ul.langs li:last-child{margin-bottom:0;}
+  ul.langs li strong{text-transform:uppercase;}
+  ul.langs li span{color:#fff;background:#dc2626;padding:0.15rem 0.5rem;font-size:0.7rem;font-weight:800;text-transform:uppercase;}
+  [data-tool]{background:#2563eb;color:#fff;padding:0.35rem 0.7rem;font-size:0.75rem;font-weight:800;text-transform:uppercase;margin:0.25rem 0.25rem 0 0;display:inline-block;letter-spacing:0.02em;}
+  .prefs{display:grid;grid-template-columns:1fr;gap:0.5rem;}
+  .prefs > div{padding:0.7rem 0.85rem;border:2px solid #0a0a0a;background:#fff;font-size:0.9375rem;font-weight:700;}
+  .prefs > div strong{display:block;color:#dc2626;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.15rem;font-weight:900;}
+  [data-review]{padding:1rem;margin-bottom:0.75rem;background:#fff;border:3px solid #0a0a0a;position:relative;}
+  [data-review]:last-child{margin-bottom:0;}
+  [data-review] header{display:flex;justify-content:space-between;margin-bottom:0.5rem;}
+  [data-review] header strong{text-transform:uppercase;font-weight:900;}
+  [data-review] [data-review-stars]{color:#eab308;font-size:1.0625rem;}
+  [data-review] [data-review-body]{margin:0.3rem 0;color:#0a0a0a;font-size:0.9375rem;font-weight:500;}
+  [data-review] footer time{color:#52525b;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;}.avatar{margin:0 auto;}.hero-shape{display:none;}.grid{grid-template-columns:1fr;}.meta,.badges{justify-content:center;}}
+</style>
+</head><body>
+<div class="wrap">
+  <a class="brand" href="/">Jobseekers.ph</a>
+  <section class="hero">
+    <div class="avatar" id="h-avatar"></div>
+    <div><h1 id="h-name">Loading…</h1><p id="h-title"></p><div class="meta" id="h-meta"></div><div class="badges" id="h-badges"></div></div>
+    <div class="hero-shape"></div>
+  </section>
+  <div class="grid">
+    <div>
+      <section id="c-about"><h3>About</h3><p id="h-about" style="margin:0;"></p></section>
+      <section id="c-exp"><h3>Experience</h3><div id="h-exp"></div></section>
+      <section id="c-portfolio"><h3>Portfolio</h3><div class="portfolio-grid" id="h-portfolio"></div></section>
+      <section id="c-edu"><h3>Education</h3><div id="h-edu"></div></section>
+      <section id="c-reviews"><h3>Reviews</h3><div id="h-reviews"></div></section>
+    </div>
+    <div>
+      <section id="c-skills"><h3>Skills</h3><div class="skills" id="h-skills"></div></section>
+      <section id="c-langs"><h3>Languages</h3><ul class="langs" id="h-langs"></ul></section>
+      <section id="c-tools"><h3>Tools</h3><div id="h-tools"></div></section>
+      <section id="c-prefs"><h3>Preferences</h3><div class="prefs" id="h-prefs"></div></section>
+    </div>
+  </div>
+</div>
+<script src="/js/profile-template.js"></script>
+<script>
+JobseekersProfile.init({render:function(v){var JP=JobseekersProfile,esc=JP.escapeHtml,av=document.getElementById('h-avatar'),url=JP.avatarUrl(v);if(url)av.innerHTML='<img src="'+esc(url)+'" alt="'+esc(v.name)+'" />';else av.textContent=JP.initials(v.name);var loc=[v.city,v.state].filter(Boolean).join(', ')||'Philippines',prefsRows=JP.prefsRows(v);JP.wire({name:{id:'h-name',text:v.name},title:{id:'h-title',text:v.title},meta:{id:'h-meta',html:'<span>'+esc(loc)+'</span><span>UTC+8</span>'+(v.hireCount?'<span>'+v.hireCount+' hires</span>':'')},badges:{id:'h-badges',html:JP.renderBadges(v)},about:{id:'h-about',text:JP.buildAbout(v)},skills:{id:'h-skills',html:JP.renderSkills(v),hideWrapId:'c-skills'},exp:{id:'h-exp',html:JP.renderExperience(v),hideWrapId:'c-exp'},port:{id:'h-portfolio',html:JP.renderPortfolio(v),hideWrapId:'c-portfolio'},edu:{id:'h-edu',html:JP.renderEducation(v),hideWrapId:'c-edu'},langs:{id:'h-langs',html:JP.renderLanguages(v),hideWrapId:'c-langs'},tools:{id:'h-tools',html:JP.renderTools(v),hideWrapId:'c-tools'},prefs:{id:'h-prefs',html:prefsRows.map(function(r){return'<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>';}).join(''),hideWrapId:'c-prefs'},reviews:{id:'h-reviews',html:JP.renderReviews(v),hideWrapId:'c-reviews'}});}});
+</script></body></html>
