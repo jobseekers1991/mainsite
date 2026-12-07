@@ -78,9 +78,35 @@
     norm.testimonials = Array.isArray(v.testimonials) ? v.testimonials : [];
     norm.services   = Array.isArray(v.services) ? v.services : [];
     norm.preferences = v.preferences && typeof v.preferences === 'object' ? v.preferences : {};
-    norm.socials    = Array.isArray(v.socials) ? v.socials : [];
+    // Socials: tolerate either the flat [{url, icon, label?, key?}] shape the
+    // server now sends, or legacy {linkedin:'...', github:'...'} objects from
+    // directory profiles. Drop entries with no URL so renderers can safely
+    // assume every item has an href.
+    norm.socials = (function () {
+      var src = v.socials;
+      if (Array.isArray(src)) {
+        return src.filter(function(s){ return s && s.url; });
+      }
+      if (src && typeof src === 'object') {
+        var ICON = {
+          linkedin:'fab fa-linkedin-in', github:'fab fa-github', instagram:'fab fa-instagram',
+          whatsapp:'fab fa-whatsapp', website:'fas fa-globe', onlinejobs:'fas fa-briefcase',
+          twitter:'fab fa-x-twitter', facebook:'fab fa-facebook-f', youtube:'fab fa-youtube',
+          behance:'fab fa-behance', dribbble:'fab fa-dribbble',
+        };
+        return Object.keys(src).filter(function(k){ return src[k]; }).map(function(k){
+          var url = String(src[k]);
+          if (k === 'whatsapp' && !/^https?:/i.test(url)) url = 'https://wa.me/' + url.replace(/[^0-9]/g, '');
+          return { key: k, url: url, icon: ICON[k] || 'fas fa-link', label: k.charAt(0).toUpperCase() + k.slice(1) };
+        });
+      }
+      return [];
+    })();
     norm.reviews    = { count: 0, average: null, list: [] };
     norm.hireCount  = Number(v.hireCount || 0);
+    norm.verified   = !!v.verified;
+    norm.academyCertified = !!v.academyCertified;
+    norm.brownoutVerified = !!v.brownoutVerified;
     return norm;
   }
 
@@ -141,6 +167,8 @@
       var start = formatMonth(e.startDate);
       var end = e.current ? 'Present' : (formatMonth(e.endDate) || dateYear(e.endDate));
       var period = [start, end].filter(Boolean).join(' – ');
+      // Compact "Full-time · Remote" strip when the fields are set.
+      var typeLoc = [e.type, e.location].filter(Boolean).join(' · ');
       var body = e.content || e.description || '';
       return '' +
         '<article data-exp>' +
@@ -148,9 +176,32 @@
             '<h4>' + escapeHtml(role) + '</h4>' +
             (company ? '<p data-company>' + escapeHtml(company) + '</p>' : '') +
             (period ? '<p data-period>' + escapeHtml(period) + '</p>' : '') +
+            (typeLoc ? '<p data-exp-sub>' + escapeHtml(typeLoc) + '</p>' : '') +
           '</header>' +
           (body ? '<p data-exp-body>' + escapeHtml(body) + '</p>' : '') +
         '</article>';
+    }).join('');
+  }
+
+  // Render the socials array as a row of icon links. Templates style
+  // `data-social` and its `data-social-icon` / `data-social-label` children.
+  function renderSocials(v) {
+    if (!v.socials || !v.socials.length) return '';
+    return v.socials.map(function(s){
+      var safe = /^(https?:|mailto:|skype:)/i.test(s.url) ? s.url : '#';
+      return '<a data-social href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHtml(s.label || s.key || 'Link') + '">' +
+        '<i class="' + escapeHtml(s.icon || 'fas fa-link') + '" aria-hidden="true" data-social-icon></i>' +
+        '<span data-social-label>' + escapeHtml(s.label || s.key || '') + '</span>' +
+      '</a>';
+    }).join('');
+  }
+
+  // Compact list of certificate titles. Each wrapped so templates can
+  // style per-cert decoration (checkmark, ribbon, etc.).
+  function renderCerts(v) {
+    if (!v.certs || !v.certs.length) return '';
+    return v.certs.map(function(c){
+      return '<li data-cert>' + escapeHtml(c) + '</li>';
     }).join('');
   }
 
@@ -205,7 +256,9 @@
   function renderBadges(v) {
     var out = [];
     if (v.verified || !v.accountId) out.push('<span data-badge="verified">Email verified</span>');
-    if (v.certs && v.certs.length) out.push('<span data-badge="cert">Certified</span>');
+    if (v.academyCertified)         out.push('<span data-badge="academy">Academy certified</span>');
+    if (v.certs && v.certs.length && !v.academyCertified) out.push('<span data-badge="cert">Certified</span>');
+    if (v.brownoutVerified)         out.push('<span data-badge="brownout">Brownout-ready</span>');
     if (v.featured)                 out.push('<span data-badge="featured">Featured</span>');
     if (v.hireCount > 0)            out.push('<span data-badge="hires">' + v.hireCount + ' hire' + (v.hireCount === 1 ? '' : 's') + '</span>');
     if (v.reviewAverage != null && v.reviewCount > 0) {
@@ -323,6 +376,8 @@
     renderPortfolio: renderPortfolio,
     renderBadges: renderBadges,
     renderReviews: renderReviews,
+    renderSocials: renderSocials,
+    renderCerts: renderCerts,
     wire: wire,
     prefsRows: prefsRows,
     init: function(opts) {

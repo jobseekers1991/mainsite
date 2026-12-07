@@ -68,6 +68,12 @@
   [data-review] header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; }
   [data-review] [data-review-stars] { color:#f59e0b; }
   [data-review] [data-review-body] { margin:0.3rem 0 0; color:#334155; font-size:0.9375rem; }
+  [data-cert] { background:var(--accent-soft); color:var(--accent); padding:0.5rem 0.75rem; border-radius:0.5rem; font-size:0.875rem; font-weight:600; display:flex; align-items:center; gap:0.45rem; }
+  [data-cert]::before { content:'\f0a3'; font-family:'Font Awesome 6 Free'; font-weight:900; }
+  [data-social] { display:inline-flex; align-items:center; gap:0.4rem; background:var(--accent-soft); color:var(--accent); padding:0.45rem 0.75rem; border-radius:999px; font-size:0.8125rem; font-weight:600; text-decoration:none; transition:background 0.15s; }
+  [data-social]:hover { background:#dbeafe; text-decoration:none; }
+  [data-social] [data-social-label] { line-height:1; }
+  [data-exp-sub] { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; color:var(--accent); background:var(--accent-soft); padding:0.15rem 0.5rem; border-radius:999px; margin:0.3rem 0 0.4rem; }
   .footer-note { text-align:center; color:var(--muted); font-size:0.8125rem; margin-top:2rem; }
   @media (max-width:720px) {
     .hero { grid-template-columns:1fr; text-align:center; }
@@ -120,6 +126,10 @@
         <h3>Education</h3>
         <div id="h-edu"></div>
       </div>
+      <div class="card" id="c-certs">
+        <h3>Certifications</h3>
+        <ul id="h-certs" style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.5rem;"></ul>
+      </div>
       <div class="card" id="c-reviews">
         <h3>Reviews</h3>
         <div id="h-reviews"></div>
@@ -137,6 +147,10 @@
       <div class="card" id="c-prefs">
         <h3>Work preferences</h3>
         <div class="prefs" id="h-prefs"></div>
+      </div>
+      <div class="card" id="c-socials">
+        <h3>Find me online</h3>
+        <div id="h-socials" style="display:flex;flex-wrap:wrap;gap:0.4rem;"></div>
       </div>
     </aside>
   </div>
@@ -182,6 +196,14 @@ JobseekersProfile.init({ render: function(v) {
   var eduHtml = JP.renderEducation(v);
   if (eduHtml) document.getElementById('h-edu').innerHTML = eduHtml;
   else document.getElementById('c-edu').style.display = 'none';
+
+  var certsHtml = JP.renderCerts(v);
+  if (certsHtml) document.getElementById('h-certs').innerHTML = certsHtml;
+  else document.getElementById('c-certs').style.display = 'none';
+
+  var socialsHtml = JP.renderSocials(v);
+  if (socialsHtml) document.getElementById('h-socials').innerHTML = socialsHtml;
+  else document.getElementById('c-socials').style.display = 'none';
 
   var reviewsHtml = JP.renderReviews(v);
   if (reviewsHtml) document.getElementById('h-reviews').innerHTML = reviewsHtml;

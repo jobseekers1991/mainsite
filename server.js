@@ -789,6 +789,8 @@ async function accountToVaShape(acc) {
     services: [],
     experience: Array.isArray(pd.experience) ? pd.experience.map(e => ({
       role: e.title, company: e.company,
+      type: e.type || '',             // full-time / part-time / contract / etc.
+      location: e.location || '',     // Remote · City
       startDate: e.startDate, endDate: e.current ? 'Present' : e.endDate,
       content: e.description,
     })) : [],
@@ -797,7 +799,36 @@ async function accountToVaShape(acc) {
       degree: [e.degree, e.field].filter(Boolean).join(' · ') || e.degree || '',
       school: e.school, year: e.year,
     })) : [],
-    socials: [],
+    // Socials: the edit form stores an object keyed by platform (linkedin,
+    // github, instagram, whatsapp, website, onlinejobs). Fan it out into the
+    // {key,url,icon,label} shape every template renderer expects. WhatsApp
+    // numbers get upgraded to a wa.me link so the href is directly clickable.
+    socials: (function () {
+      const SOCIAL_ICONS = {
+        linkedin:   { icon: 'fab fa-linkedin-in', label: 'LinkedIn'   },
+        github:     { icon: 'fab fa-github',      label: 'GitHub'     },
+        instagram:  { icon: 'fab fa-instagram',   label: 'Instagram'  },
+        whatsapp:   { icon: 'fab fa-whatsapp',    label: 'WhatsApp'   },
+        website:    { icon: 'fas fa-globe',       label: 'Website'    },
+        onlinejobs: { icon: 'fas fa-briefcase',   label: 'OnlineJobs' },
+        twitter:    { icon: 'fab fa-x-twitter',   label: 'X / Twitter'},
+        facebook:   { icon: 'fab fa-facebook-f',  label: 'Facebook'   },
+        youtube:    { icon: 'fab fa-youtube',     label: 'YouTube'    },
+        behance:    { icon: 'fab fa-behance',     label: 'Behance'    },
+        dribbble:   { icon: 'fab fa-dribbble',    label: 'Dribbble'   },
+      };
+      const src = (pd.socials && typeof pd.socials === 'object') ? pd.socials : {};
+      return Object.entries(src)
+        .filter(([, v]) => v && String(v).trim())
+        .map(([key, value]) => {
+          let url = String(value).trim();
+          if (key === 'whatsapp' && !/^https?:/i.test(url)) {
+            url = 'https://wa.me/' + url.replace(/[^0-9]/g, '');
+          }
+          const meta = SOCIAL_ICONS[key] || { icon: 'fas fa-link', label: key };
+          return { key, url, icon: meta.icon, label: meta.label };
+        });
+    })(),
     languages: Array.isArray(pd.languages) ? pd.languages : [],
     tools: Array.isArray(pd.tools) ? pd.tools : [],
     preferences: pd.preferences || {},

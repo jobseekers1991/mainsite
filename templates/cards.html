@@ -59,6 +59,14 @@
   [data-review] header { display:flex; justify-content:space-between; margin-bottom:0.3rem; }
   [data-review] [data-review-stars] { color:#f59e0b; }
   [data-review] [data-review-body] { margin:0.35rem 0 0; color:#475569; font-size:0.875rem; }
+  ul.certs { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr; gap:0.5rem; }
+  [data-cert] { background:#eff6ff; color:#1e3a8a; padding:0.55rem 0.8rem; border-radius:0.5rem; font-size:0.8125rem; font-weight:600; display:flex; align-items:center; gap:0.45rem; border-left:3px solid #2563eb; }
+  [data-cert]::before { content:'\f0a3'; font-family:'Font Awesome 6 Free'; font-weight:900; color:#2563eb; }
+  .socials { display:flex; flex-wrap:wrap; gap:0.45rem; }
+  [data-social] { display:inline-flex; align-items:center; gap:0.4rem; background:#eff6ff; color:#1e3a8a; padding:0.45rem 0.8rem; border-radius:999px; font-size:0.8125rem; font-weight:600; transition:background 0.15s; }
+  [data-social]:hover { background:#dbeafe; }
+  [data-social] [data-social-label] { line-height:1; }
+  [data-exp-sub] { display:inline-block; font-size:0.68rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#2563eb; background:#eff6ff; padding:0.15rem 0.5rem; border-radius:999px; margin:0.3rem 0 0.1rem; }
   @media (max-width:880px) { .c-6, .c-4, .c-8, .c-12 { grid-column:span 12; } .hero { grid-template-columns:1fr; text-align:center; } .avatar { margin:0 auto; } .meta { justify-content:center; } .badges { justify-content:center; } .prefs { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -86,6 +94,8 @@
     <div class="card c-6" id="c-prefs"><h3><span class="ico"><i class="fas fa-sliders-h"></i></span> Work preferences</h3><div class="prefs" id="h-prefs"></div></div>
     <div class="card c-6" id="c-tools"><h3><span class="ico"><i class="fas fa-tools"></i></span> Tools</h3><div id="h-tools"></div></div>
     <div class="card c-6" id="c-reviews"><h3><span class="ico"><i class="fas fa-star"></i></span> Reviews</h3><div id="h-reviews"></div></div>
+    <div class="card c-6" id="c-certs"><h3><span class="ico"><i class="fas fa-certificate"></i></span> Certifications</h3><ul class="certs" id="h-certs"></ul></div>
+    <div class="card c-6" id="c-socials"><h3><span class="ico"><i class="fas fa-link"></i></span> Find me online</h3><div class="socials" id="h-socials"></div></div>
   </div>
 </div>
 
@@ -113,6 +123,8 @@ JobseekersProfile.init({ render: function(v) {
     tools:  { id:'h-tools',  html:JP.renderTools(v), hideWrapId:'c-tools' },
     prefs:  { id:'h-prefs',  html:prefsRows.map(function(r){ return '<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>'; }).join(''), hideWrapId:'c-prefs' },
     reviews:{ id:'h-reviews',html:JP.renderReviews(v), hideWrapId:'c-reviews' },
+    certs:  { id:'h-certs',  html:JP.renderCerts(v),   hideWrapId:'c-certs' },
+    socials:{ id:'h-socials',html:JP.renderSocials(v), hideWrapId:'c-socials' },
   });
 }});
 </script>

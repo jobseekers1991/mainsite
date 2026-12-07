@@ -55,6 +55,14 @@
   [data-review] [data-review-body]{color:#4b5563;font-style:italic;margin:0.35rem 0 0;}
   .tools-wrap,[data-tool]-wrap{text-align:center;}
   #h-tools{text-align:center;}
+  ul.certs{list-style:none;padding:0;margin:0;text-align:center;}
+  [data-cert]{display:inline-flex;align-items:center;gap:0.45rem;background:#fff;border:1px solid #a7f3d0;color:#065f46;padding:0.5rem 0.95rem;border-radius:999px;font-size:0.875rem;font-weight:600;margin:0.25rem;}
+  [data-cert]::before{content:'\f0a3';font-family:'Font Awesome 6 Free';font-weight:900;color:#059669;}
+  .socials{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;}
+  [data-social]{display:inline-flex;align-items:center;gap:0.4rem;background:#d1fae5;color:#065f46;padding:0.45rem 0.85rem;border-radius:999px;font-size:0.8125rem;font-weight:600;transition:background 0.15s;}
+  [data-social]:hover{background:#a7f3d0;}
+  [data-social] [data-social-label]{line-height:1;}
+  [data-exp-sub]{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#059669;background:#d1fae5;padding:0.1rem 0.5rem;border-radius:999px;margin:0.3rem 0 0;}
   @media(max-width:520px){.prefs{grid-template-columns:1fr;}}
 </style>
 </head>
@@ -77,6 +85,8 @@
   <section id="c-tools"><h3>Tools</h3><div id="h-tools"></div></section>
   <section id="c-prefs"><h3>Preferences</h3><div class="prefs" id="h-prefs"></div></section>
   <section id="c-reviews"><h3>Reviews</h3><div id="h-reviews"></div></section>
+  <section id="c-certs"><h3>Certifications</h3><ul class="certs" id="h-certs"></ul></section>
+  <section id="c-socials"><h3>Find me online</h3><div class="socials" id="h-socials"></div></section>
 </article>
 <script src="/js/profile-template.js"></script>
 <script>
@@ -99,6 +109,8 @@ JobseekersProfile.init({ render: function(v) {
     tools:{id:'h-tools',html:JP.renderTools(v),hideWrapId:'c-tools'},
     prefs:{id:'h-prefs',html:prefsRows.map(function(r){return'<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>';}).join(''),hideWrapId:'c-prefs'},
     reviews:{id:'h-reviews',html:JP.renderReviews(v),hideWrapId:'c-reviews'},
+    certs:  {id:'h-certs',  html:JP.renderCerts(v),  hideWrapId:'c-certs'},
+    socials:{id:'h-socials',html:JP.renderSocials(v),hideWrapId:'c-socials'},
   });
 }});
 </script>

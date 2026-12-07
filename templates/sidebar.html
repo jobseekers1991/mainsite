@@ -57,6 +57,14 @@
   [data-review] header { display:flex; justify-content:space-between; margin-bottom:0.3rem; }
   [data-review] [data-review-stars] { color:#f59e0b; }
   [data-review] [data-review-body] { margin:0.3rem 0 0; color:#475569; font-size:0.9375rem; }
+  ul.certs { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:0.6rem; }
+  [data-cert] { background:#fff; border:1px solid #e0e7ff; border-left:3px solid #4f46e5; color:#312e81; padding:0.65rem 0.85rem; border-radius:0.5rem; font-size:0.875rem; font-weight:600; display:flex; align-items:center; gap:0.5rem; }
+  [data-cert]::before { content:'\f0a3'; font-family:'Font Awesome 6 Free'; font-weight:900; color:#4f46e5; }
+  .side .socials { display:flex; flex-wrap:wrap; gap:0.35rem; }
+  .side [data-social] { display:inline-flex; align-items:center; gap:0.35rem; background:rgba(255,255,255,0.15); color:#fff; padding:0.3rem 0.65rem; border-radius:999px; font-size:0.72rem; font-weight:600; backdrop-filter:blur(8px); transition:background 0.15s; }
+  .side [data-social]:hover { background:rgba(255,255,255,0.28); }
+  .side [data-social] [data-social-label] { line-height:1; }
+  [data-exp-sub] { display:inline-block; font-size:0.68rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#4f46e5; background:#eef2ff; border:1px solid #e0e7ff; padding:0.1rem 0.5rem; border-radius:999px; margin:0.3rem 0 0; }
   @media (max-width:860px) { .shell { grid-template-columns:1fr; } .side { position:static; max-height:none; } .main { padding:2rem 1.25rem 3rem; } .prefs { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -71,6 +79,7 @@
     <div class="badges" id="h-badges"></div>
     <div class="block" id="c-langs"><h4>Languages</h4><ul class="langs" id="h-langs"></ul></div>
     <div class="block" id="c-tools"><h4>Tools</h4><div id="h-tools"></div></div>
+    <div class="block" id="c-socials"><h4>Find me online</h4><div class="socials" id="h-socials"></div></div>
   </aside>
   <main class="main">
     <section id="c-about"><h3><i class="fas fa-user"></i> About</h3><p id="h-about" style="margin:0;color:#334155;font-size:1.0625rem;"></p></section>
@@ -78,6 +87,7 @@
     <section id="c-exp"><h3><i class="fas fa-briefcase"></i> Experience</h3><div id="h-exp"></div></section>
     <section id="c-portfolio"><h3><i class="fas fa-images"></i> Portfolio</h3><div class="portfolio-grid" id="h-portfolio"></div></section>
     <section id="c-edu"><h3><i class="fas fa-graduation-cap"></i> Education</h3><div id="h-edu"></div></section>
+    <section id="c-certs"><h3><i class="fas fa-certificate"></i> Certifications</h3><ul class="certs" id="h-certs"></ul></section>
     <section id="c-prefs"><h3><i class="fas fa-sliders-h"></i> Work preferences</h3><div class="prefs" id="h-prefs"></div></section>
     <section id="c-reviews"><h3><i class="fas fa-star"></i> Reviews</h3><div id="h-reviews"></div></section>
   </main>
@@ -103,6 +113,8 @@ JobseekersProfile.init({ render: function(v) {
     tools:{id:'h-tools',html:JP.renderTools(v),hideWrapId:'c-tools'},
     prefs:{id:'h-prefs',html:prefsRows.map(function(r){return'<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>';}).join(''),hideWrapId:'c-prefs'},
     reviews:{id:'h-reviews',html:JP.renderReviews(v),hideWrapId:'c-reviews'},
+    certs:  {id:'h-certs',  html:JP.renderCerts(v),  hideWrapId:'c-certs'},
+    socials:{id:'h-socials',html:JP.renderSocials(v),hideWrapId:'c-socials'},
   });
 }});
 </script>

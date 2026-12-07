@@ -56,6 +56,14 @@
   [data-review] header strong { font-weight:600; }
   [data-review] [data-review-stars] { color:#f59e0b; font-size:0.875rem; }
   [data-review] [data-review-body] { color:#404040; margin:0.4rem 0 0; font-style:italic; }
+  ul.certs { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr; gap:0.9rem; }
+  [data-cert] { padding:0.9rem 0; border-top:1px solid #f5f5f5; font-family:'DM Serif Display',serif; font-size:1.125rem; color:#171717; font-weight:400; }
+  [data-cert]:first-child { border-top:none; padding-top:0; }
+  .socials { display:flex; flex-wrap:wrap; gap:1.75rem; }
+  [data-social] { display:inline-flex; align-items:center; gap:0.5rem; color:#0a0a0a; text-decoration:underline; text-underline-offset:3px; font-size:0.9375rem; }
+  [data-social] [data-social-label] { line-height:1; }
+  [data-social] [data-social-icon] { color:#737373; font-size:0.875rem; }
+  [data-exp-sub] { display:inline-block; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:#737373; margin:0.35rem 0 0; }
   footer.tp-foot { margin-top:6rem; padding-top:2rem; border-top:1px solid #e5e5e5; color:#a3a3a3; font-size:0.8125rem; }
   @media (max-width:640px) {
     .wrap { padding:3rem 1.25rem; }
@@ -85,6 +93,8 @@
   <section id="c-tools"><h3>Tools</h3><div id="h-tools"></div></section>
   <section id="c-prefs"><h3>Work preferences</h3><div class="prefs" id="h-prefs"></div></section>
   <section id="c-reviews"><h3>Reviews</h3><div id="h-reviews"></div></section>
+  <section id="c-certs"><h3>Certifications</h3><ul class="certs" id="h-certs"></ul></section>
+  <section id="c-socials"><h3>Find me online</h3><div class="socials" id="h-socials"></div></section>
 
   <footer class="tp-foot">Hosted on <a href="/">Jobseekers.ph</a> · Minimal template</footer>
 </article>
@@ -115,6 +125,8 @@ JobseekersProfile.init({ render: function(v) {
     tools:   { id: 'h-tools',   html: JP.renderTools(v),      hideWrapId: 'c-tools' },
     prefs:   { id: 'h-prefs',   html: prefsRows.map(function(r){ return '<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>'; }).join(''), hideWrapId: 'c-prefs' },
     reviews: { id: 'h-reviews', html: JP.renderReviews(v),    hideWrapId: 'c-reviews' },
+    certs:   { id: 'h-certs',   html: JP.renderCerts(v),      hideWrapId: 'c-certs' },
+    socials: { id: 'h-socials', html: JP.renderSocials(v),    hideWrapId: 'c-socials' },
   });
 }});
 </script>

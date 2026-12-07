@@ -58,6 +58,16 @@
   [data-review] header { display:flex; justify-content:space-between; margin-bottom:0.25rem; }
   [data-review] [data-review-stars] { color:#f59e0b; }
   [data-review] [data-review-body] { margin:0.3rem 0 0; color:#334155; font-size:0.9375rem; }
+  ul.certs { list-style:none; padding:0; margin:0; }
+  .timeline ul.certs { padding-left:0; }
+  .timeline [data-cert] { position:relative; padding:0 0 1rem; font-family:'Poppins',sans-serif; font-weight:600; font-size:0.9375rem; color:#0f172a; }
+  .timeline [data-cert]:last-child { padding-bottom:0; }
+  .timeline [data-cert]::before { content:'\f0a3'; font-family:'Font Awesome 6 Free'; font-weight:900; position:absolute; left:-30px; top:0; width:20px; height:20px; border-radius:50%; background:#0891b2; color:#fff; font-size:0.6875rem; display:grid; place-items:center; box-shadow:0 0 0 3px #ecfeff; }
+  .socials { display:flex; flex-wrap:wrap; gap:0.5rem; }
+  [data-social] { display:inline-flex; align-items:center; gap:0.4rem; background:#ecfeff; color:#0e7490; padding:0.45rem 0.85rem; border-radius:999px; font-size:0.8125rem; font-weight:600; border:1px solid #cffafe; transition:background 0.15s; }
+  [data-social]:hover { background:#cffafe; }
+  [data-social] [data-social-label] { line-height:1; }
+  [data-exp-sub] { display:inline-block; font-size:0.68rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#0e7490; background:#ecfeff; border:1px solid #cffafe; padding:0.1rem 0.5rem; border-radius:999px; margin:0.3rem 0 0; }
 </style>
 </head>
 <body>
@@ -74,11 +84,13 @@
   <section id="c-skills"><h3><i class="fas fa-bolt"></i> Skills</h3><div class="skills" id="h-skills"></div></section>
   <section id="c-exp"><h3><i class="fas fa-briefcase"></i> Experience journey</h3><div class="timeline" id="h-exp"></div></section>
   <section id="c-edu"><h3><i class="fas fa-graduation-cap"></i> Education</h3><div class="timeline" id="h-edu"></div></section>
+  <section id="c-certs"><h3><i class="fas fa-certificate"></i> Certifications</h3><div class="timeline"><ul class="certs" id="h-certs"></ul></div></section>
   <section id="c-portfolio"><h3><i class="fas fa-images"></i> Portfolio</h3><div class="portfolio-grid" id="h-portfolio"></div></section>
   <section id="c-langs"><h3><i class="fas fa-globe"></i> Languages</h3><ul class="langs" id="h-langs"></ul></section>
   <section id="c-tools"><h3><i class="fas fa-tools"></i> Tools</h3><div id="h-tools"></div></section>
   <section id="c-prefs"><h3><i class="fas fa-sliders-h"></i> Work preferences</h3><div class="prefs" id="h-prefs"></div></section>
   <section id="c-reviews"><h3><i class="fas fa-star"></i> Reviews</h3><div id="h-reviews"></div></section>
+  <section id="c-socials"><h3><i class="fas fa-link"></i> Find me online</h3><div class="socials" id="h-socials"></div></section>
 </div>
 <script src="/js/profile-template.js"></script>
 <script>
@@ -103,6 +115,8 @@ JobseekersProfile.init({ render: function(v) {
     tools:   { id:'h-tools', html:JP.renderTools(v), hideWrapId:'c-tools' },
     prefs:   { id:'h-prefs', html:prefsRows.map(function(r){ return '<div><strong>'+esc(r.label)+'</strong>'+esc(r.value)+'</div>'; }).join(''), hideWrapId:'c-prefs' },
     reviews: { id:'h-reviews', html:JP.renderReviews(v), hideWrapId:'c-reviews' },
+    certs:   { id:'h-certs',   html:JP.renderCerts(v),   hideWrapId:'c-certs' },
+    socials: { id:'h-socials', html:JP.renderSocials(v), hideWrapId:'c-socials' },
   });
 }});
 </script>

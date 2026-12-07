@@ -193,8 +193,47 @@
     letter-spacing: 0.04em;
   }
   .exp-item h3 { font-size: 1.0625rem; margin: 0 0 0.25rem; }
-  .exp-company { font-size: 0.9375rem; color: var(--accent); font-weight: 600; margin: 0 0 0.6rem; }
+  .exp-company { font-size: 0.9375rem; color: var(--accent); font-weight: 600; margin: 0 0 0.3rem; }
+  .exp-sub {
+    display: inline-block; font-size: 0.75rem; font-weight: 600;
+    color: var(--ink-muted); background: var(--accent-soft);
+    padding: 0.2rem 0.55rem; border-radius: 999px; margin-bottom: 0.65rem;
+  }
   .exp-desc { color: var(--ink-muted); font-size: 0.9375rem; margin: 0; line-height: 1.65; white-space: pre-line; }
+
+  /* ---------- Certs ---------- */
+  .certs-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem; list-style: none; padding: 0; margin: 0;
+  }
+  .certs-list li {
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 0.85rem 1rem; border-radius: 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.9375rem; font-weight: 500; color: var(--ink);
+  }
+  .certs-list li::before {
+    content: '\f0a3'; font-family: 'Font Awesome 6 Free';
+    font-weight: 900; color: var(--accent); font-size: 1.05rem;
+  }
+
+  /* ---------- Socials ---------- */
+  .socials-row {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .socials-row a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 0.55rem 0.9rem; border-radius: 999px;
+    color: var(--ink); font-size: 0.8125rem; font-weight: 600;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    text-decoration: none;
+  }
+  .socials-row a:hover {
+    border-color: var(--accent); color: var(--accent);
+    background: var(--accent-soft); text-decoration: none;
+  }
+  .socials-row a i { color: var(--accent); font-size: 0.95rem; }
 
   /* ---------- Portfolio ---------- */
   .portfolio-grid {
@@ -485,6 +524,28 @@
   </div>
 </section>
 
+<!-- CERTS -->
+<section id="s-certs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Certifications</span>
+      <h2>Formal training.</h2>
+    </div>
+    <ul class="certs-list" id="h-certs"></ul>
+  </div>
+</section>
+
+<!-- SOCIALS -->
+<section id="s-socials">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Find me online</span>
+      <h2>Elsewhere on the web.</h2>
+    </div>
+    <div class="socials-row" id="h-socials"></div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" style="border-top: none;">
   <div class="wrap">
@@ -512,17 +573,28 @@ JobseekersProfile.init({ render: function(v) {
   document.getElementById('h-sub').textContent = v.tagline || (
     'I help clients from ' + loc + ' get more done — reliably, clearly, with a transparent workflow.'
   );
-  // Pill text
-  var pillText = v.verified ? 'Verified Jobseekers.ph graduate' : 'Available for projects';
+  // Pill text — strongest trust signal first.
+  var pillText = v.verified ? 'Verified · Available for projects' : 'Available for projects';
   document.getElementById('h-pill-text').textContent = pillText;
-  // Trust row
+
+  // Trust meta row — only show signals that are real, joined by subtle dots.
   var trustBits = [];
-  if (v.hireCount && v.hireCount > 0) trustBits.push('<i class="fas fa-handshake"></i> ' + v.hireCount + ' hire' + (v.hireCount === 1 ? '' : 's'));
-  if (v.reviews && v.reviews.count > 0 && v.reviews.average != null) {
-    trustBits.push('<i class="fas fa-star"></i> ' + v.reviews.average.toFixed(1) + ' / 5 (' + v.reviews.count + ' review' + (v.reviews.count === 1 ? '' : 's') + ')');
-  }
   trustBits.push('<i class="fas fa-map-marker-alt"></i> ' + esc(loc));
-  document.getElementById('h-trust').innerHTML = trustBits.join('<span style="margin: 0 0.6rem; color: var(--line);">·</span>');
+  if (v.hireCount && v.hireCount > 0) {
+    trustBits.push('<i class="fas fa-handshake"></i> ' + v.hireCount + ' hire' + (v.hireCount === 1 ? '' : 's'));
+  }
+  if (v.reviews && v.reviews.count > 0 && v.reviews.average != null) {
+    trustBits.push('<i class="fas fa-star"></i> ' + v.reviews.average.toFixed(1) + ' (' + v.reviews.count + ')');
+  }
+  if (v.createdAt) {
+    var since = new Date(v.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    trustBits.push('<i class="fas fa-calendar-check"></i> Since ' + esc(since));
+  }
+  document.getElementById('h-trust').innerHTML = trustBits.join('<span style="margin: 0 0.65rem; color: var(--line);">·</span>');
+
+  // Personalize the top-right "Hire me" button.
+  var topCta = document.querySelector('.topbar-cta');
+  if (topCta) topCta.innerHTML = '<i class="fas fa-paper-plane"></i> Hire ' + esc((v.firstName || v.name || '').split(' ')[0] || 'me');
 
   // Avatar
   var portrait = document.getElementById('h-portrait');
@@ -573,16 +645,18 @@ JobseekersProfile.init({ render: function(v) {
     document.getElementById('s-services').style.display = 'none';
   }
 
-  // Experience
+  // Experience — role + company + type/location strip + description
   if (v.experience && v.experience.length) {
     document.getElementById('h-exp').innerHTML = v.experience.map(function(e){
       var period = esc(JP.dateYear(e.startDate || '')) + (e.endDate ? ' – ' + esc(JP.dateYear(e.endDate)) : ' – Present');
       var company = e.company ? '<p class="exp-company">' + esc(e.company) + '</p>' : '';
+      var typeLoc = [e.type, e.location].filter(Boolean).join(' · ');
+      var sub = typeLoc ? '<span class="exp-sub">' + esc(typeLoc) + '</span>' : '';
       var desc = e.content ? '<p class="exp-desc">' + esc(e.content) + '</p>'
         : (e.description ? '<p class="exp-desc">' + esc(e.description) + '</p>' : '');
       return '<div class="exp-item">' +
         '<div class="exp-period">' + period + '</div>' +
-        '<div><h3>' + esc(e.role || e.title || '') + '</h3>' + company + desc + '</div>' +
+        '<div><h3>' + esc(e.role || e.title || '') + '</h3>' + company + sub + desc + '</div>' +
       '</div>';
     }).join('');
   } else {
@@ -635,6 +709,28 @@ JobseekersProfile.init({ render: function(v) {
   var eduHtml = JP.renderEducation(v);
   if (eduHtml) document.getElementById('h-edu').innerHTML = eduHtml;
   else document.getElementById('s-edu').style.display = 'none';
+
+  // Certs
+  if (v.certs && v.certs.length) {
+    document.getElementById('h-certs').innerHTML = v.certs.map(function(c){
+      return '<li>' + esc(c) + '</li>';
+    }).join('');
+  } else {
+    document.getElementById('s-certs').style.display = 'none';
+  }
+
+  // Socials — always inline-rendered so this template owns its chip styling.
+  if (v.socials && v.socials.length) {
+    document.getElementById('h-socials').innerHTML = v.socials.map(function(s){
+      var safe = /^(https?:|mailto:|skype:)/i.test(s.url) ? s.url : '#';
+      return '<a href="' + esc(safe) + '" target="_blank" rel="noopener noreferrer">' +
+        '<i class="' + esc(s.icon || 'fas fa-link') + '" aria-hidden="true"></i>' +
+        esc(s.label || s.key || 'Link') +
+      '</a>';
+    }).join('');
+  } else {
+    document.getElementById('s-socials').style.display = 'none';
+  }
 }});
 </script>
 </body>
