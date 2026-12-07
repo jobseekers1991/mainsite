@@ -680,6 +680,13 @@ CREATE INDEX IF NOT EXISTS idx_subs_due     ON subscriptions (current_period_end
 
 ALTER TABLE accounts ADD COLUMN IF NOT EXISTS profile_template_id TEXT NOT NULL DEFAULT 'classic';
 
+-- Custom vanity URL (e.g. /maria-santos). Optional; when unset, the public
+-- profile is reachable via the derived firstname+lastname slug. Case-insensitive
+-- unique so two accounts can't claim the same vanity.
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS vanity_slug TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_accounts_vanity_slug
+  ON accounts (LOWER(vanity_slug)) WHERE vanity_slug IS NOT NULL;
+
 CREATE TABLE IF NOT EXISTS va_template_unlocks (
   id                   TEXT PRIMARY KEY,
   account_id           TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,

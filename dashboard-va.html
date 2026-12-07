@@ -161,8 +161,10 @@
     }
 
     // Point every "View Profile" / "Reviews" button on this page at the VA's
-    // real vanity URL (/firstnamelastname) instead of the generic /va-profile.
-    const slug = (fn + ln).toLowerCase().replace(/[^a-z0-9]/g, '');
+    // real public URL — their custom vanity slug if set, else the derived
+    // firstname+lastname slug.
+    const derivedSlug = (fn + ln).toLowerCase().replace(/[^a-z0-9]/g, '');
+    const slug = (d.user.vanitySlug || '').trim() || derivedSlug;
     if (slug) {
       const sidebar = document.getElementById('dashSidebarViewProfile');
       const reviews = document.getElementById('dashSidebarViewReviews');

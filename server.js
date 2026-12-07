@@ -208,7 +208,8 @@ const ACCOUNT_COLUMNS = `id, role, email, password_hash AS "passwordHash", passw
   (avatar_data IS NOT NULL) AS "hasAvatar", created_at AS "createdAt",
   plan_id AS "planId", plan_status AS "planStatus", plan_renews_at AS "planRenewsAt",
   plan_cancel_at_period_end AS "planCancelAtPeriodEnd",
-  profile_template_id AS "profileTemplateId"`;
+  profile_template_id AS "profileTemplateId",
+  vanity_slug AS "vanitySlug"`;
 
 // Same column list, but qualified with the accounts alias — needed whenever
 // we JOIN another table that also has an `id` column (e.g. sessions).
@@ -221,7 +222,8 @@ const ACCOUNT_COLUMNS_A = `a.id, a.role, a.email, a.password_hash AS "passwordHa
   (a.avatar_data IS NOT NULL) AS "hasAvatar", a.created_at AS "createdAt",
   a.plan_id AS "planId", a.plan_status AS "planStatus", a.plan_renews_at AS "planRenewsAt",
   a.plan_cancel_at_period_end AS "planCancelAtPeriodEnd",
-  a.profile_template_id AS "profileTemplateId"`;
+  a.profile_template_id AS "profileTemplateId",
+  a.vanity_slug AS "vanitySlug"`;
 
 async function findAccountByEmail(email) {
   const r = await db.query(`SELECT ${ACCOUNT_COLUMNS} FROM accounts WHERE email = $1`, [email]);
@@ -524,6 +526,21 @@ async function handleAuth(req, res, urlPath) {
     if (!fields.first_name) return sendJson(res, 400, { ok: false, errors: { firstName: 'First name is required.' } });
     if (!fields.last_name)  return sendJson(res, 400, { ok: false, errors: { lastName:  'Last name is required.' } });
 
+    // Vanity slug: only touched when the client explicitly sends `vanitySlug`.
+    // Empty string clears it (back to firstname+lastname derivation).
+    if (Object.prototype.hasOwnProperty.call(body, 'vanitySlug')) {
+      const raw = String(body.vanitySlug == null ? '' : body.vanitySlug).trim();
+      if (raw === '') {
+        fields.vanity_slug = null;
+      } else {
+        const v = validateVanitySlug(raw);
+        if (!v.ok) return sendJson(res, 400, { ok: false, errors: { vanitySlug: v.error } });
+        const taken = await findAccountIdByVanitySlug(v.slug, user.id);
+        if (taken) return sendJson(res, 400, { ok: false, errors: { vanitySlug: 'That URL is already taken — try another.' } });
+        fields.vanity_slug = v.slug;
+      }
+    }
+
     // Extended profile data — stored as a single JSONB blob so we don't need
     // a new table per section. Shape-check and trim each top-level field.
     if (body.profileData !== undefined) {
@@ -600,6 +617,21 @@ async function handleAuth(req, res, urlPath) {
     return true;
   }
 
+  // Live availability check for the Profile URL field in edit-profile.
+  // Returns { ok, available, error? } so the client can show green/red
+  // without POSTing a save. Shape and reserved-list checks run first so
+  // we don't hit the DB with obvious junk.
+  if (urlPath === '/api/vanity-check' && req.method === 'GET') {
+    const user = await currentUser(req);
+    const raw = new URL(req.url, 'http://localhost').searchParams.get('slug') || '';
+    const v = validateVanitySlug(raw);
+    if (!v.ok) return sendJson(res, 200, { ok: true, available: false, error: v.error });
+    const takenBy = await findAccountIdByVanitySlug(v.slug, user ? user.id : null);
+    if (takenBy) return sendJson(res, 200, { ok: true, available: false, error: 'That URL is already taken — try another.' });
+    sendJson(res, 200, { ok: true, available: true, slug: v.slug });
+    return true;
+  }
+
   if (urlPath === '/api/logout' && req.method === 'POST') {
     const sid = parseCookies(req).jsph_session;
     if (sid) await db.query('DELETE FROM sessions WHERE id = $1', [sid]);
@@ -615,25 +647,78 @@ async function handleAuth(req, res, urlPath) {
 // Reads from the in-memory VAS array loaded above.
 // ============================================================
 
-// Reverse-lookup of a vanity slug (firstnamelastname, lowercased, non-alphanum
-// stripped) to a real VA account. Mirrors the client-side slug derivation in
-// dashboard-va.html so /<slug> and /api/vas/<slug> resolve the same signed-up
-// user. Returns the account row or null.
+// Vanity-slug validation. Pre-signup-allowlist shape check + collision check
+// against reserved top-level paths and the imported directory. The DB has its
+// own UNIQUE index on LOWER(vanity_slug), which is the real source of truth
+// for cross-account uniqueness — this just rejects obviously-bad shapes early.
+const VANITY_SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])?$/;
+const RESERVED_VANITY_SLUGS = new Set([
+  '404', 'about', 'academy', 'admin', 'ai-match', 'api', 'applicants',
+  'ats-resume', 'auth', 'billing', 'browse-jobs', 'calendar', 'community',
+  'compliance', 'contact', 'css', 'dashboard-client', 'dashboard-va', 'data',
+  'db', 'edit-profile', 'find-vas', 'forgot-password', 'help', 'how-it-works',
+  'index', 'invoices', 'job', 'js', 'login', 'logout', 'messages',
+  'my-applications', 'my-jobs', 'node_modules', 'notifications', 'portal',
+  'post-job', 'pricing', 'privacy', 'register', 'reports', 'scripts',
+  'settings', 'setup-check', 'signin', 'signup', 'support', 'talent-pool',
+  'team', 'template-picker', 'templates', 'terms', 'timesheets', 'upgrade',
+  'va-profile', 'verify-email', 'work-tools',
+]);
+
+function validateVanitySlug(v) {
+  const slug = String(v == null ? '' : v).trim().toLowerCase();
+  if (!slug) return { ok: false, error: 'Enter a username.', code: 'empty' };
+  if (slug.length < 3) return { ok: false, error: 'Too short — minimum 3 characters.', code: 'short' };
+  if (slug.length > 40) return { ok: false, error: 'Too long — maximum 40 characters.', code: 'long' };
+  if (!VANITY_SLUG_RE.test(slug)) return { ok: false, error: 'Only lowercase letters, numbers, and hyphens.', code: 'shape' };
+  if (RESERVED_VANITY_SLUGS.has(slug)) return { ok: false, error: 'That URL is reserved — try another.', code: 'reserved' };
+  if (VAS_BY_SLUG.has(slug)) return { ok: false, error: 'That URL is already used by a directory profile.', code: 'directory' };
+  return { ok: true, slug };
+}
+
+// Returns the account id that currently owns this slug, or null. Pass
+// `exceptId` to skip the caller's own row when they're editing.
+async function findAccountIdByVanitySlug(slug, exceptId) {
+  const q = exceptId
+    ? await db.query(
+        `SELECT id FROM accounts WHERE LOWER(vanity_slug) = $1 AND id <> $2 LIMIT 1`,
+        [String(slug || '').toLowerCase(), exceptId]
+      )
+    : await db.query(
+        `SELECT id FROM accounts WHERE LOWER(vanity_slug) = $1 LIMIT 1`,
+        [String(slug || '').toLowerCase()]
+      );
+  return q.rows[0] ? q.rows[0].id : null;
+}
+
+// Reverse-lookup of a slug to a real VA account. Tries the explicit
+// `vanity_slug` first (what the user set in Edit Profile); falls back to the
+// legacy derivation from first+last name so accounts that never set a custom
+// URL stay reachable. Returns the account row or null.
 async function findVaAccountBySlug(slug) {
-  const r = await db.query(
-    `SELECT id, first_name AS "firstName", last_name AS "lastName", email,
+  const slugLower = String(slug || '').toLowerCase();
+  const columns = `id, first_name AS "firstName", last_name AS "lastName", email,
             title, tagline, city, skill, years, verified,
             profile_data AS "profileData",
             profile_template_id AS "profileTemplateId",
+            vanity_slug AS "vanitySlug",
             (avatar_data IS NOT NULL) AS "hasAvatar",
-            created_at AS "createdAt"
-       FROM accounts
+            created_at AS "createdAt"`;
+  const vanityHit = await db.query(
+    `SELECT ${columns} FROM accounts
+      WHERE role = 'va' AND LOWER(vanity_slug) = $1
+      LIMIT 1`,
+    [slugLower]
+  );
+  if (vanityHit.rows[0]) return vanityHit.rows[0];
+  const derivedHit = await db.query(
+    `SELECT ${columns} FROM accounts
       WHERE role = 'va'
         AND LOWER(REGEXP_REPLACE(first_name || last_name, '[^a-zA-Z0-9]', '', 'g')) = $1
       LIMIT 1`,
-    [String(slug || '').toLowerCase()]
+    [slugLower]
   );
-  return r.rows[0] || null;
+  return derivedHit.rows[0] || null;
 }
 
 // Build a VA-shaped object (matching the shape loadFullProfiles/VAS returns)
@@ -641,7 +726,8 @@ async function findVaAccountBySlug(slug) {
 // demo and real users. Mirrors the client-side loadFromAccount() in va-profile.
 async function accountToVaShape(acc) {
   const pd = acc.profileData || {};
-  const slug = (acc.firstName + acc.lastName).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const derivedSlug = (acc.firstName + acc.lastName).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const slug = acc.vanitySlug || derivedSlug;
   const name = `${acc.firstName || ''} ${acc.lastName || ''}`.trim();
   const pdSkills = Array.isArray(pd.skills) ? pd.skills : [];
 

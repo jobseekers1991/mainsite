@@ -227,8 +227,8 @@
 
           <label class="form-label">Your Profile URL <span class="form-required">*</span></label>
           <div class="profile-url-input-wrap">
-            <span class="profile-url-prefix"><i class="fas fa-link" style="font-size:0.75rem;margin-right:0.375rem;color:var(--primary);"></i>jobseekers.ph/</span>
-            <input type="text" id="profileUrlInput" value="maria-santos" placeholder="your-name" maxlength="40"
+            <span class="profile-url-prefix"><i class="fas fa-link" style="font-size:0.75rem;margin-right:0.375rem;color:var(--primary);"></i>rqzdigital.com/</span>
+            <input type="text" id="profileUrlInput" value="" placeholder="your-name" maxlength="40"
               pattern="[a-z0-9\-]+" title="Lowercase letters, numbers, and hyphens only" />
             <button onclick="copyFullUrl()" style="padding:0 0.875rem;background:transparent;border:none;border-left:1.5px solid var(--border);color:var(--primary);font-size:0.875rem;cursor:pointer;white-space:nowrap;font-weight:600;" title="Copy full URL">
               <i class="fas fa-copy"></i>
@@ -1526,9 +1526,22 @@
       firstNameInput.value = user.firstName || '';
       lastNameInput.value  = user.lastName  || '';
 
-      // Point the "Preview" buttons at the real vanity URL (/firstnamelastname)
-      // so the user sees their own profile, not the generic /va-profile fallback.
-      const previewSlug = ((user.firstName || '') + (user.lastName || '')).toLowerCase().replace(/[^a-z0-9]/g, '');
+      // Hydrate the Profile URL field with whatever the user previously saved.
+      // Empty means they never set one — fall back to firstname+lastname so the
+      // field isn't blank, and let the save-flow decide whether to persist it.
+      const derivedSlug = ((user.firstName || '') + (user.lastName || '')).toLowerCase().replace(/[^a-z0-9]/g, '');
+      const vanitySlug  = user.vanitySlug || '';
+      const urlEl = document.getElementById('profileUrlInput');
+      if (urlEl) {
+        urlEl.value = vanitySlug || derivedSlug;
+        // Trigger the live availability check so the pill reflects reality,
+        // not the hardcoded "this URL is yours" placeholder in the HTML.
+        urlEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+
+      // Point the "Preview" buttons at the real public URL — vanity if set,
+      // else the firstname+lastname derivation.
+      const previewSlug = vanitySlug || derivedSlug;
       if (previewSlug) {
         const pTop = document.getElementById('editPreviewTop');
         const pBot = document.getElementById('editPreviewBottom');
@@ -1641,6 +1654,7 @@
         skill:     skillInput.value,
         mobile:    mobileInput.value,
         years:     yearsInput.value,
+        vanitySlug: (document.getElementById('profileUrlInput') || {}).value || '',
         profileData: {
           bio: bioInput.value,
           skills: skillsArray,
@@ -1681,7 +1695,6 @@
   /* ── Profile URL live validation ── */
   const urlInput  = document.getElementById('profileUrlInput');
   const urlStatus = document.getElementById('urlStatus');
-  const takenSlugs = ['admin', 'dashboard', 'login', 'register', 'jobs', 'find-vas', 'api', 'support', 'help'];
   let urlTimer;
 
   urlInput.addEventListener('input', () => {
@@ -1703,21 +1716,31 @@
     urlStatus.className = 'profile-url-status checking';
     urlStatus.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking availability…';
 
-    urlTimer = setTimeout(() => {
-      if (takenSlugs.includes(val)) {
+    urlTimer = setTimeout(async () => {
+      try {
+        const r = await fetch('/api/vanity-check?slug=' + encodeURIComponent(val), { cache: 'no-store' });
+        const data = await r.json().catch(() => ({}));
+        // Stale check — user may have kept typing while the request flew.
+        if (urlInput.value.toLowerCase() !== val) return;
+        if (data.ok && data.available) {
+          urlStatus.className = 'profile-url-status available';
+          urlStatus.innerHTML = '<i class="fas fa-check-circle"></i> Available — rqzdigital.com/' + val;
+        } else {
+          urlStatus.className = 'profile-url-status taken';
+          urlStatus.innerHTML = '<i class="fas fa-times-circle"></i> ' + (data.error || 'That URL is not available.');
+        }
+      } catch (_e) {
         urlStatus.className = 'profile-url-status taken';
-        urlStatus.innerHTML = '<i class="fas fa-times-circle"></i> "' + val + '" is already taken — try another';
-      } else {
-        urlStatus.className = 'profile-url-status available';
-        urlStatus.innerHTML = '<i class="fas fa-check-circle"></i> Available — jobseekers.ph/' + val;
+        urlStatus.innerHTML = '<i class="fas fa-times-circle"></i> Could not check availability — try again.';
       }
-    }, 600);
+    }, 500);
   });
 
   /* ── Copy full profile URL ── */
   function copyFullUrl() {
-    const slug = urlInput.value || 'maria-santos';
-    navigator.clipboard.writeText('https://jobseekers.ph/' + slug).then(() => {
+    const slug = urlInput.value || '';
+    if (!slug) return;
+    navigator.clipboard.writeText('https://rqzdigital.com/' + slug).then(() => {
       const btn = event.target.closest('button');
       const orig = btn.innerHTML;
       btn.innerHTML = '<i class="fas fa-check"></i>';
