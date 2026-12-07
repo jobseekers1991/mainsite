@@ -1269,7 +1269,7 @@ textarea.form-control { resize: vertical; min-height: 120px; }
   padding: 2.5rem;
   display: flex;
   gap: 2rem;
-  align-items: flex-start;
+  align-items: center;
   box-shadow: var(--shadow-xl);
   border: 1px solid var(--border);
 }

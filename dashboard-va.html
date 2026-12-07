@@ -63,7 +63,7 @@
       <a href="edit-profile#portfolio" class="dash-nav-item">
         <i class="fas fa-images"></i> Portfolio
       </a>
-      <a href="va-profile#reviews" class="dash-nav-item" target="_blank" rel="noopener">
+      <a href="va-profile#reviews" class="dash-nav-item" target="_blank" rel="noopener" id="dashSidebarViewReviews">
         <i class="fas fa-star"></i> Reviews
       </a>
 
@@ -160,10 +160,17 @@
       if (tp) tp.textContent = initial;
     }
 
-    // Point "View Profile" at the VA's vanity URL (/firstnamelastname)
+    // Point every "View Profile" / "Reviews" button on this page at the VA's
+    // real vanity URL (/firstnamelastname) instead of the generic /va-profile.
     const slug = (fn + ln).toLowerCase().replace(/[^a-z0-9]/g, '');
-    const viewLink = document.getElementById('dashSidebarViewProfile');
-    if (viewLink && slug) viewLink.href = '/' + slug;
+    if (slug) {
+      const sidebar = document.getElementById('dashSidebarViewProfile');
+      const reviews = document.getElementById('dashSidebarViewReviews');
+      const cardBtn = document.getElementById('dashCardViewProfile');
+      if (sidebar) sidebar.href = '/' + slug;
+      if (reviews) reviews.href = '/' + slug + '#reviews';
+      if (cardBtn) cardBtn.href = '/' + slug;
+    }
 
     const hour = new Date().getHours();
     const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
@@ -432,7 +439,7 @@
               <a href="edit-profile" class="btn btn-primary btn-sm" style="width:100%; margin-top:1rem; text-align:center;">
                 <i class="fas fa-edit"></i> Complete Profile
               </a>
-              <a href="va-profile" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm" style="width:100%; margin-top:0.5rem; text-align:center;">
+              <a href="va-profile" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm" style="width:100%; margin-top:0.5rem; text-align:center;" id="dashCardViewProfile">
                 <i class="fas fa-eye"></i> View Public Profile
               </a>
             </div>

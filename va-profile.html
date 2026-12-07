@@ -12,9 +12,9 @@
   <style>
     /* Scoped tweaks for the real-data profile */
     .pf-initials {
-      width:148px; height:148px; border-radius:50%; display:flex;
+      width:120px; height:120px; border-radius:50%; display:flex;
       align-items:center; justify-content:center; color:#fff;
-      font-weight:800; font-size:3.25rem; font-family:'Poppins',sans-serif;
+      font-weight:800; font-size:2.5rem; font-family:'Poppins',sans-serif;
       border:4px solid #fff; box-shadow:var(--shadow-md);
     }
     /* ── Upwork-style portfolio grid ── */
@@ -585,7 +585,7 @@
     const hue = nameHue(v.name || v.slug);
     const av = document.getElementById('pfAvatar');
     if (v.hasAvatar && v.accountId) {
-      av.outerHTML = `<img id="pfAvatar" src="/api/avatar/${encodeURIComponent(v.accountId)}" alt="${esc(v.name || '')}" style="width:148px; height:148px; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:var(--shadow-md); display:block;" />`;
+      av.outerHTML = `<img id="pfAvatar" src="/api/avatar/${encodeURIComponent(v.accountId)}" alt="${esc(v.name || '')}" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:var(--shadow-md); display:block;" />`;
     } else {
       av.textContent = initials(v.name);
       av.style.background = `hsl(${hue},62%,52%)`;
