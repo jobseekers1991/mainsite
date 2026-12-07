@@ -4946,12 +4946,24 @@ const server = http.createServer(async (req, res) => {
       // Check real VA accounts too so signed-up users have a vanity URL.
       // Real signups also pick a profile template — serve that file if
       // it exists on disk; fall back to the default renderer otherwise.
+      //
+      // `?template=<id>` is a view-only override used by the template picker
+      // to let a VA preview any skin on their own profile without committing.
+      // It is ONLY honored when the viewer is the account that owns the slug —
+      // other visitors (and link-sharers) always see the owner's stored
+      // active template. This keeps anyone from forcing a different template
+      // onto someone else's public URL via a crafted query string.
       try {
         const acc = await findVaAccountBySlug(slugLower);
         if (acc) {
-          const tplId = profileTemplates.exists(acc.profileTemplateId)
+          let tplId = profileTemplates.exists(acc.profileTemplateId)
             ? acc.profileTemplateId
             : profileTemplates.DEFAULT_TEMPLATE_ID;
+          const previewParam = new URL(req.url, 'http://localhost').searchParams.get('template');
+          if (previewParam && profileTemplates.exists(previewParam)) {
+            const me = await currentUser(req);
+            if (me && me.id === acc.id) tplId = previewParam;
+          }
           const tplFile = profileTemplates.fileFor(tplId);
           const candidate = tplFile ? path.join(ROOT, tplFile) : null;
           if (candidate && candidate.startsWith(ROOT + path.sep) && fs.existsSync(candidate)) {

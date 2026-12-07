@@ -430,6 +430,7 @@
     if (!filtered.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
     empty.style.display = 'none';
 
+    var slug = userSlug();
     grid.innerHTML = filtered.map(function(t){
       var isActive = t.id === state.activeId;
       var isFree = t.tier === 'free';
@@ -448,6 +449,12 @@
       } else {
         btn = '<button class="tp-btn tp-btn-primary" data-unlock="'+esc(t.id)+'"><i class="fas fa-lock-open"></i> Unlock ₱500</button>';
       }
+      // Preview: view your own profile rendered with this template in a new
+      // tab. Server honors ?template=<id> without persisting the choice, so
+      // premium templates preview fine without unlocking.
+      var previewBtn = slug
+        ? '<a class="tp-btn tp-btn-ghost" href="/' + encodeURIComponent(slug) + '?template=' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener"><i class="fas fa-eye"></i> Preview</a>'
+        : '';
       var priceHtml = isFree
         ? '<span class="tp-price free">Free</span>'
         : (isUnlocked ? '<span class="tp-price" style="color:#64748b;">Owned</span>' : '<span class="tp-price">₱500</span>');
@@ -460,8 +467,8 @@
             '<h3 class="tp-name">' + esc(t.name) + '</h3>' +
             '<p class="tp-tagline">' + esc(t.tagline || '') + '</p>' +
             '<div class="tp-swatch">' + swatch + '</div>' +
-            '<div class="tp-actions" style="margin-top:0.9rem;">' +
-              btn + priceHtml +
+            '<div class="tp-actions" style="margin-top:0.9rem;flex-wrap:wrap;">' +
+              btn + previewBtn + priceHtml +
             '</div>' +
           '</div>' +
         '</article>';
@@ -542,11 +549,18 @@
     }
   }
 
+  function userSlug() {
+    if (!state.me) return '';
+    var vanity = (state.me.vanitySlug || '').trim();
+    if (vanity) return vanity;
+    return ((state.me.firstName || '') + (state.me.lastName || '')).toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
   function updateViewLink() {
     var link = document.getElementById('tpViewLink');
-    if (!state.me) { link.style.display = 'none'; return; }
+    var slug = userSlug();
+    if (!slug) { link.style.display = 'none'; return; }
     link.style.display = '';
-    var slug = ((state.me.firstName || '') + (state.me.lastName || '')).toLowerCase().replace(/[^a-z0-9]/g, '');
     link.href = '/' + slug;
   }
 
