@@ -1,14 +1,346 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Find Virtual Assistants — Jobseekers.ph</title>
+  <title>Find talent — Jobseekers.ph</title>
+  <meta name="description" content="Search verified Filipino virtual assistants by skill, city and shift. Thousands of profiles, no bidding wars, no gatekeepers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    /* ---------- Hero ---------- */
+    .fv-hero {
+      padding: 6rem 2rem 2.5rem;
+      background: var(--paper);
+    }
+    .fv-hero .wrap { text-align: left; }
+    .fv-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .fv-hero .crumb a { color: var(--muted); }
+    .fv-hero .crumb a:hover { color: var(--ink); }
+    .fv-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 22ch;
+    }
+    .fv-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .fv-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    /* ---------- Search strip ---------- */
+    .fv-search-wrap { padding: 0 2rem 1.5rem; background: var(--paper); }
+    .fv-search {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+    @media (max-width: 900px) { .fv-search { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .fv-search { grid-template-columns: 1fr; } }
+    .fv-field label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .fv-field .input-wrap { position: relative; }
+    .fv-field .input-wrap i {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .fv-field input,
+    .fv-field select,
+    .filter-bar input[type="text"],
+    .filter-bar select,
+    .filter-bar .filter-sel {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.75rem 0.9rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .fv-field .input-wrap input { padding-left: 2.1rem; }
+    .fv-field input:focus,
+    .fv-field select:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: #fff;
+    }
+    /* legacy .filter-bar used by inline script lookups — keep hidden on page */
+    .filter-bar { display: none; }
+
+    /* ---------- Result strip ---------- */
+    .fv-results-strip {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .fv-results-strip .count {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .fv-results-strip .count strong {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      font-weight: 500;
+      margin: 0 0.15rem;
+    }
+    .fv-skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .fv-skill-chips .chip {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fv-skill-chips .chip:hover,
+    .fv-skill-chips .chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    /* ---------- Grid ---------- */
+    .fv-grid-section { padding: 2rem 2rem 4rem; background: var(--paper); }
+    .fv-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) { .fv-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .fv-grid { grid-template-columns: 1fr; } }
+
+    /* VA card editorial — scoped overrides so we don't depend on home.css */
+    #vaGrid .va-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: border-color 0.2s ease;
+      box-shadow: none;
+    }
+    #vaGrid .va-card:hover { border-color: var(--line-strong); }
+    #vaGrid .va-card .featured-badge {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      background: none;
+      padding: 0;
+      border: none;
+      margin: 0 0 -0.4rem;
+    }
+    #vaGrid .va-card .featured-badge i { margin-right: 0.3rem; }
+    #vaGrid .va-card .va-card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0;
+      background: none;
+      color: var(--ink);
+    }
+    #vaGrid .va-card .va-avatar {
+      width: 48px; height: 48px;
+      position: relative;
+      margin: 0;
+    }
+    #vaGrid .va-card .va-avatar > div:first-child {
+      width: 48px !important; height: 48px !important;
+      border-radius: 999px;
+      font-size: 0.9rem !important;
+      border: 1px solid var(--line) !important;
+    }
+    #vaGrid .va-card .va-avatar img {
+      width: 48px; height: 48px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    #vaGrid .va-card .va-status {
+      position: absolute;
+      bottom: -2px; right: -2px;
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      background: var(--accent);
+    }
+    #vaGrid .va-card .va-info { min-width: 0; }
+    #vaGrid .va-card .va-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.1rem;
+    }
+    #vaGrid .va-card .va-name .verified {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      color: var(--accent);
+      font-weight: 600;
+      background: none;
+      padding: 0;
+    }
+    #vaGrid .va-card .va-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    #vaGrid .va-card .va-skills,
+    #vaGrid .va-card .va-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    #vaGrid .va-card .skill-tag {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+    #vaGrid .va-card .feat-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(31,111,78,0.3);
+      color: var(--accent);
+      background: rgba(31,111,78,0.06);
+      letter-spacing: 0.02em;
+    }
+    #vaGrid .va-card .va-card-foot {
+      margin-top: auto;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    #vaGrid .va-card .va-location {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    #vaGrid .va-card .va-location i { margin-right: 0.35rem; opacity: 0.6; }
+    #vaGrid .va-card .btn { box-shadow: none !important; }
+    #vaGrid .va-card .va-save-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 0.45rem 0.6rem;
+    }
+    #vaGrid .va-card .va-save-btn:hover { color: var(--accent); border-color: var(--line-strong); }
+    #vaGrid .va-card .va-save-btn .fas.fa-heart { color: var(--accent); }
+
+    /* Empty / loading alerts */
+    .fv-alert {
+      max-width: 1200px;
+      margin: 0 auto 1.25rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius);
+      background: #fff;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+    }
+    .fv-alert a { color: var(--accent); text-decoration: underline; }
+
+    /* Pagination */
+    #vaPagination {
+      max-width: 1200px;
+      margin: 2.5rem auto 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    #vaPagination button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-width: 2.2rem;
+      transition: all 0.15s ease;
+    }
+    #vaPagination button:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+    #vaPagination button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    #vaPagination button:disabled { opacity: 0.35; cursor: not-allowed; }
+    #vaPagination span { align-self: center; color: var(--muted); }
+  </style>
 </head>
 <body>
 
@@ -16,421 +348,175 @@
 <nav class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index" class="navbar-logo">
-      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="logo-icon"></div>
       Jobseekers<span class="dot">.ph</span>
     </a>
     <ul class="navbar-nav">
-      <li><a href="index">Home</a></li>
-      <li><a href="find-vas" class="active">Find VAs</a></li>
-      <li><a href="browse-jobs">Browse Jobs</a></li>
-      <li><a href="ai-match"><i class="fas fa-magic" style="color:var(--secondary);font-size:0.8em;"></i> AI Match</a></li>
-      <li><a href="how-it-works">How It Works</a></li>
+      <li><a href="find-vas" class="active">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
       <li><a href="pricing">Pricing</a></li>
       <li class="nav-dropdown">
-        <button type="button">More <i class="fas fa-chevron-down"></i></button>
+        <button type="button">More</button>
         <div class="nav-dropdown-menu">
           <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
           <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
           <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
           <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
-          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; Brownout-ready badge</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
           <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
       </li>
     </ul>
     <div class="navbar-actions">
-      <a href="auth" class="btn btn-outline-primary btn-sm">Login</a>
-      <a href="post-job" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Post a Job</a>
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
     </div>
-    <button class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index">Home</a><a href="find-vas">Find VAs</a><a href="browse-jobs">Browse Jobs</a>
-  <a href="how-it-works">How It Works</a><a href="pricing">Pricing</a><a href="about">About</a><a href="contact">Contact</a>
-  <div class="mobile-menu-label">Tools &amp; Resources</div>
-  <a href="ai-match">AI Match</a><a href="academy">VA Academy</a><a href="community">Community</a>
-  <a href="work-tools">Work Tools</a><a href="compliance">Contracts &amp; Taxes</a><a href="setup-check">Setup Check</a>
-  <div class="mobile-actions"><a href="auth" class="btn btn-outline-primary">Login</a><a href="post-job" class="btn btn-primary">Post a Job</a></div>
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
+  </div>
 </div>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-content">
-    <div class="breadcrumb"><a href="index">Home</a><i class="fas fa-chevron-right"></i><span>Find VAs</span></div>
-    <h1>Find Your Perfect Virtual Assistant</h1>
-    <p>Browse <strong id="heroCount">30,000+</strong> verified Filipino VAs ready to support your business goals.</p>
+<!-- PAGE HEADER -->
+<section class="fv-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; Find talent</div>
+    <h1>Find the person, <span class="accent">not just the skill</span>.</h1>
+    <p class="lead">Search <strong id="heroCount">30,000+</strong> verified Filipino virtual assistants by skill, city and shift. No bidding wars, no gatekeepers — just profiles you can read and people you can message.</p>
   </div>
 </section>
 
-<!-- MAIN CONTENT -->
-<section style="padding:3rem 1.5rem; background:var(--bg);">
-  <div class="container">
-
-    <!-- Filter Bar -->
-    <div class="filter-bar">
-      <div class="search-field" style="flex:2; min-width:280px;">
+<!-- SEARCH STRIP -->
+<div class="fv-search-wrap">
+  <form class="fv-search" id="vaSearchForm" action="find-vas" method="get" role="search" onsubmit="return false;">
+    <div class="fv-field">
+      <label for="fvQuery">Keyword or name</label>
+      <div class="input-wrap">
         <i class="fas fa-search"></i>
-        <input type="text" placeholder="Search by skill, name, or keyword..." />
+        <input id="fvQuery" name="q" type="text" placeholder="e.g. Shopify, Maria, Zendesk, QuickBooks" autocomplete="off" />
       </div>
-      <select class="filter-sel">
-        <option>All Categories</option>
-        <option>Virtual Assistant</option>
-        <option>Social Media Manager</option>
-        <option>Bookkeeper</option>
-        <option>Content Writer</option>
-        <option>Graphic Designer</option>
-        <option>Customer Support</option>
-        <option>Web Developer</option>
-      </select>
-      <select class="filter-sel">
-        <option>Any Rate</option>
-        <option>Under $5/hr</option>
-        <option>$5 – $10/hr</option>
-        <option>$10 – $20/hr</option>
-        <option>$20+/hr</option>
-      </select>
-      <select class="filter-sel">
-        <option>Any Experience</option>
-        <option>Entry Level (0–2 yrs)</option>
-        <option>Mid-Level (2–5 yrs)</option>
-        <option>Senior (5+ yrs)</option>
-      </select>
-      <button class="btn btn-primary"><i class="fas fa-sliders-h"></i> Filter</button>
     </div>
+    <div class="fv-field">
+      <label for="fvSkill">Skill / category</label>
+      <select id="fvSkill" name="skill">
+        <option value="">Any skill</option>
+        <option value="admin">Virtual Assistant</option>
+        <option value="social">Social Media Manager</option>
+        <option value="bookkeep">Bookkeeper</option>
+        <option value="writ">Content Writer</option>
+        <option value="design">Graphic Designer</option>
+        <option value="customer support">Customer Support</option>
+        <option value="web develop">Web Developer</option>
+      </select>
+    </div>
+    <div class="fv-field">
+      <label for="fvCity">City</label>
+      <select id="fvCity" name="city">
+        <option value="">Anywhere in PH</option>
+        <option value="Manila">Manila</option>
+        <option value="Cebu">Cebu City</option>
+        <option value="Davao">Davao City</option>
+        <option value="Quezon">Quezon City</option>
+        <option value="Makati">Makati</option>
+        <option value="Taguig">Taguig / BGC</option>
+        <option value="Iloilo">Iloilo</option>
+        <option value="Baguio">Baguio</option>
+        <option value="Batangas">Batangas</option>
+      </select>
+    </div>
+    <div class="fv-field">
+      <label for="fvShift">Shift</label>
+      <select id="fvShift" name="shift">
+        <option value="">Any time zone</option>
+        <option value="us-east">US Eastern</option>
+        <option value="us-west">US Pacific</option>
+        <option value="uk">UK hours</option>
+        <option value="au">AU hours</option>
+        <option value="ph">PH / Asia daytime</option>
+      </select>
+    </div>
+  </form>
 
-    <button class="mobile-filter-btn"><i class="fas fa-sliders-h"></i> Show Filters</button>
+  <!-- Legacy filter-bar container, kept hidden — inline script reads from it. -->
+  <div class="filter-bar" aria-hidden="true">
+    <div class="search-field"><input type="text" /></div>
+    <select class="filter-sel">
+      <option>All Categories</option>
+      <option>Virtual Assistant</option>
+      <option>Social Media Manager</option>
+      <option>Bookkeeper</option>
+      <option>Content Writer</option>
+      <option>Graphic Designer</option>
+      <option>Customer Support</option>
+      <option>Web Developer</option>
+    </select>
+  </div>
+</div>
 
-    <div class="layout-sidebar">
+<!-- RESULTS STRIP -->
+<div class="fv-results-strip">
+  <div class="count">Showing <strong id="vaCount">—</strong> of <strong id="vaCountTotal">—</strong> verified VAs</div>
+  <div class="fv-skill-chips" id="skillChips">
+    <button type="button" class="chip" data-chip-skill="">All</button>
+    <button type="button" class="chip" data-chip-skill="email">Email</button>
+    <button type="button" class="chip" data-chip-skill="social">Social media</button>
+    <button type="button" class="chip" data-chip-skill="data entry">Data entry</button>
+    <button type="button" class="chip" data-chip-skill="canva">Canva</button>
+    <button type="button" class="chip" data-chip-skill="quickbooks">QuickBooks</button>
+    <button type="button" class="chip" data-chip-skill="wordpress">WordPress</button>
+  </div>
+</div>
 
-      <!-- SIDEBAR -->
-      <aside class="sidebar-collapsible">
-        <!-- Shift / timezone -->
-        <div class="sidebar-card" style="border:1.5px solid rgba(49,46,129,0.2);">
-          <div class="sidebar-title"><span><i class="fas fa-moon" style="color:#312E81;"></i> Works your hours</span> <button type="button" data-clear="shift">Clear</button></div>
-          <p style="font-size:0.75rem; color:var(--text-light); margin:-0.25rem 0 0.625rem;">Most Filipino VAs work night shifts to match your day.</p>
-          <label class="filter-option"><input type="radio" name="shift" value="" checked /> Any time zone</label>
-          <label class="filter-option"><input type="radio" name="shift" value="us-east" /> US Eastern (EST) <span class="filter-count">PH 9PM–5AM</span></label>
-          <label class="filter-option"><input type="radio" name="shift" value="us-west" /> US Pacific (PST) <span class="filter-count">PH 12AM–8AM</span></label>
-          <label class="filter-option"><input type="radio" name="shift" value="uk" /> UK hours <span class="filter-count">PH 4PM–1AM</span></label>
-          <label class="filter-option"><input type="radio" name="shift" value="au" /> AU hours <span class="filter-count">PH 6AM–2PM</span></label>
-          <label class="filter-option"><input type="radio" name="shift" value="ph" /> PH / Asia daytime</label>
-        </div>
+<!-- VA GRID -->
+<section class="fv-grid-section">
+  <div class="fv-alert" id="noVaMatch" hidden>
+    No VAs match those filters. Try fewer filters, or let <a href="ai-match">AI Match</a> search for you in plain language.
+  </div>
 
-        <!-- Trust & setup -->
-        <div class="sidebar-card">
-          <div class="sidebar-title">Trust &amp; Setup <button type="button" data-clear="trust">Clear</button></div>
-          <label class="filter-option"><input type="checkbox" data-flag="brownout" /> ⚡ Brownout-ready</label>
-          <label class="filter-option"><input type="checkbox" data-flag="trial" /> Offers a paid trial</label>
-          <label class="filter-option"><input type="checkbox" data-flag="certified" /> Academy certified</label>
-          <label class="filter-option"><input type="checkbox" data-flag="rising" /> 🌱 Rising Talent</label>
-        </div>
-
-        <!-- Availability -->
-        <div class="sidebar-card">
-          <div class="sidebar-title">Availability <button>Clear</button></div>
-          <label class="filter-option"><input type="checkbox" checked /> Available Now <span class="filter-count">4,821</span></label>
-          <label class="filter-option"><input type="checkbox" /> Open to Offers <span class="filter-count">6,203</span></label>
-          <label class="filter-option"><input type="checkbox" /> Full-time Only <span class="filter-count">2,140</span></label>
-          <label class="filter-option"><input type="checkbox" /> Part-time Only <span class="filter-count">3,680</span></label>
-        </div>
-
-        <!-- Skills -->
-        <div class="sidebar-card">
-          <div class="sidebar-title">Top Skills <button>Clear</button></div>
-          <label class="filter-option"><input type="checkbox" /> Email Management <span class="filter-count">3,200</span></label>
-          <label class="filter-option"><input type="checkbox" /> Calendar Management <span class="filter-count">2,800</span></label>
-          <label class="filter-option"><input type="checkbox" /> Social Media <span class="filter-count">2,600</span></label>
-          <label class="filter-option"><input type="checkbox" /> Data Entry <span class="filter-count">2,400</span></label>
-          <label class="filter-option"><input type="checkbox" /> Research <span class="filter-count">2,100</span></label>
-          <label class="filter-option"><input type="checkbox" /> WordPress <span class="filter-count">890</span></label>
-          <label class="filter-option"><input type="checkbox" /> QuickBooks <span class="filter-count">760</span></label>
-          <label class="filter-option"><input type="checkbox" /> Canva <span class="filter-count">1,450</span></label>
-        </div>
-
-        <!-- Hourly Rate -->
-        <div class="sidebar-card">
-          <div class="sidebar-title">Hourly Rate <button>Clear</button></div>
-          <div class="range-row"><span>$0</span><span>$50/hr max</span></div>
-          <input type="range" min="0" max="50" value="25" class="range-display" data-suffix="/hr" />
-          <div style="text-align:center; font-size:0.875rem; color:var(--primary); font-weight:600; margin-top:0.5rem;">Up to $25/hr</div>
-        </div>
-
-        <!-- Rating -->
-        <div class="sidebar-card">
-          <div class="sidebar-title">Minimum Rating</div>
-          <label class="filter-option"><input type="radio" name="rating" /> ★★★★★ 5.0 only <span class="filter-count">1,240</span></label>
-          <label class="filter-option"><input type="radio" name="rating" checked /> ★★★★½ 4.5 & up <span class="filter-count">5,320</span></label>
-          <label class="filter-option"><input type="radio" name="rating" /> ★★★★ 4.0 & up <span class="filter-count">8,900</span></label>
-          <label class="filter-option"><input type="radio" name="rating" /> Any rating <span class="filter-count">12,000</span></label>
-        </div>
-
-        <!-- Tools -->
-        <div class="sidebar-card">
-          <div class="sidebar-title">Tools & Software <button>Clear</button></div>
-          <label class="filter-option"><input type="checkbox" /> Slack <span class="filter-count">4,200</span></label>
-          <label class="filter-option"><input type="checkbox" /> Trello / Asana <span class="filter-count">3,800</span></label>
-          <label class="filter-option"><input type="checkbox" /> Zoom / Google Meet <span class="filter-count">6,000</span></label>
-          <label class="filter-option"><input type="checkbox" /> HubSpot / Salesforce <span class="filter-count">1,200</span></label>
-          <label class="filter-option"><input type="checkbox" /> Shopify <span class="filter-count">980</span></label>
-        </div>
-      </aside>
-
-      <!-- VA GRID -->
-      <div>
-        <!-- Sort & Results count -->
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
-          <p style="color:var(--text-light); font-size:0.9375rem;">Showing <strong style="color:var(--dark)" id="vaCount">12,084</strong> virtual assistants</p>
-          <div style="display:flex; align-items:center; gap:0.75rem;">
-            <span style="font-size:0.875rem; color:var(--text-light)">Sort by:</span>
-            <select class="filter-sel" style="min-width:160px;">
-              <option>Best Match</option>
-              <option>Highest Rated</option>
-              <option>Most Reviews</option>
-              <option>Lowest Rate</option>
-              <option>Newest</option>
-            </select>
-            <div style="display:flex; border:1.5px solid var(--border); border-radius:var(--radius-md); overflow:hidden;">
-              <button style="padding:0.5rem 0.75rem; border:none; background:#fff; cursor:pointer; color:var(--primary);"><i class="fas fa-th-large"></i></button>
-              <button style="padding:0.5rem 0.75rem; border:none; background:var(--bg); cursor:pointer; color:var(--text-light); border-left:1px solid var(--border);"><i class="fas fa-list"></i></button>
-            </div>
-          </div>
-        </div>
-
-        <!-- AI Match promo -->
-        <a href="ai-match" style="display:flex; align-items:center; gap:1rem; background:var(--grad-primary); color:#fff; border-radius:var(--radius-lg); padding:1rem 1.25rem; margin-bottom:1.5rem; box-shadow:var(--shadow-primary);">
-          <i class="fas fa-magic" style="font-size:1.5rem;"></i>
-          <div style="flex:1;"><strong style="display:block;">Too many profiles? Try AI Match.</strong><span style="font-size:0.8125rem; opacity:0.85;">Describe the role in your own words and get your top 5 VAs, with the reason each one fits.</span></div>
-          <i class="fas fa-arrow-right"></i>
-        </a>
-
-        <div class="alert alert-warn" id="noVaMatch" hidden><i class="fas fa-info-circle"></i> No VAs on this page match those filters. Try fewer filters, or let <a href="ai-match" style="font-weight:700; text-decoration:underline;">AI Match</a> search for you.</div>
-
-        <!-- VA Cards (rendered by inline script below from /api/vas) -->
-        <div class="grid-2" style="gap:1.25rem;" id="vaGrid">
-          <div id="vaLoading" style="grid-column:1/-1; text-align:center; padding:3rem 1rem; color:var(--text-light);">
-            <i class="fas fa-spinner fa-spin" style="font-size:1.5rem; color:var(--primary);"></i>
-            <p style="margin-top:0.75rem; font-size:0.9375rem;">Loading verified VAs…</p>
-          </div>
-        </div>
-
-        <!-- (sample cards removed — real profiles loaded from training-center DB) -->
-        <div style="display:none;" aria-hidden="true"><div class="va-card" data-shifts="us-east us-west" data-brownout="1" data-trial="1" data-rising="0" data-certified="1">
-            <div class="featured-badge"><i class="fas fa-crown"></i> Top Rated</div>
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=47" alt="Maria Santos" /><div class="va-status online"></div></div>
-              <div class="va-info">
-                <div class="va-name">Maria Santos <span class="verified"><i class="fas fa-check-circle"></i></span></div>
-                <div class="va-title">Executive Virtual Assistant</div>
-                <div class="va-rating"><span class="stars">★★★★★</span> <strong>5.0</strong> (84)</div>
-              </div>
-              <div class="va-rate">$8/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">Admin</span><span class="skill-tag">Scheduling</span><span class="skill-tag">CRM</span><span class="skill-tag">Email</span></div>
-            <div class="shift-chips"><span class="shift-chip night"><i class="fas fa-moon"></i> US Eastern</span><span class="shift-chip night"><i class="fas fa-moon"></i> US Pacific</span></div>
-            <div class="va-badges"><span class="feat-badge brownout">⚡ Brownout-ready</span><span class="feat-badge trial"><i class="fas fa-flask"></i> Paid trial</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> Executive Assistant Pro</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">Highly organized EA with 6+ years supporting C-suite executives. Expert in calendar management, travel coordination, and project tracking.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Cebu City</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-          <div class="va-card" data-shifts="us-east uk" data-brownout="1" data-trial="1" data-rising="0" data-certified="1">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=5" alt="Jessa Cruz" /><div class="va-status online"></div></div>
-              <div class="va-info">
-                <div class="va-name">Jessa Cruz <span class="verified"><i class="fas fa-check-circle"></i></span></div>
-                <div class="va-title">Social Media Manager</div>
-                <div class="va-rating"><span class="stars">★★★★★</span> <strong>4.9</strong> (61)</div>
-              </div>
-              <div class="va-rate">$10/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">Instagram</span><span class="skill-tag">TikTok</span><span class="skill-tag">Canva</span><span class="skill-tag">Analytics</span></div>
-            <div class="shift-chips"><span class="shift-chip night"><i class="fas fa-moon"></i> US Eastern</span><span class="shift-chip uk"><i class="fas fa-cloud-moon"></i> UK hours</span></div>
-            <div class="va-badges"><span class="feat-badge brownout">⚡ Brownout-ready</span><span class="feat-badge trial"><i class="fas fa-flask"></i> Paid trial</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> Social Media Manager</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">Creative SMM specialist who's grown brands from 0 to 100K followers. I create content calendars, design graphics, and write compelling captions.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Manila</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-          <div class="va-card" data-shifts="us-east au" data-brownout="1" data-trial="0" data-rising="0" data-certified="1">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=12" alt="Ramon Dela Cruz" /><div class="va-status online"></div></div>
-              <div class="va-info">
-                <div class="va-name">Ramon Dela Cruz</div>
-                <div class="va-title">Online Bookkeeper & Accountant</div>
-                <div class="va-rating"><span class="stars">★★★★★</span> <strong>5.0</strong> (103)</div>
-              </div>
-              <div class="va-rate">$12/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">QuickBooks</span><span class="skill-tag">Xero</span><span class="skill-tag">Payroll</span></div>
-            <div class="shift-chips"><span class="shift-chip night"><i class="fas fa-moon"></i> US Eastern</span><span class="shift-chip au"><i class="fas fa-sun"></i> AU hours</span></div>
-            <div class="va-badges"><span class="feat-badge brownout">⚡ Brownout-ready</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> QuickBooks Bookkeeping</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">CPA with 8 years managing books for US-based SMBs. Specializes in reconciliation, payroll processing, and financial reporting.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Davao City</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-          <div class="va-card" data-shifts="uk ph au" data-brownout="0" data-trial="1" data-rising="0" data-certified="0">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=9" alt="Anna Reyes" /><div class="va-status away"></div></div>
-              <div class="va-info">
-                <div class="va-name">Anna Reyes <span class="verified"><i class="fas fa-check-circle"></i></span></div>
-                <div class="va-title">Content Writer & Copywriter</div>
-                <div class="va-rating"><span class="stars">★★★★½</span> <strong>4.8</strong> (47)</div>
-              </div>
-              <div class="va-rate">$9/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">SEO</span><span class="skill-tag">Blog Posts</span><span class="skill-tag">Email Copy</span></div>
-            <div class="shift-chips"><span class="shift-chip uk"><i class="fas fa-cloud-moon"></i> UK hours</span><span class="shift-chip"><i class="fas fa-sun"></i> PH day</span><span class="shift-chip au"><i class="fas fa-sun"></i> AU hours</span></div>
-            <div class="va-badges"><span class="feat-badge trial"><i class="fas fa-flask"></i> Paid trial</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">SEO-focused content writer with a portfolio of 500+ published articles across health, tech, and e-commerce niches.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Quezon City</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-          <div class="va-card" data-shifts="us-west us-east" data-brownout="1" data-trial="1" data-rising="0" data-certified="0">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=16" alt="Carlo Mendoza" /><div class="va-status online"></div></div>
-              <div class="va-info">
-                <div class="va-name">Carlo Mendoza</div>
-                <div class="va-title">Graphic Designer & Video Editor</div>
-                <div class="va-rating"><span class="stars">★★★★★</span> <strong>4.9</strong> (38)</div>
-              </div>
-              <div class="va-rate">$11/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">Photoshop</span><span class="skill-tag">Illustrator</span><span class="skill-tag">Premiere</span></div>
-            <div class="shift-chips"><span class="shift-chip night"><i class="fas fa-moon"></i> US Pacific</span><span class="shift-chip night"><i class="fas fa-moon"></i> US Eastern</span></div>
-            <div class="va-badges"><span class="feat-badge brownout">⚡ Brownout-ready</span><span class="feat-badge trial"><i class="fas fa-flask"></i> Paid trial</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">Visual storyteller with a passion for branding. I create logos, social graphics, and video ads that convert and captivate.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Makati</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-          <div class="va-card" data-shifts="us-east us-west" data-brownout="1" data-trial="1" data-rising="0" data-certified="1">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=25" alt="Grace Villanueva" /><div class="va-status online"></div></div>
-              <div class="va-info">
-                <div class="va-name">Grace Villanueva <span class="verified"><i class="fas fa-check-circle"></i></span></div>
-                <div class="va-title">Customer Support Specialist</div>
-                <div class="va-rating"><span class="stars">★★★★★</span> <strong>5.0</strong> (56)</div>
-              </div>
-              <div class="va-rate">$7/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">Zendesk</span><span class="skill-tag">Live Chat</span><span class="skill-tag">Freshdesk</span></div>
-            <div class="shift-chips"><span class="shift-chip night"><i class="fas fa-moon"></i> US Eastern</span><span class="shift-chip night"><i class="fas fa-moon"></i> US Pacific</span></div>
-            <div class="va-badges"><span class="feat-badge brownout">⚡ Brownout-ready</span><span class="feat-badge trial"><i class="fas fa-flask"></i> Paid trial</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> Customer Support Excellence</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">5-star rated customer success specialist with 4 years handling US-based SaaS clients. CSAT score consistently above 97%.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Iloilo</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-          <div class="va-card" data-shifts="us-east uk au" data-brownout="0" data-trial="0" data-rising="0" data-certified="0">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=32" alt="Leo Bautista" /><div class="va-status online"></div></div>
-              <div class="va-info">
-                <div class="va-name">Leo Bautista</div>
-                <div class="va-title">Digital Marketing Specialist</div>
-                <div class="va-rating"><span class="stars">★★★★½</span> <strong>4.7</strong> (29)</div>
-              </div>
-              <div class="va-rate">$13/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">Google Ads</span><span class="skill-tag">Facebook Ads</span><span class="skill-tag">SEO</span></div>
-            <div class="shift-chips"><span class="shift-chip night"><i class="fas fa-moon"></i> US Eastern</span><span class="shift-chip uk"><i class="fas fa-cloud-moon"></i> UK hours</span><span class="shift-chip au"><i class="fas fa-sun"></i> AU hours</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">Performance marketer specializing in paid ads and SEO. Managed $500K+ in ad spend with consistent 4x ROAS across multiple industries.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> BGC, Taguig</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-          <div class="va-card" data-shifts="us-east au" data-brownout="1" data-trial="1" data-rising="0" data-certified="1">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=41" alt="Diana Flores" /><div class="va-status offline"></div></div>
-              <div class="va-info">
-                <div class="va-name">Diana Flores <span class="verified"><i class="fas fa-check-circle"></i></span></div>
-                <div class="va-title">eCommerce VA & Shopify Expert</div>
-                <div class="va-rating"><span class="stars">★★★★★</span> <strong>4.9</strong> (72)</div>
-              </div>
-              <div class="va-rate">$10/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">Shopify</span><span class="skill-tag">Amazon FBA</span><span class="skill-tag">Product Listings</span></div>
-            <div class="shift-chips"><span class="shift-chip night"><i class="fas fa-moon"></i> US Eastern</span><span class="shift-chip au"><i class="fas fa-sun"></i> AU hours</span></div>
-            <div class="va-badges"><span class="feat-badge brownout">⚡ Brownout-ready</span><span class="feat-badge trial"><i class="fas fa-flask"></i> Paid trial</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> Shopify Store Ops</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">eCommerce specialist with 5 years on Shopify and Amazon. Expert in product listing optimization, inventory management, and order fulfillment.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Cagayan de Oro</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-          <div class="va-card" data-shifts="au ph us-east" data-brownout="1" data-trial="1" data-rising="1" data-certified="1">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=44" alt="Kim Navarro" /><div class="va-status online"></div></div>
-              <div class="va-info">
-                <div class="va-name">Kim Navarro <span class="verified"><i class="fas fa-check-circle"></i></span></div>
-                <div class="va-title">Admin &amp; Data Entry Assistant</div>
-                <div class="va-rating"><span class="stars">★★★★★</span> <strong>4.9</strong> (6)</div>
-              </div>
-              <div class="va-rate">$5/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">Data Entry</span><span class="skill-tag">Google Workspace</span><span class="skill-tag">Research</span></div>
-            <div class="shift-chips"><span class="shift-chip au"><i class="fas fa-sun"></i> AU hours</span><span class="shift-chip"><i class="fas fa-sun"></i> PH day</span><span class="shift-chip night"><i class="fas fa-moon"></i> US Eastern</span></div>
-            <div class="va-badges"><span class="feat-badge rising"><i class="fas fa-seedling"></i> Rising Talent</span><span class="feat-badge brownout">⚡ Brownout-ready</span><span class="feat-badge trial"><i class="fas fa-flask"></i> Paid trial</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> VA Foundations</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> Google Workspace Pro</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">Former bank teller turned VA. Passed VA Foundations and Google Workspace Pro with top scores. Fast, careful, and loves a tidy spreadsheet.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Batangas</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-          <div class="va-card" data-shifts="us-east" data-brownout="1" data-trial="1" data-rising="1" data-certified="1">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=38" alt="Bea Ocampo" /><div class="va-status online"></div></div>
-              <div class="va-info">
-                <div class="va-name">Bea Ocampo <span class="verified"><i class="fas fa-check-circle"></i></span></div>
-                <div class="va-title">Medical VA &amp; Scheduler</div>
-                <div class="va-rating"><span class="stars">★★★★★</span> <strong>5.0</strong> (18)</div>
-              </div>
-              <div class="va-rate">$9/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">Medical Admin</span><span class="skill-tag">Scheduling</span><span class="skill-tag">Insurance Verification</span></div>
-            <div class="shift-chips"><span class="shift-chip night"><i class="fas fa-moon"></i> US Eastern</span></div>
-            <div class="va-badges"><span class="feat-badge rising"><i class="fas fa-seedling"></i> Rising Talent</span><span class="feat-badge brownout">⚡ Brownout-ready</span><span class="feat-badge trial"><i class="fas fa-flask"></i> Paid trial</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> HIPAA Basics</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> VA Foundations</span></div>
-            <p style="font-size:0.875rem; color:var(--text-light); line-height:1.6; margin-bottom:1rem;">Registered nurse who now supports US clinics remotely: appointment setting, insurance verification and patient follow-ups. HIPAA-trained.</p>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Baguio</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">View Profile</a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Pagination (rendered by inline script) -->
-        <div class="pagination" id="vaPagination"></div>
-      </div>
+  <div class="fv-grid" id="vaGrid">
+    <div id="vaLoading" style="grid-column:1/-1; text-align:center; padding:3rem 1rem; color:var(--muted);">
+      <i class="fas fa-circle-notch fa-spin" style="font-size:1.1rem; color:var(--accent);"></i>
+      <p style="margin-top:0.75rem; font-size:0.9rem;">Loading verified VAs…</p>
     </div>
   </div>
+
+  <div class="pagination" id="vaPagination"></div>
 </section>
 
-<!-- CTA strip -->
-<section style="background:var(--dark); padding:3rem 1.5rem; text-align:center;">
-  <div class="container">
-    <h3 style="color:#fff; font-size:1.5rem; margin-bottom:0.75rem;">Can't find the right VA?</h3>
-    <p style="color:rgba(255,255,255,0.6); margin-bottom:1.5rem;">Post your job and let qualified VAs come to you.</p>
-    <a href="post-job" class="btn btn-primary btn-lg"><i class="fas fa-plus"></i> Post a Job for Free</a>
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Can't find the right fit?</h2>
+      <p class="cta-sub">Post the role and let qualified VAs come to you. Or describe it in plain English and let AI Match do the work.</p>
+    </div>
+    <div class="cta-ctas">
+      <a href="post-job" class="btn btn-white btn-lg">Post a job</a>
+      <a href="ai-match" class="btn btn-outline-white btn-lg">Try AI Match</a>
+    </div>
   </div>
 </section>
 
@@ -438,20 +524,51 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index" class="navbar-logo"><div class="logo-icon"><i class="fas fa-briefcase"></i></div>Jobseekers<span class="dot">.ph</span></a>
-      <p class="footer-desc">Philippines' leading platform connecting world-class virtual assistants with global businesses.</p>
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
       <div class="footer-social">
-        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
-    <div class="footer-col"><h4>For Clients</h4><ul class="footer-links"><li><a href="find-vas">Find VAs</a></li><li><a href="post-job">Post a Job</a></li><li><a href="ai-match">AI Match</a></li><li><a href="work-tools">Work Tools</a></li><li><a href="dashboard-client">Client Dashboard</a></li><li><a href="pricing">Pricing</a></li><li><a href="how-it-works">How It Works</a></li></ul></div>
-    <div class="footer-col"><h4>For VAs</h4><ul class="footer-links"><li><a href="browse-jobs">Browse Jobs</a></li><li><a href="auth">Create Profile</a></li><li><a href="academy">VA Academy</a></li><li><a href="community">Community</a></li><li><a href="compliance">Contracts &amp; Taxes</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about">About</a></li><li><a href="contact">Contact</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Jobseekers.ph · Made with ❤️ in the Philippines</p>
-    <div class="footer-bottom-links"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
   </div>
 </footer>
 
@@ -511,14 +628,14 @@
     const hue = nameHue(v.name || v.slug || '');
     const avatar = `
       <div class="va-avatar">
-        <div style="width:60px;height:60px;border-radius:50%;background:hsl(${hue},62%,52%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.125rem;border:3px solid var(--border);">${esc(initials(v.name))}</div>
+        <div style="width:48px;height:48px;border-radius:50%;background:hsl(${hue},40%,38%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.9rem;border:1px solid var(--line);">${esc(initials(v.name))}</div>
         <div class="va-status online"></div>
       </div>`;
     const skills = (v.skills || []).slice(0, 4).map(s => `<span class="skill-tag">${esc(s)}</span>`).join('');
     const location = esc([v.city, v.state].filter(Boolean).join(', ')) || 'Philippines';
-    const featured = v.featured ? `<div class="featured-badge"><i class="fas fa-crown"></i> Featured Graduate</div>` : '';
+    const featured = v.featured ? `<div class="featured-badge"><i class="fas fa-star"></i>Featured graduate</div>` : '';
     const certBadge = (v.certs && v.certs.length)
-      ? `<div class="va-badges"><span class="feat-badge cert"><i class="fas fa-certificate"></i> Training-center certified</span></div>`
+      ? `<div class="va-badges"><span class="feat-badge"><i class="fas fa-certificate"></i> Academy certified</span></div>`
       : '';
     const saveBtn = `<button type="button" class="btn btn-ghost btn-sm va-save-btn" data-slug="${esc(v.slug)}" title="${isSaved ? 'Saved to your Talent Pool' : 'Save to Talent Pool'}"><i class="${isSaved ? 'fas' : 'far'} fa-heart"></i></button>`;
     return `
@@ -722,6 +839,77 @@
   });
 
   loadFavorites().then(load);
+</script>
+<script>
+  // ============================================================
+  // Editorial search strip -> drives the `state` and `load()` from
+  // the inline VA loader above. Also wires skill chips + a running
+  // "showing X of Y" counter so the user sees how filters narrow.
+  // ============================================================
+  (function () {
+    const qInput    = document.getElementById('fvQuery');
+    const skillSel  = document.getElementById('fvSkill');
+    const citySel   = document.getElementById('fvCity');
+    const shiftSel  = document.getElementById('fvShift');
+    const chips     = document.querySelectorAll('[data-chip-skill]');
+    const totalEl   = document.getElementById('vaCountTotal');
+    const legacyInput = document.querySelector('.filter-bar input[type="text"]');
+
+    // Prefill from current URL so deep links populate the visible form.
+    const qp = new URLSearchParams(location.search);
+    if (qp.get('q'))     qInput.value    = qp.get('q');
+    if (qp.get('skill')) skillSel.value  = qp.get('skill');
+    if (qp.get('city'))  citySel.value   = qp.get('city');
+
+    // Wire the keyword box into the hidden legacy input so the existing
+    // debounce + state.q flow still fires.
+    let t;
+    qInput.addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        if (legacyInput) {
+          legacyInput.value = qInput.value;
+          legacyInput.dispatchEvent(new Event('input', { bubbles: true }));
+        } else if (window.state) {
+          window.state.q = qInput.value.trim();
+        }
+      }, 50);
+    });
+
+    skillSel.addEventListener('change', () => {
+      if (window.state) { window.state.skill = skillSel.value; window.state.page = 1; }
+      // Sync the chip row with the select value.
+      chips.forEach(c => c.classList.toggle('active', (c.dataset.chipSkill || '') === skillSel.value));
+      if (typeof load === 'function') load();
+    });
+    citySel.addEventListener('change', () => {
+      if (window.state) { window.state.city = citySel.value; window.state.page = 1; }
+      if (typeof load === 'function') load();
+    });
+    shiftSel.addEventListener('change', () => {
+      // No backing field yet — reload is a no-op for shift until the API ships it.
+      if (window.state) { window.state.page = 1; }
+      if (typeof load === 'function') load();
+    });
+
+    chips.forEach(c => c.addEventListener('click', () => {
+      const v = c.dataset.chipSkill || '';
+      skillSel.value = '';
+      // Map chip values to the skill filter directly.
+      if (window.state) { window.state.skill = v; window.state.page = 1; }
+      chips.forEach(o => o.classList.toggle('active', o === c));
+      if (typeof load === 'function') load();
+    }));
+
+    // Mirror the running totals from the main vaCount into vaCountTotal
+    // via a MutationObserver — keeps the "Showing X of Y" strip accurate
+    // without reaching into the loader logic above.
+    const vaCountEl = document.getElementById('vaCount');
+    if (vaCountEl && totalEl) {
+      new MutationObserver(() => { totalEl.textContent = vaCountEl.textContent; })
+        .observe(vaCountEl, { childList: true, characterData: true, subtree: true });
+    }
+  })();
 </script>
 </body>
 </html>

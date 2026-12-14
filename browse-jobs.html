@@ -1,25 +1,375 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Browse Jobs — Jobseekers.ph</title>
+  <title>Jobs — Jobseekers.ph</title>
+  <meta name="description" content="Remote jobs for Filipino virtual assistants. Verified clients, no scams, no pay-to-apply. Filter by shift, type and category." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
   <script>
     // Install early so we catch errors thrown by any later script (including main.js).
     window.__jsphShowErr = function(msg, where) {
       const list = document.getElementById('jobsList');
       if (!list) return;
-      list.innerHTML = '<div class="alert alert-error" style="padding:1rem;"><strong>Script error:</strong> ' +
+      list.innerHTML = '<div class="bj-alert bj-alert-err" style="padding:1rem;"><strong>Script error:</strong> ' +
         String(msg || 'unknown').replace(/</g,'&lt;') + ' <small>(' + (where || '') + ')</small></div>';
     };
     window.addEventListener('error', (ev) => window.__jsphShowErr(ev.message || ev.error, (ev.filename || '') + ':' + (ev.lineno || '')));
     window.addEventListener('unhandledrejection', (ev) => window.__jsphShowErr(ev.reason && (ev.reason.message || ev.reason), 'promise'));
   </script>
+  <style>
+    /* ---------- Hero ---------- */
+    .bj-hero {
+      padding: 6rem 2rem 2.5rem;
+      background: var(--paper);
+    }
+    .bj-hero .wrap { text-align: left; }
+    .bj-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .bj-hero .crumb a { color: var(--muted); }
+    .bj-hero .crumb a:hover { color: var(--ink); }
+    .bj-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 22ch;
+    }
+    .bj-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .bj-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    /* ---------- Search strip (hero-search-wrap preserved as container id) ---------- */
+    .bj-search-wrap { padding: 0 2rem 1.5rem; background: var(--paper); }
+    .hero-search-wrap {
+      display: block !important;
+      position: static !important;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: grid !important;
+      grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)) auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+    @media (max-width: 900px) { .hero-search-wrap { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .hero-search-wrap { grid-template-columns: 1fr; } }
+    .bj-field label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .bj-field .input-wrap { position: relative; }
+    .bj-field .input-wrap i {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .hero-search-wrap > i { display: none; }  /* hide legacy outer icon from style.css */
+    .bj-field input,
+    .bj-field select,
+    .hero-search-wrap input[type="text"],
+    .hero-search-wrap select {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.75rem 0.9rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      appearance: none;
+      -webkit-appearance: none;
+      box-shadow: none;
+    }
+    .bj-field .input-wrap input { padding-left: 2.1rem; }
+    .bj-field input:focus,
+    .bj-field select:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: #fff;
+    }
+    .hero-search-wrap button {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--paper);
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.75rem 1.4rem;
+      cursor: pointer;
+      height: fit-content;
+    }
+    .hero-search-wrap button:hover { background: var(--ink-2); border-color: var(--ink-2); }
+
+    /* ---------- Shift filter strip ---------- */
+    .bj-filters {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .bj-filters .filter-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-right: 0.4rem;
+    }
+    .bj-filters label.radio-chip {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .bj-filters label.radio-chip:has(input:checked) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .bj-filters label.radio-chip input { position: absolute; opacity: 0; pointer-events: none; }
+
+    /* ---------- Result strip ---------- */
+    .bj-results-strip {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .bj-results-strip .count {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .bj-results-strip .count strong {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      font-weight: 500;
+      margin: 0 0.15rem;
+    }
+    .bj-results-strip .active-total {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .bj-results-strip .active-total strong {
+      font-family: 'Fraunces', serif;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Safety banner ---------- */
+    .bj-safety {
+      max-width: 1200px;
+      margin: 1.5rem auto 0;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      background: #fff;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+    }
+    .bj-safety i { color: var(--accent); margin-top: 0.25rem; }
+    .bj-safety a { color: var(--accent); text-decoration: underline; }
+
+    /* ---------- Jobs list ---------- */
+    .bj-list-section { padding: 1.5rem 2rem 4rem; background: var(--paper); }
+    #jobsList {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    #jobsList .job-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+      transition: border-color 0.2s ease;
+    }
+    #jobsList .job-card:hover { border-color: var(--line-strong); }
+    #jobsList .job-logo { display: none; }  /* drop generic logo box for a cleaner look */
+    #jobsList .job-body { min-width: 0; }
+    #jobsList .job-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 0.3rem;
+    }
+    #jobsList .job-title a { color: var(--ink); text-decoration: none; }
+    #jobsList .job-title a:hover { color: var(--accent); }
+    #jobsList .badge-new {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(31,111,78,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(31,111,78,0.25);
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    #jobsList .job-company {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    #jobsList .job-company .verified {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 0;
+      background: none;
+    }
+    #jobsList .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+    #jobsList .job-meta i { opacity: 0.6; margin-right: 0.3rem; }
+    #jobsList .job-meta span { display: inline-flex; align-items: center; }
+    #jobsList .skill-tag {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+    #jobsList .job-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+      min-width: 150px;
+    }
+    #jobsList .job-actions .btn { box-shadow: none !important; }
+    @media (max-width: 600px) {
+      #jobsList .job-card { grid-template-columns: 1fr; }
+      #jobsList .job-actions { align-items: stretch; min-width: 0; }
+    }
+
+    /* Alerts */
+    .bj-alert {
+      max-width: 1200px;
+      margin: 0 auto 1rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius);
+      background: #fff;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+    }
+    .bj-alert-err { border-left-color: #b91c1c; color: #7f1d1d; }
+
+    /* Empty state */
+    .empty-state {
+      max-width: 640px;
+      margin: 2rem auto;
+      padding: 3rem 2rem;
+      text-align: center;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+    .empty-state i { font-size: 1.5rem; color: var(--muted); margin-bottom: 0.75rem; }
+
+    /* Pagination */
+    #jobsPagination {
+      max-width: 1200px;
+      margin: 2.5rem auto 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    #jobsPagination button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-width: 2.2rem;
+      transition: all 0.15s ease;
+    }
+    #jobsPagination button:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+    #jobsPagination button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    #jobsPagination button:disabled { opacity: 0.35; cursor: not-allowed; }
+    #jobsPagination span { align-self: center; color: var(--muted); }
+  </style>
 </head>
 <body>
 
@@ -27,193 +377,167 @@
 <nav class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index" class="navbar-logo">
-      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="logo-icon"></div>
       Jobseekers<span class="dot">.ph</span>
     </a>
     <ul class="navbar-nav">
-      <li><a href="index">Home</a></li>
-      <li><a href="find-vas">Find VAs</a></li>
-      <li><a href="browse-jobs" class="active">Browse Jobs</a></li>
-      <li><a href="ai-match"><i class="fas fa-magic" style="color:var(--secondary);font-size:0.8em;"></i> AI Match</a></li>
-      <li><a href="how-it-works">How It Works</a></li>
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs" class="active">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
       <li><a href="pricing">Pricing</a></li>
       <li class="nav-dropdown">
-        <button type="button">More <i class="fas fa-chevron-down"></i></button>
+        <button type="button">More</button>
         <div class="nav-dropdown-menu">
           <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
           <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
           <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
           <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
-          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; Brownout-ready badge</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
           <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
       </li>
     </ul>
     <div class="navbar-actions">
-      <a href="auth" class="btn btn-outline-primary btn-sm">Login</a>
-      <a href="post-job" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Post a Job</a>
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
     </div>
-    <button class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index">Home</a><a href="find-vas">Find VAs</a><a href="browse-jobs">Browse Jobs</a>
-  <a href="how-it-works">How It Works</a><a href="pricing">Pricing</a><a href="about">About</a><a href="contact">Contact</a>
-  <div class="mobile-menu-label">Tools &amp; Resources</div>
-  <a href="ai-match">AI Match</a><a href="academy">VA Academy</a><a href="community">Community</a>
-  <a href="work-tools">Work Tools</a><a href="compliance">Contracts &amp; Taxes</a><a href="setup-check">Setup Check</a>
-  <div class="mobile-actions"><a href="auth" class="btn btn-outline-primary">Login</a><a href="post-job" class="btn btn-primary">Post a Job</a></div>
-</div>
-
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-content">
-    <div class="breadcrumb"><a href="index">Home</a><i class="fas fa-chevron-right"></i><span>Browse Jobs</span></div>
-    <h1>Remote Jobs for Virtual Assistants</h1>
-    <p>Discover hundreds of remote opportunities from verified companies worldwide. Your next career move starts here.</p>
-    <!-- Quick search -->
-    <div class="hero-search-wrap" style="max-width:560px; margin:2rem auto 0;">
-      <i class="fas fa-search"></i>
-      <input type="text" placeholder="Search job title, skill, or company..." />
-      <button>Search</button>
-    </div>
-  </div>
-</section>
-
-<!-- JOB STATS STRIP -->
-<div style="background:#fff; border-bottom:1px solid var(--border); padding:1.25rem 1.5rem;">
-  <div class="container" style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; text-align:center;">
-    <div><strong id="statActive" style="color:var(--dark); font-size:1.375rem; font-family:'Poppins',sans-serif;">—</strong><div style="font-size:0.8rem; color:var(--text-light);">Active Jobs</div></div>
-    <div><strong style="color:var(--dark); font-size:1.375rem; font-family:'Poppins',sans-serif;">100%</strong><div style="font-size:0.8rem; color:var(--text-light);">Remote Positions</div></div>
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
   </div>
 </div>
 
-<!-- MAIN CONTENT -->
-<section style="padding:3rem 1.5rem; background:var(--bg);">
-  <div class="container">
-
-    <!-- Filter tabs -->
-    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.5rem;">
-      <button class="btn btn-primary btn-sm">All Jobs</button>
-      <button class="btn btn-ghost btn-sm">Full-Time</button>
-      <button class="btn btn-ghost btn-sm">Part-Time</button>
-      <button class="btn btn-ghost btn-sm">Project-Based</button>
-      <button class="btn btn-ghost btn-sm">Hourly</button>
-      <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center;">
-        <select class="filter-sel" style="min-width:160px;">
-          <option>Newest First</option>
-          <option>Highest Paying</option>
-          <option>Most Applicants</option>
-        </select>
-      </div>
-    </div>
-
-    <button class="mobile-filter-btn"><i class="fas fa-sliders-h"></i> Show Filters</button>
-
-    <div class="layout-sidebar">
-
-      <!-- SIDEBAR -->
-      <aside class="sidebar-collapsible">
-        <div class="sidebar-card" style="border:1.5px solid rgba(16,185,129,0.3);">
-          <div class="sidebar-title"><span><i class="fas fa-shield-alt" style="color:var(--success);"></i> Client Safety</span></div>
-          <label class="filter-option"><input type="checkbox" id="onlyVerified" /> Verified clients only</label>
-          <label class="filter-option"><input type="checkbox" id="trust80" /> Trust score 80+</label>
-          <label class="filter-option"><input type="checkbox" id="hideFlagged" /> Hide flagged posts</label>
-          <p style="font-size:0.75rem; color:var(--text-light); margin-top:0.5rem; line-height:1.5;">Trust score = payment verification, hire rate, on-time payments, and reviews <em>from VAs</em>.</p>
-        </div>
-
-        <div class="sidebar-card">
-          <div class="sidebar-title"><span><i class="fas fa-moon" style="color:#312E81;"></i> Shift</span></div>
-          <label class="filter-option"><input type="radio" name="jobShift" value="" checked /> Any shift</label>
-          <label class="filter-option"><input type="radio" name="jobShift" value="us-east" /> US Eastern <span class="filter-count">9PM–5AM</span></label>
-          <label class="filter-option"><input type="radio" name="jobShift" value="us-west" /> US Pacific <span class="filter-count">12AM–8AM</span></label>
-          <label class="filter-option"><input type="radio" name="jobShift" value="uk" /> UK hours <span class="filter-count">4PM–1AM</span></label>
-          <label class="filter-option"><input type="radio" name="jobShift" value="au" /> AU hours <span class="filter-count">6AM–2PM</span></label>
-          <label class="filter-option"><input type="radio" name="jobShift" value="ph" /> PH daytime / flexible</label>
-        </div>
-
-        <div class="sidebar-card">
-          <div class="sidebar-title">Job Type <button>Clear</button></div>
-          <label class="filter-option"><input type="checkbox" checked /> Full-Time <span class="filter-count">980</span></label>
-          <label class="filter-option"><input type="checkbox" checked /> Part-Time <span class="filter-count">640</span></label>
-          <label class="filter-option"><input type="checkbox" /> Project-Based <span class="filter-count">820</span></label>
-          <label class="filter-option"><input type="checkbox" /> Contract <span class="filter-count">400</span></label>
-        </div>
-
-        <div class="sidebar-card">
-          <div class="sidebar-title">Category <button>Clear</button></div>
-          <label class="filter-option"><input type="checkbox" /> Virtual Assistant <span class="filter-count">720</span></label>
-          <label class="filter-option"><input type="checkbox" /> Social Media <span class="filter-count">410</span></label>
-          <label class="filter-option"><input type="checkbox" /> Bookkeeping <span class="filter-count">280</span></label>
-          <label class="filter-option"><input type="checkbox" /> Content Writing <span class="filter-count">360</span></label>
-          <label class="filter-option"><input type="checkbox" /> Customer Support <span class="filter-count">450</span></label>
-          <label class="filter-option"><input type="checkbox" /> Graphic Design <span class="filter-count">220</span></label>
-          <label class="filter-option"><input type="checkbox" /> Web Development <span class="filter-count">190</span></label>
-        </div>
-
-        <div class="sidebar-card">
-          <div class="sidebar-title">Salary Range <button>Clear</button></div>
-          <label class="filter-option"><input type="radio" name="pay" /> Under $5/hr <span class="filter-count">840</span></label>
-          <label class="filter-option"><input type="radio" name="pay" checked /> $5–$10/hr <span class="filter-count">1,200</span></label>
-          <label class="filter-option"><input type="radio" name="pay" /> $10–$20/hr <span class="filter-count">560</span></label>
-          <label class="filter-option"><input type="radio" name="pay" /> $20+/hr <span class="filter-count">240</span></label>
-        </div>
-
-        <div class="sidebar-card">
-          <div class="sidebar-title">Experience Level</div>
-          <label class="filter-option"><input type="checkbox" /> Entry Level <span class="filter-count">860</span></label>
-          <label class="filter-option"><input type="checkbox" checked /> Mid-Level <span class="filter-count">1,240</span></label>
-          <label class="filter-option"><input type="checkbox" /> Senior <span class="filter-count">480</span></label>
-        </div>
-
-        <div class="sidebar-card" style="background:rgba(79,70,229,0.04); border:1.5px dashed rgba(79,70,229,0.3);">
-          <div style="text-align:center; padding:0.5rem 0;">
-            <div style="font-size:1.5rem; margin-bottom:0.5rem;"><i class="fas fa-bell" style="color:var(--primary);"></i></div>
-            <h4 style="font-size:0.9rem; font-weight:700; color:var(--dark); margin-bottom:0.5rem;">Job Alerts</h4>
-            <p style="font-size:0.8125rem; color:var(--text-light); margin-bottom:1rem;">Get notified when new jobs match your skills.</p>
-            <a href="auth" class="btn btn-primary" style="width:100%; font-size:0.8125rem;">Set Up Alerts</a>
-          </div>
-        </div>
-      </aside>
-
-      <!-- JOBS LIST -->
-      <div>
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem;">
-          <p style="color:var(--text-light); font-size:0.9375rem;">Showing <strong style="color:var(--dark);" id="jobCount">—</strong> jobs</p>
-        </div>
-
-        <div class="alert alert-success" style="margin-bottom:1.25rem;">
-          <i class="fas fa-shield-alt" style="margin-top:0.2rem;"></i>
-          <div><strong>Jobseekers.ph will never ask you to pay to apply.</strong> Real clients don't charge fees, ask for deposits, or move you to Telegram/WhatsApp before hiring. Our filter flags those posts automatically. <a href="community" style="font-weight:600; text-decoration:underline;">See scam alerts</a></div>
-        </div>
-        <div class="alert alert-warn" id="noJobMatch" hidden><i class="fas fa-info-circle"></i> No jobs match those filters.</div>
-
-        <div id="jobsList" style="display:flex; flex-direction:column; gap:1rem;">
-          <div id="jobsLoading" style="text-align:center; padding:3rem 1rem; color:var(--text-light);"><i class="fas fa-spinner fa-spin" style="font-size:1.5rem;"></i><div style="margin-top:0.75rem;">Loading jobs…</div></div>
-        </div>
-
-        <div id="jobsEmpty" class="empty-state" hidden style="margin-top:2rem;">
-          <i class="fas fa-briefcase"></i>
-          <h2 style="font-size:1.25rem; color:var(--dark); margin-bottom:0.5rem;">No jobs posted yet</h2>
-          <p style="margin-bottom:1.25rem;">Be the first to see new postings — create your free VA profile and we'll alert you when matching jobs appear.</p>
-          <a href="auth" class="btn btn-primary">Create Free Profile</a>
-        </div>
-
-        <div class="pagination" id="jobsPagination" hidden></div>
-      </div>
-    </div>
+<!-- PAGE HEADER -->
+<section class="bj-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; Jobs</div>
+    <h1>Remote work worth <span class="accent">doing</span>.</h1>
+    <p class="lead">Jobs from verified clients who pay on time, treat remote work like real work, and don't charge you to apply. Filter by shift to find the ones that match your waking hours.</p>
   </div>
 </section>
 
-<!-- VA CTA -->
-<section style="background:var(--grad-primary); padding:3.5rem 1.5rem; text-align:center;">
-  <div class="container">
-    <h2 style="color:#fff; font-size:2rem; font-weight:800; margin-bottom:0.75rem;">Ready to land your dream remote job?</h2>
-    <p style="color:rgba(255,255,255,0.75); font-size:1.0625rem; margin-bottom:2rem;">Create your free profile, showcase your skills, and apply to hundreds of remote VA jobs today.</p>
-    <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-      <a href="auth" class="btn btn-white btn-lg"><i class="fas fa-user-plus"></i> Create Free Profile</a>
-      <a href="how-it-works" class="btn btn-outline-white btn-lg">How It Works</a>
+<!-- SEARCH STRIP -->
+<div class="bj-search-wrap">
+  <form class="hero-search-wrap" id="jobSearchForm" action="browse-jobs" method="get" role="search" onsubmit="event.preventDefault();">
+    <div class="bj-field">
+      <label for="bjQuery">Keyword or company</label>
+      <div class="input-wrap">
+        <i class="fas fa-search"></i>
+        <input id="bjQuery" name="q" type="text" placeholder="e.g. bookkeeper, Shopify, Zendesk" autocomplete="off" />
+      </div>
+    </div>
+    <div class="bj-field">
+      <label for="bjType">Job type</label>
+      <select id="bjType" name="jobType">
+        <option value="">Any type</option>
+        <option value="fulltime">Full-time</option>
+        <option value="parttime">Part-time</option>
+        <option value="project">Project-based</option>
+        <option value="contract">Contract</option>
+      </select>
+    </div>
+    <div class="bj-field">
+      <label for="bjCategory">Category</label>
+      <select id="bjCategory" name="category">
+        <option value="">Any category</option>
+        <option value="admin">Virtual Assistant</option>
+        <option value="social">Social Media</option>
+        <option value="bookkeep">Bookkeeping</option>
+        <option value="writ">Content Writing</option>
+        <option value="customer support">Customer Support</option>
+        <option value="design">Graphic Design</option>
+        <option value="web develop">Web Development</option>
+      </select>
+    </div>
+    <div class="bj-field">
+      <label for="bjPay">Pay</label>
+      <select id="bjPay" name="pay">
+        <option value="">Any rate</option>
+        <option value="0-5">Under $5/hr</option>
+        <option value="5-10">$5 – $10/hr</option>
+        <option value="10-20">$10 – $20/hr</option>
+        <option value="20-100">$20+/hr</option>
+      </select>
+    </div>
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<!-- SHIFT CHIPS -->
+<div class="bj-filters" role="radiogroup" aria-label="Filter by shift">
+  <span class="filter-label">Shift</span>
+  <label class="radio-chip"><input type="radio" name="jobShift" value="" checked /> Any</label>
+  <label class="radio-chip"><input type="radio" name="jobShift" value="us-east" /> US Eastern</label>
+  <label class="radio-chip"><input type="radio" name="jobShift" value="us-west" /> US Pacific</label>
+  <label class="radio-chip"><input type="radio" name="jobShift" value="uk" /> UK hours</label>
+  <label class="radio-chip"><input type="radio" name="jobShift" value="au" /> AU hours</label>
+  <label class="radio-chip"><input type="radio" name="jobShift" value="ph" /> PH daytime</label>
+</div>
+
+<!-- RESULT STRIP -->
+<div class="bj-results-strip">
+  <div class="count">Showing <strong id="jobCount">—</strong> open job<span>s</span></div>
+  <div class="active-total"><strong id="statActive">—</strong> active · 100% remote</div>
+</div>
+
+<!-- MAIN -->
+<section class="bj-list-section">
+  <div class="bj-safety">
+    <i class="fas fa-shield-alt"></i>
+    <div><strong>Jobseekers.ph never asks you to pay to apply.</strong> Real clients don't charge fees, ask for deposits, or move you to Telegram/WhatsApp before hiring. Flag anything that does. <a href="community">See scam alerts</a></div>
+  </div>
+
+  <div class="bj-alert" id="noJobMatch" hidden><i class="fas fa-info-circle"></i> No jobs match those filters. Clear filters or widen your shift.</div>
+
+  <div id="jobsList">
+    <div id="jobsLoading" style="text-align:center; padding:3rem 1rem; color:var(--muted);">
+      <i class="fas fa-circle-notch fa-spin" style="font-size:1.1rem; color:var(--accent);"></i>
+      <div style="margin-top:0.75rem; font-size:0.9rem;">Loading jobs…</div>
+    </div>
+  </div>
+
+  <div id="jobsEmpty" class="empty-state" hidden>
+    <i class="fas fa-briefcase"></i>
+    <h2 style="font-family:'Fraunces', serif; font-size:1.25rem; font-weight:500; color:var(--ink); margin-bottom:0.5rem;">No jobs posted yet</h2>
+    <p style="color:var(--muted); margin-bottom:1.25rem;">Be first in line — create your free VA profile and we'll alert you when matching jobs appear.</p>
+    <a href="auth" class="btn btn-primary">Create free profile</a>
+  </div>
+
+  <div class="pagination" id="jobsPagination" hidden></div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Land the job, not the gig.</h2>
+      <p class="cta-sub">Free VA profile, a real portfolio, a rate you set. Clients find you — or you apply with one click.</p>
+    </div>
+    <div class="cta-ctas">
+      <a href="auth" class="btn btn-white btn-lg">Create free profile</a>
+      <a href="how-it-works" class="btn btn-outline-white btn-lg">How it works</a>
     </div>
   </div>
 </section>
@@ -222,20 +546,51 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index" class="navbar-logo"><div class="logo-icon"><i class="fas fa-briefcase"></i></div>Jobseekers<span class="dot">.ph</span></a>
-      <p class="footer-desc">Philippines' leading platform connecting world-class virtual assistants with global businesses.</p>
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
       <div class="footer-social">
-        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
-    <div class="footer-col"><h4>For Clients</h4><ul class="footer-links"><li><a href="find-vas">Find VAs</a></li><li><a href="post-job">Post a Job</a></li><li><a href="ai-match">AI Match</a></li><li><a href="work-tools">Work Tools</a></li><li><a href="dashboard-client">Client Dashboard</a></li><li><a href="pricing">Pricing</a></li></ul></div>
-    <div class="footer-col"><h4>For VAs</h4><ul class="footer-links"><li><a href="browse-jobs">Browse Jobs</a></li><li><a href="auth">Create Profile</a></li><li><a href="academy">VA Academy</a></li><li><a href="community">Community</a></li><li><a href="compliance">Contracts &amp; Taxes</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about">About</a></li><li><a href="contact">Contact</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Jobseekers.ph · Made with ❤️ in the Philippines</p>
-    <div class="footer-bottom-links"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
   </div>
 </footer>
 
