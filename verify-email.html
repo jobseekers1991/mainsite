@@ -86,7 +86,14 @@
   // /auth?next=community eventually ends up at /community, not the dashboard.
   const nextParam = params.get('next');
   const safeNext = nextParam && /^[a-z0-9][a-z0-9/_\-?&=.#]*$/i.test(nextParam) ? nextParam : null;
-  const dashboardFor = r => safeNext || (r === 'va' ? 'dashboard-va' : 'dashboard-client');
+  const dashboardFor = r => {
+    if (safeNext) return safeNext;
+    const page = r === 'va' ? 'dashboard-va' : 'dashboard-client';
+    const onProd = location.hostname.endsWith('.jobseekers.ph') || location.hostname === 'jobseekers.ph';
+    const sub = r === 'va' ? 'talent' : r === 'client' ? 'client' : null;
+    if (onProd && sub) return location.protocol + '//' + sub + '.jobseekers.ph/' + page;
+    return page;
+  };
 
   function show(state) {
     document.querySelectorAll('.verify-state').forEach(el => { el.hidden = el.dataset.state !== state; });

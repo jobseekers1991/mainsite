@@ -163,7 +163,14 @@ function sessionCookie(id, req, maxAgeSeconds) {
   const value = id === '' ? '' : encodeURIComponent(id);
   const maxAge = id === '' ? 0 : (maxAgeSeconds || SESSION_DAYS * 86400);
   const secure = isHttps(req) ? '; Secure' : '';
-  return `jsph_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+  // Share the session across v2./talent./client./apex so a login on one
+  // subdomain survives a cross-subdomain redirect. Browsers reject
+  // Domain=localhost, so stay host-only in dev and on bare IPs.
+  const host = String(req.headers.host || '').toLowerCase().split(':')[0];
+  const domain = (host === 'jobseekers.ph' || host.endsWith('.jobseekers.ph'))
+    ? '; Domain=.jobseekers.ph'
+    : '';
+  return `jsph_session=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}${domain}`;
 }
 
 // Rough client identifier for rate-limit buckets. Prefers the forwarded IP
@@ -4943,7 +4950,12 @@ const server = http.createServer(async (req, res) => {
     }
     return sendJson(res, 404, { ok: false, error: 'Unknown endpoint' });
   }
-  if (urlPath === '/') urlPath = '/index.html';
+  if (urlPath === '/') {
+    const host = String(req.headers.host || '').toLowerCase().split(':')[0];
+    if (host.startsWith('talent.'))      urlPath = '/dashboard-va.html';
+    else if (host.startsWith('client.')) urlPath = '/dashboard-client.html';
+    else                                  urlPath = '/index.html';
+  }
 
   const filePath = path.join(ROOT, urlPath);
   // Never serve files from outside the site folder (e.g. /../secret)

@@ -519,7 +519,12 @@
       const fallback = payload.role === 'admin'  ? 'admin'
                      : payload.role === 'client' ? 'dashboard-client'
                      : 'dashboard-va';
-      const dest = safeNext || fallback;
+      // In prod, bounce VAs/clients to their role's subdomain. Honor ?next= on
+      // the current host instead (it's always a relative path by regex above).
+      const onProd = location.hostname.endsWith('.jobseekers.ph') || location.hostname === 'jobseekers.ph';
+      const sub = payload.role === 'va' ? 'talent' : payload.role === 'client' ? 'client' : null;
+      let dest = safeNext || fallback;
+      if (!safeNext && onProd && sub) dest = location.protocol + '//' + sub + '.jobseekers.ph/' + fallback;
       window.location.href = payload.verified ? dest : 'verify-email?role=' + encodeURIComponent(payload.role) + (safeNext ? '&next=' + encodeURIComponent(safeNext) : '');
     } catch (err) {
       showError('loginFormError', 'Could not reach the server. Check your connection and try again.');
