@@ -1,0 +1,465 @@
+/* ================================
+   Jobseekers.ph — Dashboard theme
+   Loaded AFTER style.css (and optionally theme.css) on every
+   authenticated dashboard page. Restyles the shared .dash-*
+   chrome to match the editorial palette without touching
+   the underlying markup or JS hooks.
+   ================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #111111;
+  --ink-2: #2a2a2a;
+  --muted: #6b6b6b;
+  --paper: #f6f4ef;
+  --paper-2: #efece4;
+  --line: #e5e1d8;
+  --line-strong: #cfc9bb;
+  --card: #ffffff;
+  --accent: #1f6f4e;
+  --accent-ink: #0f3a2a;
+  --gold: #b48a3c;
+  --radius: 10px;
+  --dash-sidebar-bg: #0f1210;
+  --dash-sidebar-ink: #a9ada4;
+  --dash-sidebar-hi: #ffffff;
+}
+
+/* ---------- Base ---------- */
+.dash-body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+.dash-wrapper { background: var(--paper); }
+
+/* ---------- Sidebar ---------- */
+.dash-sidebar {
+  background: var(--dash-sidebar-bg);
+  color: var(--dash-sidebar-ink);
+  border-right: none;
+  box-shadow: none;
+}
+
+.dash-brand {
+  color: var(--dash-sidebar-hi);
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.dash-brand-icon {
+  display: none;
+}
+.dash-brand-name { font-family: inherit; font-weight: inherit; color: inherit; letter-spacing: inherit; }
+.dash-brand-name span { color: var(--accent); font-weight: 500; }
+
+/* User card */
+.dash-user-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  margin: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.dash-user-avatar {
+  background: rgba(31, 111, 78, 0.18) !important;
+  color: var(--dash-sidebar-hi) !important;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+.dash-user-name {
+  color: var(--dash-sidebar-hi);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.dash-user-role {
+  color: var(--dash-sidebar-ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dash-online-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--dash-sidebar-bg);
+}
+
+/* Nav */
+.dash-nav { padding: 0.5rem 0.75rem 1.5rem; }
+.dash-nav-section {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(169, 173, 164, 0.6);
+  font-weight: 600;
+  padding: 1rem 0.75rem 0.4rem;
+}
+.dash-nav-item {
+  color: var(--dash-sidebar-ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.dash-nav-item:hover {
+  color: var(--dash-sidebar-hi);
+  background: rgba(255,255,255,0.05);
+}
+.dash-nav-item.active {
+  color: var(--dash-sidebar-hi);
+  background: rgba(31, 111, 78, 0.22);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.dash-nav-item i {
+  color: inherit;
+  opacity: 0.85;
+}
+.dash-nav-badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  margin-left: auto;
+}
+.dash-nav-divider {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  margin: 0.75rem 0.75rem;
+}
+
+/* ---------- Main + topbar ---------- */
+.dash-main { background: var(--paper); }
+
+.dash-topbar {
+  background: rgba(246, 244, 239, 0.9);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  padding: 0.75rem 1.25rem;
+}
+
+.dash-topbar-toggle {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+.dash-topbar-toggle:hover { border-color: var(--ink); background: var(--paper-2); }
+
+.dash-search-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+}
+.dash-search-wrap i { color: var(--muted); font-size: 0.85rem; }
+.dash-search-wrap input {
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  border: none;
+  outline: none;
+}
+.dash-search-wrap input::placeholder { color: var(--muted); }
+
+.dash-topbar-right { gap: 0.5rem; }
+.dash-icon-btn {
+  background: transparent;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dash-icon-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.dash-icon-btn .badge,
+.dash-icon-btn[data-badge]::after {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+
+.dash-avatar-btn {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem 0.25rem 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.dash-avatar-btn:hover { border-color: var(--ink); }
+.dash-avatar-btn span { color: var(--ink); font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; }
+
+/* ---------- Content ---------- */
+.dash-content {
+  background: var(--paper);
+  padding: 1.75rem 1.5rem 3rem;
+}
+
+.dash-page-header { margin-bottom: 1.75rem; }
+.dash-page-header h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0 0 0.35rem;
+}
+.dash-page-header p {
+  color: var(--muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.dash-section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin: 2rem 0 1rem;
+}
+.dash-section-title .count {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* ---------- Cards ---------- */
+.dash-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.dash-card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dash-card-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.dash-card-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.dash-card-link:hover { color: var(--accent); }
+.dash-card-body { padding: 1.25rem; }
+
+/* ---------- Tables ---------- */
+.dash-table { width: 100%; border-collapse: collapse; }
+.dash-table th {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.dash-table td {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.dash-table tr:last-child td { border-bottom: none; }
+.dash-table tbody tr:hover td { background: var(--paper); }
+
+/* ---------- Grid helpers (unchanged structure, cleaner gaps) ---------- */
+.dash-grid-2 { gap: 1.25rem; }
+
+/* ---------- KPI tiles (admin + dashboard overview) ---------- */
+.kpi-tile,
+.stat-card,
+.dashboard-stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  padding: 1.25rem;
+}
+.kpi-tile .kpi-label,
+.stat-card .label,
+.dashboard-stat .label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.kpi-tile .kpi-value,
+.stat-card .value,
+.dashboard-stat .value {
+  font-family: 'Fraunces', serif;
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* ---------- Form fields inside dashboards ---------- */
+.dash-content .form-control,
+.dash-content input[type="text"],
+.dash-content input[type="email"],
+.dash-content input[type="tel"],
+.dash-content input[type="number"],
+.dash-content input[type="password"],
+.dash-content input[type="url"],
+.dash-content input[type="date"],
+.dash-content input[type="search"],
+.dash-content select,
+.dash-content textarea {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.93rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.dash-content .form-control::placeholder,
+.dash-content input::placeholder,
+.dash-content textarea::placeholder { color: var(--muted); }
+.dash-content .form-control:focus,
+.dash-content input:focus,
+.dash-content select:focus,
+.dash-content textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+.dash-content label,
+.dash-content .form-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Admin KPI / filter chrome (admin.html) ---------- */
+.admin-filter-bar {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  padding: 0.75rem 1rem;
+}
+.admin-filter-bar input,
+.admin-filter-bar select {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+}
+.admin-filter-bar input:focus,
+.admin-filter-bar select:focus { outline: none; border-color: var(--ink); }
+
+.admin-trend {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  padding: 1rem;
+}
+.admin-trend h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.admin-list-item {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+
+.admin-panel h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+/* ---------- Status pills / badges (generic) ---------- */
+.badge,
+.status-pill,
+.chip {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2);
+}
+.badge-success, .status-pill.success { background: rgba(31,111,78,0.1); color: var(--accent-ink); border-color: rgba(31,111,78,0.25); }
+.badge-warning, .status-pill.warning { background: rgba(180,138,60,0.12); color: #7c5a1f; border-color: rgba(180,138,60,0.3); }
+.badge-danger,  .status-pill.danger  { background: #fcefeb; color: #7a2615; border-color: #e9c3b9; }
+
+/* ---------- Mobile sidebar backdrop ---------- */
+.dash-overlay { background: rgba(17, 17, 17, 0.45); backdrop-filter: blur(2px); }
+
+/* ---------- Buttons inside content inherit from theme.css .btn system ---------- */
+/* No overrides needed — theme.css provides .btn / .btn-primary / .btn-outline-primary / .btn-accent. */
