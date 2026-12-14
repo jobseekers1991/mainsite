@@ -3,12 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms of Service — Jobseekers.ph</title>
+  <title>Terms of service — Jobseekers.ph</title>
+  <meta name="description" content="The rules that govern how Jobseekers.ph, clients, and Filipino virtual assistants work together on our platform." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    /* ---------- Legal page layout ---------- */
+    .legal-hero {
+      padding: 6rem 2rem 3rem;
+      background: var(--paper);
+    }
+    .legal-hero .wrap { text-align: left; }
+    .legal-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .legal-hero .crumb a { color: var(--muted); }
+    .legal-hero .crumb a:hover { color: var(--ink); }
+    .legal-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.9rem;
+      max-width: 22ch;
+    }
+    .legal-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .legal-hero .updated {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 0 0 1.5rem;
+      letter-spacing: 0.01em;
+    }
+    .legal-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    /* ---------- Legal body + TOC ---------- */
+    .legal-section { padding-top: 3rem; padding-bottom: 5rem; }
+    .legal-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .legal-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .legal-toc {
+      position: sticky;
+      top: 90px;
+      border-top: 1px solid var(--line);
+      padding-top: 1.25rem;
+    }
+    @media (max-width: 900px) {
+      .legal-toc {
+        position: static;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        background: #fff;
+      }
+    }
+    .legal-toc .eyebrow {
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .legal-toc ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: toc;
+    }
+    .legal-toc li { counter-increment: toc; }
+    .legal-toc a {
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+      padding: 0.4rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .legal-toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      font-family: 'Fraunces', serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+      min-width: 1.8rem;
+    }
+    .legal-toc a:hover { color: var(--ink); }
+    .legal-toc a.active {
+      color: var(--accent);
+    }
+    .legal-toc a.active::before { color: var(--accent); }
+
+    .legal-body {
+      max-width: 68ch;
+    }
+    .legal-summary {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .legal-summary::before {
+      content: "The short version";
+      position: absolute;
+      top: -10px;
+      left: 1.5rem;
+      background: var(--paper);
+      padding: 0 0.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .legal-summary ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .legal-summary ul li { margin-bottom: 0.4rem; }
+    .legal-summary ul li:last-child { margin-bottom: 0; }
+
+    .legal-body h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 3rem 0 1rem;
+      scroll-margin-top: 100px;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .legal-body h2::before {
+      counter-increment: section;
+      content: counter(section, decimal-leading-zero);
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0;
+    }
+    .legal-body { counter-reset: section; }
+    .legal-body h2:first-of-type { margin-top: 0; }
+
+    .legal-body p,
+    .legal-body ul,
+    .legal-body ol {
+      color: var(--ink-2);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin: 0 0 1.1rem;
+    }
+    .legal-body ul, .legal-body ol { padding-left: 1.25rem; }
+    .legal-body li { margin-bottom: 0.5rem; }
+    .legal-body a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+    .legal-body a:hover { color: var(--accent-ink); }
+    .legal-body strong { color: var(--ink); font-weight: 600; }
+    .legal-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.08em 0.4em;
+    }
+  </style>
 </head>
 <body>
 
@@ -16,168 +212,194 @@
 <nav class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index" class="navbar-logo">
-      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="logo-icon"></div>
       Jobseekers<span class="dot">.ph</span>
     </a>
     <ul class="navbar-nav">
-      <li><a href="index">Home</a></li>
-      <li><a href="find-vas">Find VAs</a></li>
-      <li><a href="browse-jobs">Browse Jobs</a></li>
-      <li><a href="ai-match"><i class="fas fa-magic" style="color:var(--secondary);font-size:0.8em;"></i> AI Match</a></li>
-      <li><a href="how-it-works">How It Works</a></li>
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
       <li><a href="pricing">Pricing</a></li>
       <li class="nav-dropdown">
-        <button type="button">More <i class="fas fa-chevron-down"></i></button>
+        <button type="button">More</button>
         <div class="nav-dropdown-menu">
           <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
           <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
           <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
           <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
-          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; Brownout-ready badge</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
           <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
       </li>
     </ul>
     <div class="navbar-actions">
-      <a href="auth" class="btn btn-outline-primary btn-sm">Login</a>
-      <a href="post-job" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Post a Job</a>
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
     </div>
-    <button class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index">Home</a><a href="find-vas">Find VAs</a><a href="browse-jobs">Browse Jobs</a>
-  <a href="how-it-works">How It Works</a><a href="pricing">Pricing</a><a href="about">About</a><a href="contact">Contact</a>
-  <div class="mobile-menu-label">Tools &amp; Resources</div>
-  <a href="ai-match">AI Match</a><a href="academy">VA Academy</a><a href="community">Community</a>
-  <a href="work-tools">Work Tools</a><a href="compliance">Contracts &amp; Taxes</a><a href="setup-check">Setup Check</a>
-  <div class="mobile-actions"><a href="auth" class="btn btn-outline-primary">Login</a><a href="post-job" class="btn btn-primary">Post a Job</a></div>
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
+  </div>
 </div>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-content">
-    <div class="breadcrumb"><a href="index">Home</a><i class="fas fa-chevron-right"></i><span>Terms of Service</span></div>
-    <h1>Terms of Service</h1>
-    <p>Last updated: November 15, 2026 · Effective: November 15, 2026</p>
+<!-- PAGE HEADER -->
+<section class="legal-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; Terms</div>
+    <h1>Terms of <span class="accent">service</span>.</h1>
+    <p class="updated">Last updated: November 15, 2026 · Effective: November 15, 2026</p>
+    <p class="lead">The rules that govern how Jobseekers.ph, clients, and VAs work together — written in plain English so everyone knows where they stand. By using the site, you agree to these Terms and our <a href="privacy">Privacy Policy</a>.</p>
   </div>
 </section>
 
-<section class="section" style="background:var(--bg); padding-top:3rem;">
-  <div class="container" style="max-width:1100px;">
-    <div class="doc-builder">
-      <aside>
-        <div class="sidebar-card legal-toc">
-          <div class="sidebar-title">On this page</div>
-          <a href="#agreement">1. Agreement</a>
-          <a href="#eligibility">2. Eligibility &amp; accounts</a>
-          <a href="#role">3. Our role</a>
-          <a href="#fees">4. Fees</a>
-          <a href="#payments">5. Payments &amp; escrow</a>
-          <a href="#trials">6. Paid trials</a>
-          <a href="#guarantee">7. Replacement Guarantee</a>
-          <a href="#offplatform">8. Staying on the platform</a>
-          <a href="#conduct">9. Prohibited conduct</a>
-          <a href="#badges">10. Badges &amp; verification</a>
-          <a href="#content">11. Content &amp; work ownership</a>
-          <a href="#disputes">12. Disputes</a>
-          <a href="#termination">13. Suspension &amp; closing</a>
-          <a href="#liability">14. Disclaimers &amp; liability</a>
-          <a href="#law">15. Governing law</a>
-          <a href="#contact">16. Contact</a>
-        </div>
-      </aside>
+<!-- TERMS BODY -->
+<section class="legal-section">
+  <div class="legal-grid">
+    <aside class="legal-toc">
+      <span class="eyebrow">On this page</span>
+      <ol>
+        <li><a href="#agreement">Agreement</a></li>
+        <li><a href="#eligibility">Eligibility &amp; accounts</a></li>
+        <li><a href="#role">Our role</a></li>
+        <li><a href="#fees">Fees</a></li>
+        <li><a href="#payments">Payments &amp; escrow</a></li>
+        <li><a href="#trials">Paid trials</a></li>
+        <li><a href="#guarantee">Replacement Guarantee</a></li>
+        <li><a href="#offplatform">Staying on the platform</a></li>
+        <li><a href="#conduct">Prohibited conduct</a></li>
+        <li><a href="#badges">Badges &amp; verification</a></li>
+        <li><a href="#content">Content &amp; work ownership</a></li>
+        <li><a href="#disputes">Disputes</a></li>
+        <li><a href="#termination">Suspension &amp; closing</a></li>
+        <li><a href="#liability">Disclaimers &amp; liability</a></li>
+        <li><a href="#law">Governing law</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </aside>
 
-      <article class="legal-body">
-        <div class="legal-summary">
-          <strong style="color:var(--dark);">The short version</strong>
-          <ul style="margin:0.5rem 0 0;">
-            <li>VAs are independent contractors, not employees of Jobseekers.ph or of their clients.</li>
-            <li>Clients never charge VAs to apply or get hired. Posts that do are removed.</li>
-            <li>Keep messages and payments on Jobseekers.ph. That's what makes escrow, disputes, and the Replacement Guarantee work.</li>
-            <li>Fees are listed on our <a href="pricing" style="color:var(--primary); font-weight:600;">Pricing</a> page and are taken from VA earnings, not added to client payments.</li>
-          </ul>
-        </div>
-
-        <h2 id="agreement">1. Agreement</h2>
-        <p>These Terms are a contract between you and Jobseekers.ph, a sole proprietorship registered with the Philippine Department of Trade and Industry (DTI) ("we", "us"). By creating an account or using the site, you agree to these Terms and our <a href="privacy" style="color:var(--primary); font-weight:600;">Privacy Policy</a>. If you use Jobseekers.ph for a company, you confirm you're allowed to bind that company.</p>
-
-        <h2 id="eligibility">2. Eligibility &amp; accounts</h2>
+    <article class="legal-body">
+      <div class="legal-summary">
         <ul>
-          <li>You must be at least 18 years old and able to enter into contracts.</li>
-          <li>Give accurate information and keep it up to date. One person, one account. Fake or duplicate accounts are removed.</li>
-          <li>Keep your password safe and turn on two-factor authentication. You're responsible for activity on your account.</li>
-          <li>We may ask you to verify your identity (VAs) or business (clients) before you can withdraw money, post certain jobs, or get badges.</li>
+          <li>VAs are independent contractors, not employees of Jobseekers.ph or of their clients.</li>
+          <li>Clients never charge VAs to apply or get hired. Posts that do are removed.</li>
+          <li>Keep messages and payments on Jobseekers.ph. That's what makes escrow, disputes, and the Replacement Guarantee work.</li>
+          <li>Fees are listed on our <a href="pricing">Pricing</a> page and are taken from VA earnings, not added to client payments.</li>
         </ul>
+      </div>
 
-        <h2 id="role">3. Our role</h2>
-        <p>Jobseekers.ph is a marketplace. We help clients and VAs find each other, communicate, track work, and pay and get paid. The engagement itself is a contract directly between the client and the VA. We are not an employer, agency or party to that contract, and we don't control how, when or where VAs do their work.</p>
-        <p>VAs are <strong>independent contractors</strong>. They are responsible for their own taxes (including BIR registration and filing) and their own SSS, PhilHealth and Pag-IBIG contributions. Our Contracts &amp; Taxes tools are there to help, but they are not legal or tax advice.</p>
+      <h2 id="agreement">Agreement</h2>
+      <p>These Terms are a contract between you and Jobseekers.ph, a sole proprietorship registered with the Philippine Department of Trade and Industry (DTI) ("we", "us"). By creating an account or using the site, you agree to these Terms and our <a href="privacy">Privacy Policy</a>. If you use Jobseekers.ph for a company, you confirm you're allowed to bind that company.</p>
 
-        <h2 id="fees">4. Fees</h2>
-        <ul>
-          <li>Posting jobs and creating a profile are free.</li>
-          <li>A platform fee is deducted from VA earnings paid through Jobseekers.ph: 10% on Basic, 5% on Pro, 3% on Premium. Client plan fees and subscription prices are shown on the Pricing page.</li>
-          <li>Subscriptions renew automatically until cancelled. Paid client plans come with a 30-day money-back guarantee.</li>
-          <li>We'll give at least 30 days' notice before raising fees.</li>
-        </ul>
+      <h2 id="eligibility">Eligibility &amp; accounts</h2>
+      <ul>
+        <li>You must be at least 18 years old and able to enter into contracts.</li>
+        <li>Give accurate information and keep it up to date. One person, one account. Fake or duplicate accounts are removed.</li>
+        <li>Keep your password safe and turn on two-factor authentication. You're responsible for activity on your account.</li>
+        <li>We may ask you to verify your identity (VAs) or business (clients) before you can withdraw money, post certain jobs, or get badges.</li>
+      </ul>
 
-        <h2 id="payments">5. Payments &amp; escrow</h2>
-        <ul>
-          <li>For hourly work, clients are billed for hours tracked or invoiced by the VA. Clients have 5 days to review an invoice. If they don't dispute it, it is approved automatically.</li>
-          <li>For fixed-price milestones and paid trials, clients fund escrow up front. Funds are released when the client approves the work, or automatically 7 days after the VA submits it if the client doesn't respond.</li>
-          <li>VAs can withdraw to GCash, Maya, or a Philippine bank account. Exchange rates and any provider fees are shown before you confirm a withdrawal.</li>
-          <li>Payment protection only covers payments made through Jobseekers.ph.</li>
-        </ul>
+      <h2 id="role">Our role</h2>
+      <p>Jobseekers.ph is a marketplace. We help clients and VAs find each other, communicate, track work, and pay and get paid. The engagement itself is a contract directly between the client and the VA. We are not an employer, agency or party to that contract, and we don't control how, when or where VAs do their work.</p>
+      <p>VAs are <strong>independent contractors</strong>. They are responsible for their own taxes (including BIR registration and filing) and their own SSS, PhilHealth and Pag-IBIG contributions. Our Contracts &amp; Taxes tools are there to help, but they are not legal or tax advice.</p>
 
-        <h2 id="trials">6. Paid trials</h2>
-        <p>A paid trial is a short engagement of 1 to 3 days with a fixed scope agreed in writing. The trial cost is funded into escrow before the trial starts and is paid to the VA when the scope is delivered. Either party may decide not to continue after a trial, with no notice period. Trial work belongs to the client once it is paid.</p>
+      <h2 id="fees">Fees</h2>
+      <ul>
+        <li>Posting jobs and creating a profile are free.</li>
+        <li>A platform fee is deducted from VA earnings paid through Jobseekers.ph: 10% on Basic, 5% on Pro, 3% on Premium. Client plan fees and subscription prices are shown on the Pricing page.</li>
+        <li>Subscriptions renew automatically until cancelled. Paid client plans come with a 30-day money-back guarantee.</li>
+        <li>We'll give at least 30 days' notice before raising fees.</li>
+      </ul>
 
-        <h2 id="guarantee">7. Replacement Guarantee</h2>
-        <p>If a VA hired through Jobseekers.ph resigns, stops responding for 3 or more working days, or doesn't show up within <strong>30 days</strong> of the contract start date, the client can request a replacement. We will provide a shortlist of 3 to 5 suitable VAs within 48 hours, at no extra hiring fee. It doesn't apply when the client ends the contract for reasons unrelated to the VA's conduct or availability, or when the hire was arranged off-platform.</p>
+      <h2 id="payments">Payments &amp; escrow</h2>
+      <ul>
+        <li>For hourly work, clients are billed for hours tracked or invoiced by the VA. Clients have 5 days to review an invoice. If they don't dispute it, it is approved automatically.</li>
+        <li>For fixed-price milestones and paid trials, clients fund escrow up front. Funds are released when the client approves the work, or automatically 7 days after the VA submits it if the client doesn't respond.</li>
+        <li>VAs can withdraw to GCash, Maya, or a Philippine bank account. Exchange rates and any provider fees are shown before you confirm a withdrawal.</li>
+        <li>Payment protection only covers payments made through Jobseekers.ph.</li>
+      </ul>
 
-        <h2 id="offplatform">8. Staying on the platform</h2>
-        <p>For <strong>24 months</strong> after first connecting on Jobseekers.ph, clients and VAs agree to pay and get paid for work with each other through Jobseekers.ph, unless the client pays the opt-out fee shown in their account. Asking someone to pay or communicate outside the platform to avoid fees is a breach of these Terms. It also removes payment protection, dispute help, and the Replacement Guarantee.</p>
+      <h2 id="trials">Paid trials</h2>
+      <p>A paid trial is a short engagement of 1 to 3 days with a fixed scope agreed in writing. The trial cost is funded into escrow before the trial starts and is paid to the VA when the scope is delivered. Either party may decide not to continue after a trial, with no notice period. Trial work belongs to the client once it is paid.</p>
 
-        <h2 id="conduct">9. Prohibited conduct</h2>
-        <p>You may not:</p>
-        <ul>
-          <li>Charge VAs any fee, deposit, or "training" or "registration" cost to apply, be hired, or receive work</li>
-          <li>Require VAs to buy equipment, software or materials from you</li>
-          <li>Post fake, misleading, or illegal jobs, including recruitment for scams, money mules, crypto schemes, or adult content</li>
-          <li>Ask for OTPs, bank passwords, or government ID outside our verification flow</li>
-          <li>Harass, discriminate against, or threaten anyone</li>
-          <li>Misrepresent skills, test results, setup, or identity, or have someone else do your work or assessments</li>
-          <li>Scrape the site, spam users, or try to get around our security or scam filters</li>
-        </ul>
-        <p>Our systems flag suspected violations automatically, and our Trust &amp; Safety team reviews them. Breaking these rules can lead to post removal, suspension, or a permanent ban, and we may report illegal activity to authorities.</p>
+      <h2 id="guarantee">Replacement Guarantee</h2>
+      <p>If a VA hired through Jobseekers.ph resigns, stops responding for 3 or more working days, or doesn't show up within <strong>30 days</strong> of the contract start date, the client can request a replacement. We will provide a shortlist of 3 to 5 suitable VAs within 48 hours, at no extra hiring fee. It doesn't apply when the client ends the contract for reasons unrelated to the VA's conduct or availability, or when the hire was arranged off-platform.</p>
 
-        <h2 id="badges">10. Badges &amp; verification</h2>
-        <p>Badges such as Verified, Brownout-ready, Academy certificates and Trust Scores are based on information and tests available to us at the time. They help with decisions but are not guarantees of future performance. We may re-check badges at any time and remove them if the information was false or is no longer accurate. Brownout-ready badges are valid for 90 days.</p>
+      <h2 id="offplatform">Staying on the platform</h2>
+      <p>For <strong>24 months</strong> after first connecting on Jobseekers.ph, clients and VAs agree to pay and get paid for work with each other through Jobseekers.ph, unless the client pays the opt-out fee shown in their account. Asking someone to pay or communicate outside the platform to avoid fees is a breach of these Terms. It also removes payment protection, dispute help, and the Replacement Guarantee.</p>
 
-        <h2 id="content">11. Content &amp; work ownership</h2>
-        <ul>
-          <li>You keep ownership of what you post (profiles, portfolios, job posts) and let us display it on Jobseekers.ph to run the service.</li>
-          <li>Unless the client and VA agree otherwise in writing, work a VA creates for a client belongs to the client once it is paid for.</li>
-          <li>Don't post anything you don't have the rights to.</li>
-        </ul>
+      <h2 id="conduct">Prohibited conduct</h2>
+      <p>You may not:</p>
+      <ul>
+        <li>Charge VAs any fee, deposit, or "training" or "registration" cost to apply, be hired, or receive work</li>
+        <li>Require VAs to buy equipment, software or materials from you</li>
+        <li>Post fake, misleading, or illegal jobs, including recruitment for scams, money mules, crypto schemes, or adult content</li>
+        <li>Ask for OTPs, bank passwords, or government ID outside our verification flow</li>
+        <li>Harass, discriminate against, or threaten anyone</li>
+        <li>Misrepresent skills, test results, setup, or identity, or have someone else do your work or assessments</li>
+        <li>Scrape the site, spam users, or try to get around our security or scam filters</li>
+      </ul>
+      <p>Our systems flag suspected violations automatically, and our Trust &amp; Safety team reviews them. Breaking these rules can lead to post removal, suspension, or a permanent ban, and we may report illegal activity to authorities.</p>
 
-        <h2 id="disputes">12. Disputes</h2>
-        <p>If a client and VA can't agree on payment or work quality, either can open a dispute within 30 days of the invoice or milestone. Our team reviews messages, time logs, and delivered work, and may release funds to the VA, refund the client, or split the amount. We aim to decide within 10 working days. Our decision covers escrowed funds only and doesn't stop either party from pursuing other legal remedies.</p>
+      <h2 id="badges">Badges &amp; verification</h2>
+      <p>Badges such as Verified, Brownout-ready, Academy certificates and Trust Scores are based on information and tests available to us at the time. They help with decisions but are not guarantees of future performance. We may re-check badges at any time and remove them if the information was false or is no longer accurate. Brownout-ready badges are valid for 90 days.</p>
 
-        <h2 id="termination">13. Suspension &amp; closing</h2>
-        <p>You can close your account at any time from Settings once open contracts and payments are settled. We may suspend or close accounts that break these Terms, put others at risk, or are required to be closed by law. We'll tell you why unless the law or safety prevents it, and you can appeal by emailing support@jobseekers.ph.</p>
+      <h2 id="content">Content &amp; work ownership</h2>
+      <ul>
+        <li>You keep ownership of what you post (profiles, portfolios, job posts) and let us display it on Jobseekers.ph to run the service.</li>
+        <li>Unless the client and VA agree otherwise in writing, work a VA creates for a client belongs to the client once it is paid for.</li>
+        <li>Don't post anything you don't have the rights to.</li>
+      </ul>
 
-        <h2 id="liability">14. Disclaimers &amp; liability</h2>
-        <p>We work hard to keep Jobseekers.ph safe and available, but the service is provided "as is." We don't guarantee that you'll find work or a hire, or that a user's work will meet your expectations. To the extent allowed by law, our total liability to you for any claim is limited to the fees you paid us in the 12 months before the claim. Nothing in these Terms limits liability that can't be limited under Philippine law, including liability for fraud or gross negligence.</p>
+      <h2 id="disputes">Disputes</h2>
+      <p>If a client and VA can't agree on payment or work quality, either can open a dispute within 30 days of the invoice or milestone. Our team reviews messages, time logs, and delivered work, and may release funds to the VA, refund the client, or split the amount. We aim to decide within 10 working days. Our decision covers escrowed funds only and doesn't stop either party from pursuing other legal remedies.</p>
 
-        <h2 id="law">15. Governing law</h2>
-        <p>These Terms are governed by the laws of the Republic of the Philippines. Disputes with Jobseekers.ph that can't be resolved informally go to the proper courts of the Philippines, without affecting any consumer rights you have where you live.</p>
+      <h2 id="termination">Suspension &amp; closing</h2>
+      <p>You can close your account at any time from Settings once open contracts and payments are settled. We may suspend or close accounts that break these Terms, put others at risk, or are required to be closed by law. We'll tell you why unless the law or safety prevents it, and you can appeal by emailing support@jobseekers.ph.</p>
 
-        <h2 id="contact">16. Contact</h2>
-        <p>For support, questions, or account issues, email us at <strong>support@jobseekers.ph</strong>.<br>For privacy requests, write to <strong>privacy@jobseekers.ph</strong>.</p>
-      </article>
+      <h2 id="liability">Disclaimers &amp; liability</h2>
+      <p>We work hard to keep Jobseekers.ph safe and available, but the service is provided "as is." We don't guarantee that you'll find work or a hire, or that a user's work will meet your expectations. To the extent allowed by law, our total liability to you for any claim is limited to the fees you paid us in the 12 months before the claim. Nothing in these Terms limits liability that can't be limited under Philippine law, including liability for fraud or gross negligence.</p>
+
+      <h2 id="law">Governing law</h2>
+      <p>These Terms are governed by the laws of the Republic of the Philippines. Disputes with Jobseekers.ph that can't be resolved informally go to the proper courts of the Philippines, without affecting any consumer rights you have where you live.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>For support, questions, or account issues, email us at <strong>support@jobseekers.ph</strong>.<br>For privacy requests, write to <strong>privacy@jobseekers.ph</strong>.</p>
+    </article>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Need a human to walk you through this?</h2>
+      <p class="cta-sub">Support is based in the Philippines and replies within one business day. We're happy to explain any clause in plain language.</p>
+    </div>
+    <div class="cta-ctas">
+      <a href="contact" class="btn btn-white btn-lg">Contact support</a>
+      <a href="privacy" class="btn btn-outline-white btn-lg">Read our Privacy Policy</a>
     </div>
   </div>
 </section>
@@ -186,20 +408,51 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index" class="navbar-logo"><div class="logo-icon"><i class="fas fa-briefcase"></i></div>Jobseekers<span class="dot">.ph</span></a>
-      <p class="footer-desc">Philippines' leading platform connecting world-class virtual assistants with global businesses.</p>
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
       <div class="footer-social">
-        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
-    <div class="footer-col"><h4>For Clients</h4><ul class="footer-links"><li><a href="find-vas">Find VAs</a></li><li><a href="post-job">Post a Job</a></li><li><a href="ai-match">AI Match</a></li><li><a href="work-tools">Work Tools</a></li><li><a href="dashboard-client">Client Dashboard</a></li><li><a href="pricing">Pricing</a></li></ul></div>
-    <div class="footer-col"><h4>For VAs</h4><ul class="footer-links"><li><a href="browse-jobs">Browse Jobs</a></li><li><a href="auth">Create Profile</a></li><li><a href="academy">VA Academy</a></li><li><a href="community">Community</a></li><li><a href="compliance">Contracts &amp; Taxes</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about">About</a></li><li><a href="contact">Contact</a></li></ul></div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Jobseekers.ph · Made with ❤️ in the Philippines</p>
-    <div class="footer-bottom-links"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
   </div>
 </footer>
 

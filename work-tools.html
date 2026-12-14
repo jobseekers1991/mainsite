@@ -4,397 +4,473 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Work Tools — Jobseekers.ph</title>
+  <meta name="description" content="Time tracker, end-of-day reports, and invoices built for Filipino VAs and the clients who hire them. No extra subscriptions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    /* ---------- Work Tools page layout ---------- */
+    .page-hero {
+      padding: 6rem 2rem 3rem;
+      background: var(--paper);
+    }
+    .page-hero .wrap { text-align: left; }
+    .page-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .page-hero .crumb a { color: var(--muted); }
+    .page-hero .crumb a:hover { color: var(--ink); }
+    .page-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 22ch;
+    }
+    .page-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .page-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 56ch;
+      margin: 0;
+    }
+
+    /* Tool grid */
+    .tools-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) { .tools-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .tools-grid { grid-template-columns: 1fr; } }
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .tool-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .tool-card .eyebrow { display: block; }
+    .tool-card .n {
+      font-family: 'Fraunces', serif;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+    .tool-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .tool-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+    }
+    .tool-card .open-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+      margin-top: 0.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .tool-card .open-link:hover { color: var(--accent); }
+    .tool-card .open-link::after {
+      content: "\2192";
+      transition: transform 0.15s ease;
+    }
+    .tool-card:hover .open-link::after { transform: translateX(3px); }
+
+    /* Why section 2-col */
+    .why-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .why-grid .eyebrow { display: block; margin-bottom: 1rem; }
+    .why-grid h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      line-height: 1.1;
+      max-width: 20ch;
+      margin: 0 0 1.5rem;
+    }
+    .why-grid p {
+      color: var(--ink-2);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin: 0 0 1.25rem;
+    }
+    .why-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .why-list li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+    .why-list li .n {
+      font-family: 'Fraunces', serif;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+    .why-list li strong {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+    .why-list li span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Integrations strip */
+    .integrations {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 720px) { .integrations { grid-template-columns: repeat(2, 1fr); } }
+    .integration {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--line);
+    }
+    .integration:last-child { border-right: none; }
+    @media (max-width: 720px) {
+      .integration:nth-child(2n) { border-right: none; }
+      .integration:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    .integration b {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .integration span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Audience split */
+    .audience-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    @media (max-width: 720px) { .audience-grid { grid-template-columns: 1fr; } }
+    .audience {
+      background: #fff;
+      padding: 2.5rem 2rem;
+    }
+    .audience .eyebrow { display: block; margin-bottom: 0.9rem; }
+    .audience h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin: 0 0 1rem;
+    }
+    .audience ul { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+    .audience li {
+      font-size: 0.95rem;
+      color: var(--ink-2);
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .audience li:last-child { border-bottom: none; }
+    .audience li::before {
+      content: "\2022";
+      color: var(--accent);
+      font-weight: 700;
+    }
+  </style>
 </head>
-<body class="dash-body">
+<body>
 
-<div class="dash-wrapper">
-
-  <aside class="dash-sidebar" id="dashSidebar" data-role="va" data-active="tools"></aside>
-  <div class="dash-overlay" id="dashOverlay"></div>
-
-  <div class="dash-main">
-    <header class="dash-topbar" id="dashTopbar"></header>
-<script src="js/dash.js"></script>
-
-    <main class="dash-content">
-      <div class="dash-page-header">
-        <h1>Work Tools</h1>
-        <p>Track time, send EOD reports, and invoice clients without leaving Jobseekers.ph. No Hubstaff subscription needed.</p>
-      </div>
-
-      <div class="how-tabs-wrap" style="justify-content:flex-start; margin-bottom:1.5rem;">
-        <div class="how-tabs" style="background:#fff; flex-wrap:wrap;">
-          <button class="how-tab active" data-target="tab-timer"><i class="fas fa-stopwatch"></i> Time Tracker</button>
-          <button class="how-tab" data-target="tab-eod"><i class="fas fa-clipboard-list"></i> EOD Report</button>
-          <button class="how-tab" data-target="tab-invoice"><i class="fas fa-file-invoice-dollar"></i> Invoices</button>
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index" class="navbar-logo">
+      <div class="logo-icon"></div>
+      Jobseekers<span class="dot">.ph</span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
+      <li><a href="pricing">Pricing</a></li>
+      <li class="nav-dropdown">
+        <button type="button">More</button>
+        <div class="nav-dropdown-menu">
+          <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
+          <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
+          <a href="work-tools" class="active"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
+          <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
+          <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
-      </div>
+      </li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
+    </div>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
 
-      <!-- ========== TIME TRACKER ========== -->
-      <div id="tab-timer" class="tab-panel active">
-        <div class="dash-grid-2 wide-left">
-          <div class="dash-card">
-            <div class="dash-card-header"><span class="dash-card-title">Current session</span><span class="status-pill active" id="timerState" hidden>Tracking</span></div>
-            <div class="dash-card-body">
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="tClient">Client</label>
-                  <select id="tClient" class="form-control">
-                    <option value="Carter Digital Agency" data-rate="8">Carter Digital Agency ($8/hr)</option>
-                    <option value="Bloom &amp; Co." data-rate="10">Bloom &amp; Co. ($10/hr)</option>
-                    <option value="TechForge Solutions" data-rate="9">TechForge Solutions ($9/hr)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="tTask">What are you working on?</label>
-                  <input id="tTask" class="form-control" placeholder="e.g. Inbox cleanup & calendar" />
-                </div>
-              </div>
-              <div class="timer-display" id="timerDisplay">00:00:00</div>
-              <div style="display:flex; justify-content:center; gap:0.75rem; margin-top:1.25rem;">
-                <button class="btn btn-primary btn-lg" id="timerBtn"><i class="fas fa-play"></i> Start</button>
-                <button class="btn btn-ghost btn-lg" id="manualBtn" title="Add time manually"><i class="fas fa-plus"></i> Manual</button>
-              </div>
-              <p class="form-hint" style="text-align:center; margin-top:0.75rem;">The timer keeps running even if you close this tab.</p>
-            </div>
-          </div>
-
-          <div class="dash-card">
-            <div class="dash-card-header"><span class="dash-card-title">Tracking settings</span></div>
-            <div class="dash-card-body">
-              <div class="toggle-row">
-                <div>Screenshots<small>Off by default. Only on if your client's contract asks for it. You can delete any screenshot before it's sent.</small></div>
-                <label class="switch"><input type="checkbox" id="setShots" /><span></span></label>
-              </div>
-              <div class="toggle-row">
-                <div>Blur screenshots<small>Protects your other tabs &amp; private info</small></div>
-                <label class="switch"><input type="checkbox" id="setBlur" checked /><span></span></label>
-              </div>
-              <div class="toggle-row">
-                <div>Idle reminder<small>Asks before counting time with no activity for 10 min</small></div>
-                <label class="switch"><input type="checkbox" id="setIdle" checked /><span></span></label>
-              </div>
-              <div class="toggle-row">
-                <div>Brownout auto-pause<small>Stops the timer if your connection drops, then resumes when you're back</small></div>
-                <label class="switch"><input type="checkbox" id="setBrownout" checked /><span></span></label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="dash-card" style="margin-top:1.5rem;">
-          <div class="dash-card-header">
-            <span class="dash-card-title">Time log</span>
-            <span style="font-size:0.875rem; color:var(--text-light);">This week: <strong style="color:var(--dark);" id="weekTotal">0h 0m</strong></span>
-          </div>
-          <div class="table-responsive">
-            <table class="dash-table" style="width:100%;">
-              <thead><tr><th>Date</th><th>Client</th><th>Task</th><th style="text-align:right;">Duration</th><th></th></tr></thead>
-              <tbody id="logBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- ========== EOD REPORT ========== -->
-      <div id="tab-eod" class="tab-panel">
-        <div class="dash-grid-2 even">
-          <div class="dash-card">
-            <div class="dash-card-header"><span class="dash-card-title">End-of-day report</span><a href="#" class="dash-card-link" id="eodFill"><i class="fas fa-magic"></i> Fill from time log</a></div>
-            <div class="dash-card-body">
-              <form id="eodForm">
-                <div class="form-row-2">
-                  <div class="form-group"><label class="form-label" for="eClient">Client</label><input id="eClient" class="form-control" value="Carter Digital Agency" /></div>
-                  <div class="form-group"><label class="form-label" for="eHours">Hours today</label><input id="eHours" class="form-control" placeholder="e.g. 8h 0m" /></div>
-                </div>
-                <div class="form-group"><label class="form-label" for="eDone">✅ Completed today <small style="font-weight:400;color:var(--text-light);">(one per line)</small></label><textarea id="eDone" class="form-control form-textarea" style="min-height:100px;" placeholder="Cleared inbox to zero (142 emails)&#10;Booked flights for Denver trip"></textarea></div>
-                <div class="form-group"><label class="form-label" for="eProgress">🔄 In progress</label><textarea id="eProgress" class="form-control form-textarea" style="min-height:70px;" placeholder="Q4 vendor spreadsheet (70% done)"></textarea></div>
-                <div class="form-group"><label class="form-label" for="eBlockers">⚠️ Blockers / questions</label><textarea id="eBlockers" class="form-control form-textarea" style="min-height:70px;" placeholder="Need login for the new CRM"></textarea></div>
-                <div class="form-group"><label class="form-label" for="eTomorrow">📅 Plan for tomorrow</label><textarea id="eTomorrow" class="form-control form-textarea" style="min-height:70px;" placeholder="Finish vendor sheet&#10;Prep Monday meeting agenda"></textarea></div>
-              </form>
-            </div>
-          </div>
-          <div>
-            <div class="doc-preview pre" id="eodPreview"></div>
-            <div style="display:flex; gap:0.75rem; margin-top:1rem; flex-wrap:wrap;">
-              <button class="btn btn-primary" id="eodCopy"><i class="fas fa-copy"></i> Copy for Slack / Email</button>
-              <button class="btn btn-outline-primary" id="eodSend"><i class="fas fa-paper-plane"></i> Send to client</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ========== INVOICES ========== -->
-      <div id="tab-invoice" class="tab-panel">
-        <div class="dash-grid-2 wide-right">
-          <div class="dash-card">
-            <div class="dash-card-header"><span class="dash-card-title">Create invoice</span></div>
-            <div class="dash-card-body">
-              <div class="form-group">
-                <label class="form-label" for="iClient">Bill to</label>
-                <select id="iClient" class="form-control"></select>
-                <p class="form-hint">Line items come from your time log for this client.</p>
-              </div>
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="iPlan">Your plan fee</label>
-                  <select id="iPlan" class="form-control">
-                    <option value="10">Basic (10%)</option>
-                    <option value="5">Pro (5%)</option>
-                    <option value="3">Premium (3%)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="iFx">USD → PHP rate</label>
-                  <input id="iFx" type="number" step="0.01" class="form-control" value="57.50" />
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="iPayout">Payout to</label>
-                <select id="iPayout" class="form-control">
-                  <option>GCash · 0917 ••• 4821</option>
-                  <option>Maya · 0998 ••• 1120</option>
-                  <option>BPI Savings · ••••6612</option>
-                </select>
-              </div>
-              <div class="alert alert-info" style="font-size:0.8125rem;"><i class="fas fa-shield-alt"></i><div>Invoices paid through Jobseekers.ph are covered by payment protection. Off-platform payments aren't.</div></div>
-              <button class="btn btn-primary" id="iSend" style="width:100%;"><i class="fas fa-paper-plane"></i> Send Invoice</button>
-            </div>
-          </div>
-
-          <div>
-            <div class="doc-preview print-area" id="invoicePreview" style="white-space:normal;"></div>
-            <div style="display:flex; gap:0.75rem; margin-top:1rem;">
-              <button class="btn btn-outline-primary" onclick="window.print()"><i class="fas fa-print"></i> Print / Save PDF</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </main>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
   </div>
 </div>
 
-<script src="js/main.js"></script>
-<script>
-  const sidebarToggle = document.getElementById('sidebarToggle');
-  const dashSidebar   = document.getElementById('dashSidebar');
-  const dashOverlay   = document.getElementById('dashOverlay');
-  function openSidebar()  { dashSidebar.classList.add('open'); dashOverlay.classList.add('visible'); }
-  function closeSidebar() { dashSidebar.classList.remove('open'); dashOverlay.classList.remove('visible'); }
-  sidebarToggle.addEventListener('click', () => { dashSidebar.classList.contains('open') ? closeSidebar() : openSidebar(); });
-  dashOverlay.addEventListener('click', closeSidebar);
+<!-- PAGE HEADER -->
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; Work Tools</div>
+    <h1>The quiet toolkit that <span class="accent">runs the day</span>.</h1>
+    <p class="lead">A time tracker, an end-of-day report, and an invoice generator — built into Jobseekers.ph so VAs and clients never need a separate subscription just to work together.</p>
+  </div>
+</section>
 
-  /* ---------- Storage (this browser only, until the backend exists) ---------- */
-  const KEY = 'jsph-worktools';
-  const DAY = 86400000;
-  const seed = () => {
-    const now = Date.now();
-    return {
-      running: null,
-      log: [
-        { start: now - 1 * DAY, ms: 4.5 * 3600000, client: 'Carter Digital Agency', task: 'Inbox zero + calendar triage', rate: 8 },
-        { start: now - 1 * DAY, ms: 3.25 * 3600000, client: 'Carter Digital Agency', task: 'Travel booking: Denver offsite', rate: 8 },
-        { start: now - 2 * DAY, ms: 2 * 3600000, client: 'Bloom & Co.', task: 'Instagram content calendar', rate: 10 },
-        { start: now - 3 * DAY, ms: 6 * 3600000, client: 'Carter Digital Agency', task: 'CRM cleanup in HubSpot', rate: 8 },
-      ],
-    };
-  };
-  let state;
-  try { state = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch (e) { state = seed(); }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+<!-- TOOL GRID -->
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">The tools</span>
+      <h2>Three tools. One account.</h2>
+    </div>
+    <p>Each one opens inside your Jobseekers.ph dashboard. Time flows into EOD reports, EOD reports flow into invoices — so you only type the work once.</p>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-card on-scroll">
+      <span class="eyebrow"><span class="n">01</span> &nbsp;&middot;&nbsp; Tracking</span>
+      <h3>Time Tracker</h3>
+      <p>A gentle timer that keeps running even if you close the tab. Optional screenshots are off by default. Brownout auto-pause stops the clock when your connection drops, then resumes when you're back.</p>
+      <a href="work-tools-app" class="open-link">Open tool</a>
+    </div>
+    <div class="tool-card on-scroll">
+      <span class="eyebrow"><span class="n">02</span> &nbsp;&middot;&nbsp; Reporting</span>
+      <h3>EOD Report</h3>
+      <p>A clean end-of-day update your client can actually read. Auto-fills from your time log and copies straight into Slack or email, signed with your name.</p>
+      <a href="work-tools-app#tab-eod" class="open-link">Open tool</a>
+    </div>
+    <div class="tool-card on-scroll">
+      <span class="eyebrow"><span class="n">03</span> &nbsp;&middot;&nbsp; Billing</span>
+      <h3>Invoices</h3>
+      <p>Generates a USD invoice from your tracked hours, shows you a PHP payout estimate after platform fees, and routes payment to GCash, Maya, or your bank.</p>
+      <a href="work-tools-app#tab-invoice" class="open-link">Open tool</a>
+    </div>
+  </div>
+</section>
 
-  const pad = n => String(n).padStart(2, '0');
-  const clock = ms => { const s = Math.floor(ms / 1000); return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`; };
-  const hm = ms => { const m = Math.round(ms / 60000); return `${Math.floor(m / 60)}h ${m % 60}m`; };
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const fmtDate = t => new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-  const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
+<!-- WHY -->
+<section class="band-white">
+  <div class="why-grid on-scroll">
+    <div>
+      <span class="eyebrow">Why we built these</span>
+      <h2>Because the gig shouldn't cost more than the fee.</h2>
+      <p>Most VAs end up paying for Hubstaff, a separate invoice generator, and a receipts tool. That's three subscriptions eating into a take-home pay that's already tight.</p>
+      <p>We built in what the work actually needs. No upsell. No seat fees. Your client sees the same numbers you do, and both sides keep a paper trail that holds up at tax time.</p>
+    </div>
+    <ul class="why-list">
+      <li><span class="n">01</span><div><strong>Honest tracking</strong><span>Screenshots are opt-in, blurred by default, and you can delete any one before it's sent.</span></div></li>
+      <li><span class="n">02</span><div><strong>Written for brownouts</strong><span>Auto-pause and offline queueing designed around how work actually happens in the Philippines.</span></div></li>
+      <li><span class="n">03</span><div><strong>One source of truth</strong><span>Hours in the tracker become line items on the invoice. No copy-paste, no off-by-an-hour.</span></div></li>
+      <li><span class="n">04</span><div><strong>Payment protection</strong><span>Invoices sent through Jobseekers.ph are covered. Off-platform payments aren't.</span></div></li>
+    </ul>
+  </div>
+</section>
 
-  /* ---------- Time tracker ---------- */
-  const timerBtn = document.getElementById('timerBtn');
-  const timerDisplay = document.getElementById('timerDisplay');
-  const clientSel = document.getElementById('tClient');
-  const taskInput = document.getElementById('tTask');
-  let tick = null;
+<!-- INTEGRATIONS / EXPORTS -->
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Exports &amp; integrations</span>
+      <h2>Plays nicely with the tools you already use.</h2>
+    </div>
+    <p>Export time logs to CSV, push EOD reports to Slack or email, print invoices to PDF, and keep BIR-friendly records all in one place.</p>
+  </div>
+  <div class="integrations">
+    <div class="integration"><b>CSV export</b><span>Monthly time logs ready for your accountant or client's finance team.</span></div>
+    <div class="integration"><b>Slack &amp; email</b><span>Paste-ready EOD reports. One click copies the full report.</span></div>
+    <div class="integration"><b>PDF invoices</b><span>Print-styled layout for records, receipts, and BIR compliance.</span></div>
+    <div class="integration"><b>GCash, Maya, BPI</b><span>Pick the payout rail you already use. PHP converted at a live FX rate.</span></div>
+  </div>
+</section>
 
-  function renderTimer() {
-    const r = state.running;
-    timerDisplay.textContent = clock(r ? Date.now() - r.start : 0);
-    timerDisplay.classList.toggle('running', !!r);
-    document.getElementById('timerState').hidden = !r;
-    timerBtn.innerHTML = r ? '<i class="fas fa-stop"></i> Stop' : '<i class="fas fa-play"></i> Start';
-    timerBtn.classList.toggle('btn-accent', !!r);
-    timerBtn.classList.toggle('btn-primary', !r);
-  }
+<!-- AUDIENCE -->
+<section class="band-white">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Who it's for</span>
+      <h2>Two sides, one toolkit.</h2>
+    </div>
+    <p>VAs track time and get paid. Clients get the receipts they need, in a format their finance team already recognises.</p>
+  </div>
+  <div class="audience-grid">
+    <div class="audience">
+      <span class="eyebrow"><span class="n" style="color:var(--accent); font-family:'Fraunces',serif;">01</span> &nbsp;&middot;&nbsp; For VAs</span>
+      <h3>Track, report, invoice — in minutes.</h3>
+      <ul>
+        <li>Timer that survives a dropped connection</li>
+        <li>EOD reports pre-filled from your log</li>
+        <li>USD invoices with PHP payout estimates</li>
+        <li>Everything saved against your profile</li>
+      </ul>
+      <a href="auth" class="btn btn-primary">Sign in as a VA</a>
+    </div>
+    <div class="audience">
+      <span class="eyebrow"><span class="n" style="color:var(--accent); font-family:'Fraunces',serif;">02</span> &nbsp;&middot;&nbsp; For clients</span>
+      <h3>See the hours. Pay the invoice.</h3>
+      <ul>
+        <li>Review timesheets by week, task, or VA</li>
+        <li>Receive EOD reports in Slack or email</li>
+        <li>Pay in USD, covered by payment protection</li>
+        <li>No per-seat fee for your finance team</li>
+      </ul>
+      <a href="auth" class="btn btn-outline-primary">Sign in as a client</a>
+    </div>
+  </div>
+</section>
 
-  function startTicking() { clearInterval(tick); tick = setInterval(renderTimer, 1000); }
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Open the tools. Start the clock.</h2>
+      <p class="cta-sub">Sign in with your Jobseekers.ph account and your tracker, reports, and invoices are already waiting.</p>
+    </div>
+    <div class="cta-ctas">
+      <a href="auth" class="btn btn-white btn-lg">Sign in</a>
+      <a href="auth?register=va" class="btn btn-outline-white btn-lg">Create a VA account</a>
+    </div>
+  </div>
+</section>
 
-  timerBtn.addEventListener('click', () => {
-    if (state.running) {
-      const r = state.running;
-      state.log.unshift({ ...r, ms: Date.now() - r.start });
-      state.running = null;
-      clearInterval(tick);
-      showToast(`Logged ${hm(state.log[0].ms)} for ${r.client}`);
-    } else {
-      const opt = clientSel.selectedOptions[0];
-      state.running = { start: Date.now(), client: opt.value, rate: Number(opt.dataset.rate), task: taskInput.value.trim() || 'General tasks' };
-      startTicking();
-    }
-    save(); renderTimer(); renderLog(); renderInvoice();
-  });
-
-  document.getElementById('manualBtn').addEventListener('click', () => {
-    const opt = clientSel.selectedOptions[0];
-    state.log.unshift({ start: Date.now(), ms: 3600000, client: opt.value, rate: Number(opt.dataset.rate), task: (taskInput.value.trim() || 'Manual entry') + ' (manual)' });
-    save(); renderLog(); renderInvoice();
-    showToast('Added 1h manual entry (flagged as manual for your client)');
-  });
-
-  function renderLog() {
-    const body = document.getElementById('logBody');
-    body.innerHTML = state.log.length ? state.log.map((e, i) => `
-      <tr>
-        <td>${fmtDate(e.start)}</td>
-        <td>${esc(e.client)}</td>
-        <td>${esc(e.task)}</td>
-        <td style="text-align:right; font-weight:600;">${hm(e.ms)}</td>
-        <td style="text-align:right;"><button class="btn btn-ghost btn-xs" data-del="${i}" title="Delete"><i class="fas fa-trash"></i></button></td>
-      </tr>`).join('') : '<tr><td colspan="5" style="text-align:center; color:var(--text-light); padding:2rem;">No time logged yet. Hit Start!</td></tr>';
-    const weekAgo = Date.now() - 7 * DAY;
-    document.getElementById('weekTotal').textContent = hm(state.log.filter(e => e.start >= weekAgo).reduce((t, e) => t + e.ms, 0));
-  }
-
-  document.getElementById('logBody').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-del]');
-    if (!btn) return;
-    state.log.splice(Number(btn.dataset.del), 1);
-    save(); renderLog(); renderInvoice();
-  });
-
-  /* ---------- EOD report ---------- */
-  const eodFields = ['eClient', 'eHours', 'eDone', 'eProgress', 'eBlockers', 'eTomorrow'].map(id => document.getElementById(id));
-  const bullets = text => text.split('\n').map(l => l.trim()).filter(Boolean).map(l => `  • ${l}`).join('\n') || '  • —';
-
-  // Signature + invoice "from" fields pull the signed-in user's name so neither
-  // EOD reports nor generated invoices are signed "Maria Santos".
-  let signatureName = 'Your VA';
-  let invoiceTitle = 'Virtual Assistant';
-  let invoiceLocation = 'Philippines';
-  fetch('/api/me', { cache: 'no-store' }).then(r => r.json()).then(d => {
-    if (d && d.ok && d.user) {
-      const n = ((d.user.firstName || '') + ' ' + (d.user.lastName || '')).trim();
-      if (n) signatureName = n;
-      if (d.user.title || d.user.skill) invoiceTitle = d.user.title || d.user.skill;
-      if (d.user.city) invoiceLocation = d.user.city + ', Philippines';
-      renderEod();
-      if (typeof renderInvoice === 'function') renderInvoice();
-    }
-  }).catch(() => {});
-
-  function renderEod() {
-    const [client, hours, done, progress, blockers, tomorrow] = eodFields.map(f => f.value);
-    const date = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-    document.getElementById('eodPreview').textContent =
-`EOD Report: ${date}
-Client: ${client || '—'}   |   Hours: ${hours || '—'}
-
-✅ Completed today
-${bullets(done)}
-
-🔄 In progress
-${bullets(progress)}
-
-⚠️ Blockers / questions
-${bullets(blockers)}
-
-📅 Plan for tomorrow
-${bullets(tomorrow)}
-
-— ${signatureName}, via Jobseekers.ph`;
-  }
-  eodFields.forEach(f => f.addEventListener('input', renderEod));
-
-  document.getElementById('eodFill').addEventListener('click', (e) => {
-    e.preventDefault();
-    const client = eodFields[0].value;
-    let entries = state.log.filter(x => sameDay(x.start, Date.now()) && x.client === client);
-    if (!entries.length) {
-      // Nothing logged today for this client yet: use their most recent day instead
-      const last = state.log.find(x => x.client === client);
-      entries = last ? state.log.filter(x => x.client === client && sameDay(x.start, last.start)) : [];
-    }
-    if (!entries.length) { showToast('No time logged for this client yet'); return; }
-    eodFields[1].value = hm(entries.reduce((t, x) => t + x.ms, 0));
-    eodFields[2].value = entries.map(x => x.task).join('\n');
-    renderEod();
-    showToast('Filled from your time log');
-  });
-
-  document.getElementById('eodCopy').addEventListener('click', () => {
-    const text = document.getElementById('eodPreview').textContent;
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-      .then(() => showToast('Copied! Paste it into Slack or email.'))
-      .catch(() => showToast('Select the report text and copy it manually'));
-  });
-  document.getElementById('eodSend').addEventListener('click', () => showToast('EOD report sent to ' + (eodFields[0].value || 'your client')));
-
-  /* ---------- Invoices ---------- */
-  const iClient = document.getElementById('iClient');
-  const money = (n, cur = 'USD') => n.toLocaleString(cur === 'PHP' ? 'en-PH' : 'en-US', { style: 'currency', currency: cur });
-
-  function refreshInvoiceClients() {
-    const current = iClient.value;
-    const clients = [...new Set(state.log.map(e => e.client))];
-    iClient.innerHTML = clients.map(c => `<option${c === current ? ' selected' : ''}>${esc(c)}</option>`).join('') || '<option>No clients yet</option>';
-  }
-
-  function renderInvoice() {
-    refreshInvoiceClients();
-    const client = iClient.value;
-    const entries = state.log.filter(e => e.client === client).slice().reverse();
-    const fee = Number(document.getElementById('iPlan').value) / 100;
-    const fx = parseFloat(document.getElementById('iFx').value) || 0;
-    const subtotal = entries.reduce((t, e) => t + (e.ms / 3600000) * e.rate, 0);
-    const platformFee = subtotal * fee;
-    const net = subtotal - platformFee;
-    const invNo = 'INV-' + new Date().getFullYear() + '-' + String(state.log.length + 100).padStart(4, '0');
-
-    document.getElementById('invoicePreview').innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
-        <div>
-          <div style="font-family:'Poppins',sans-serif; font-weight:800; font-size:1.375rem; color:var(--dark);">INVOICE</div>
-          <div style="color:var(--text-light); font-size:0.8125rem;">${invNo} · ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
-        </div>
-        <div style="text-align:right; font-size:0.8125rem;">
-          <strong style="color:var(--dark);">${esc(signatureName)}</strong><br>${esc(invoiceTitle)}<br>${esc(invoiceLocation)}
-        </div>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
-      <div style="font-size:0.8125rem; margin-bottom:1rem;"><span style="color:var(--text-light);">Bill to:</span> <strong style="color:var(--dark);">${esc(client)}</strong></div>
-      <table class="doc-table">
-        <thead><tr><th>Date</th><th>Description</th><th class="num">Hours</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
-        <tbody>${entries.map(e => `<tr><td>${fmtDate(e.start)}</td><td>${esc(e.task)}</td><td class="num">${(e.ms / 3600000).toFixed(2)}</td><td class="num">${money(e.rate)}</td><td class="num">${money(e.ms / 3600000 * e.rate)}</td></tr>`).join('') || '<tr><td colspan="5">No time logged</td></tr>'}</tbody>
-        <tfoot><tr><td colspan="4">Total due</td><td class="num">${money(subtotal)}</td></tr></tfoot>
-      </table>
-      <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px dashed var(--border); font-size:0.8125rem;">
-        <div style="font-weight:700; color:var(--dark); margin-bottom:0.375rem;">Your payout estimate (not shown to client)</div>
-        <div class="calc-line"><span>Total billed</span><strong>${money(subtotal)}</strong></div>
-        <div class="calc-line"><span>Platform fee (${fee * 100}%)</span><strong>−${money(platformFee)}</strong></div>
-        <div class="calc-line total"><span>You receive · ${esc(document.getElementById('iPayout').value)}</span><strong>${money(net * fx, 'PHP')}</strong></div>
-      </div>`;
-  }
-  ['iClient', 'iPlan', 'iFx', 'iPayout'].forEach(id => document.getElementById(id).addEventListener('input', renderInvoice));
-  document.getElementById('iSend').addEventListener('click', () => showToast('Invoice sent to ' + iClient.value));
+    </div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
+  </div>
+</footer>
 
-  /* ---------- Init ---------- */
-  if (state.running) startTicking();
-  renderTimer(); renderLog(); renderEod(); renderInvoice();
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>

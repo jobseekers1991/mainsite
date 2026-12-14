@@ -1,358 +1,721 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login / Register — Jobseekers.ph</title>
+  <title>Sign in or create an account — Jobseekers.ph</title>
+  <meta name="description" content="Sign in to your Jobseekers.ph account, or create one — it takes under a minute." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    /* ---------- Auth page layout ---------- */
+    .auth-section {
+      padding: 4rem 2rem 5rem;
+      background: var(--paper);
+      min-height: calc(100vh - 74px);
+    }
+    @media (max-width: 720px) { .auth-section { padding: 2.5rem 1.25rem 3.5rem; } }
+
+    .auth-head-wrap {
+      max-width: 1200px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+    .auth-head-wrap .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .auth-head-wrap .crumb a { color: var(--muted); }
+    .auth-head-wrap .crumb a:hover { color: var(--ink); }
+    .auth-head-wrap h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.9rem;
+    }
+    .auth-head-wrap h1 .accent { font-style: italic; font-weight: 400; }
+    .auth-head-wrap p.lead {
+      color: var(--ink-2);
+      font-size: 1.02rem;
+      max-width: 48ch;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    /* Title swap is driven by which tab is active */
+    .auth-head-wrap .t-login,
+    .auth-head-wrap .t-register { display: none; }
+    body[data-authtab="login"]    .auth-head-wrap .t-login    { display: block; }
+    body[data-authtab="register"] .auth-head-wrap .t-register { display: block; }
+
+    /* ---------- Card ---------- */
+    .auth-card {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    @media (max-width: 480px) { .auth-card { padding: 1.5rem; } }
+
+    /* ---------- Pill tab switcher ---------- */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .auth-tabs .auth-tab {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .auth-tabs .auth-tab:hover { color: var(--ink); }
+    .auth-tabs .auth-tab.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* ---------- Panels ---------- */
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; }
+
+    /* ---------- Form fields ---------- */
+    .form-group { margin-bottom: 1.1rem; }
+    .form-label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .form-required { color: var(--accent); margin-left: 0.15rem; }
+    .form-control {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      transition: border-color 0.15s ease;
+      box-shadow: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-control::placeholder { color: var(--muted); }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+    .form-control.error { border-color: #b4321f; }
+    select.form-control {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path fill='none' stroke='%23111' stroke-width='1.4' d='M1 1l5 5 5-5'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 10px;
+      padding-right: 2.25rem;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 480px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    .input-icon-wrap { position: relative; }
+    .input-icon-wrap > i {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+    .input-icon-wrap > .form-control { padding-left: 2.35rem; }
+
+    .pw-wrap { position: relative; }
+    .pw-wrap .pw-toggle {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0.25rem 0.4rem;
+      font-size: 0.9rem;
+    }
+    .pw-wrap .pw-toggle:hover { color: var(--ink); }
+
+    .form-error-message {
+      margin-top: 0.35rem;
+      color: #b4321f;
+      font-size: 0.78rem;
+    }
+    .form-hint {
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .auth-form-error {
+      background: #fcefeb;
+      border: 1px solid #e9c3b9;
+      color: #7a2615;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    /* Password strength */
+    .pw-strength { margin-top: 0.55rem; }
+    .pw-strength-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .pw-strength-bar {
+      height: 4px;
+      background: var(--line);
+      border-radius: 2px;
+      transition: background 0.2s ease;
+    }
+    .pw-strength[data-score="1"] .pw-strength-bar:nth-child(-n+1),
+    .pw-strength[data-score="2"] .pw-strength-bar:nth-child(-n+2),
+    .pw-strength[data-score="3"] .pw-strength-bar:nth-child(-n+3),
+    .pw-strength[data-score="4"] .pw-strength-bar:nth-child(-n+4) { background: var(--accent); }
+    .pw-strength-label {
+      margin: 0.4rem 0 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .confirm-match {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .confirm-match.ok  { color: var(--accent); }
+    .confirm-match.bad { color: #b4321f; }
+
+    /* Role selector */
+    .auth-ask {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 0.6rem;
+    }
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 420px) { .role-selector { grid-template-columns: 1fr; } }
+    .role-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .role-card:hover { border-color: var(--line-strong); }
+    .role-card.selected {
+      border-color: var(--ink);
+      background: var(--card);
+    }
+    .role-card .role-icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .role-card h4 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 1rem;
+      margin: 0 0 0.2rem;
+    }
+    .role-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Rows & helpers */
+    .auth-pw-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+    .auth-pw-row a {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .auth-pw-row a:hover { color: var(--ink); text-decoration: underline; }
+
+    .auth-remember {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      margin-bottom: 1.1rem;
+    }
+    .auth-remember input { accent-color: var(--ink); }
+
+    .auth-terms {
+      margin: 0.75rem 0 1rem;
+    }
+    .auth-terms-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .auth-terms-label input { accent-color: var(--ink); margin-top: 0.2rem; }
+    .link-primary { color: var(--accent); text-decoration: none; }
+    .link-primary:hover { text-decoration: underline; }
+
+    /* Full-width button */
+    .btn-block {
+      width: 100%;
+      justify-content: center;
+    }
+    .btn[aria-busy="true"] { opacity: 0.65; pointer-events: none; }
+
+    /* Divider */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--line);
+    }
+
+    .auth-swap {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 1rem 0 0;
+    }
+    .auth-swap a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .auth-swap a:hover { text-decoration: underline; }
+
+    .auth-perks-row {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      margin: 0.9rem 0 0;
+    }
+    .auth-perks-row i { color: var(--accent); margin-right: 0.2rem; }
+
+    /* ---------- Trimmed navbar for mobile menu toggle ---------- */
+    .navbar-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0.5rem;
+      cursor: pointer;
+    }
+    .navbar-toggle span { width: 22px; height: 2px; }
+    @media (max-width: 960px) {
+      .navbar-nav { display: none; }
+      .navbar-toggle { display: flex; }
+    }
+  </style>
 </head>
-<body>
+<body data-authtab="login">
 
-<div class="auth-page">
-
-  <!-- LEFT: Brand Panel -->
-  <div class="auth-left">
-    <div class="hero-grid" style="position:absolute;inset:0;"></div>
-    <div class="blob blob-1" style="width:400px;height:400px;top:-150px;right:-100px;"></div>
-    <div class="blob blob-2" style="width:300px;height:300px;bottom:-100px;left:-80px;"></div>
-
-    <div class="auth-left-content">
-      <a href="index" class="navbar-logo" style="color:#fff; margin-bottom:2.5rem; display:flex; justify-content:center;">
-        <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
-        Jobseekers<span class="dot" style="color:#A5B4FC;">.ph</span>
-      </a>
-
-      <h2>Philippines' #1 VA Platform</h2>
-      <p>Join 12,000+ virtual assistants and 5,000+ businesses building remote success together.</p>
-
-      <div class="auth-perks">
-        <div class="auth-perk">
-          <div class="auth-perk-icon"><i class="fas fa-shield-alt"></i></div>
-          <div>
-            <h4>Verified &amp; Secure</h4>
-            <p>Every account is ID-verified. Your work and payments are always protected.</p>
-          </div>
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index" class="navbar-logo">
+      <div class="logo-icon"></div>
+      Jobseekers<span class="dot">.ph</span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
+      <li><a href="pricing">Pricing</a></li>
+      <li class="nav-dropdown">
+        <button type="button">More</button>
+        <div class="nav-dropdown-menu">
+          <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
+          <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
+          <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
+          <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
+          <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
-        <div class="auth-perk">
-          <div class="auth-perk-icon"><i class="fas fa-star"></i></div>
-          <div>
-            <h4>Top-Quality Matches</h4>
-            <p>Our algorithm connects you with the most relevant VAs or opportunities for your goals.</p>
-          </div>
-        </div>
-        <div class="auth-perk">
-          <div class="auth-perk-icon"><i class="fas fa-coins"></i></div>
-          <div>
-            <h4>Fair &amp; Transparent Pay</h4>
-            <p>Secure escrow payments and weekly payouts. No hidden fees, no payment delays.</p>
-          </div>
-        </div>
-      </div>
+      </li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
+    </div>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
 
-      <!-- Testimonial snippet -->
-      <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:var(--radius-xl); padding:1.5rem; margin-top:2rem; backdrop-filter:blur(10px);">
-        <div style="display:flex; gap:0.25rem; color:var(--accent); margin-bottom:0.75rem; font-size:0.875rem;">★★★★★</div>
-        <p style="font-size:0.9rem; color:rgba(255,255,255,0.8); line-height:1.75; font-style:italic; margin-bottom:1rem;">"I went from zero to fully booked within 3 months of joining. Best career decision I ever made!"</p>
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <img src="https://i.pravatar.cc/150?img=47" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.3);" alt="" />
-          <div>
-            <div style="font-size:0.8125rem; font-weight:700; color:#fff;">Maria Santos</div>
-            <div style="font-size:0.75rem; color:rgba(255,255,255,0.55);">Executive VA · Member since 2024</div>
-          </div>
-        </div>
-      </div>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
+  </div>
+</div>
+
+<!-- AUTH -->
+<section class="auth-section">
+  <div class="auth-head-wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; Account</div>
+    <div class="t-login">
+      <h1>Sign in <span class="accent">to continue</span>.</h1>
+      <p class="lead">Welcome back. Pick up where you left off — your dashboard, inbox and work are waiting.</p>
+    </div>
+    <div class="t-register">
+      <h1>Create an <span class="accent">account</span>.</h1>
+      <p class="lead">Takes under a minute. Free forever, no credit card, cancel anytime.</p>
     </div>
   </div>
 
-  <!-- RIGHT: Auth Forms -->
-  <div class="auth-right">
-    <div class="auth-box">
-      <div class="auth-logo">
-        <a href="index" class="navbar-logo">
-          <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
-          Jobseekers<span class="dot">.ph</span>
-        </a>
-      </div>
+  <div class="auth-card">
+    <!-- Tabs -->
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" data-target="login-panel" role="tab">Sign in</button>
+      <button class="auth-tab" data-target="register-panel" role="tab">Create account</button>
+    </div>
 
-      <!-- Tabs -->
-      <div class="auth-tabs">
-        <button class="auth-tab active" data-target="login-panel">Sign In</button>
-        <button class="auth-tab" data-target="register-panel">Create Account</button>
-      </div>
-
-      <!-- ===== LOGIN ===== -->
-      <div id="login-panel" class="auth-panel active">
-        <div class="auth-head">
-          <h2>Welcome back!</h2>
-          <p>Sign in to access your dashboard and opportunities.</p>
+    <!-- ===== LOGIN ===== -->
+    <div id="login-panel" class="auth-panel active">
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="lEmail">Email address</label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <input type="email" id="lEmail" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-error-message" data-error-for="email" hidden></div>
         </div>
 
-        <!-- Social Login -->
-        <div class="social-login">
-          <button type="button" class="social-btn">
-            <img src="https://www.google.com/favicon.ico" width="18" height="18" alt="" style="border-radius:2px;" />
-            Continue with Google
-          </button>
-          <button type="button" class="social-btn">
-            <img src="https://facebook.com/favicon.ico" width="18" height="18" alt="" style="border-radius:2px;" />
-            Continue with Facebook
-          </button>
-        </div>
-
-        <div class="divider">or sign in with email</div>
-
-        <form id="loginForm" novalidate>
-          <div class="form-group">
-            <label class="form-label" for="lEmail">Email Address</label>
+        <div class="form-group">
+          <div class="auth-pw-row">
+            <label class="form-label" for="lPassword">Password</label>
+            <a href="forgot-password">Forgot password?</a>
+          </div>
+          <div class="pw-wrap">
             <div class="input-icon-wrap">
-              <i class="fas fa-envelope" aria-hidden="true"></i>
-              <input type="email" id="lEmail" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+              <i class="fas fa-lock" aria-hidden="true"></i>
+              <input type="password" id="lPassword" name="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required />
             </div>
-            <div class="form-error-message" data-error-for="email" hidden></div>
+            <button type="button" class="pw-toggle" aria-label="Show password"><i class="fas fa-eye" aria-hidden="true"></i></button>
           </div>
-
-          <div class="form-group">
-            <div class="auth-pw-row">
-              <label class="form-label" for="lPassword">Password</label>
-              <a href="forgot-password">Forgot password?</a>
-            </div>
-            <div class="pw-wrap">
-              <div class="input-icon-wrap">
-                <i class="fas fa-lock" aria-hidden="true"></i>
-                <input type="password" id="lPassword" name="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required />
-              </div>
-              <button type="button" class="pw-toggle" aria-label="Show password"><i class="fas fa-eye" aria-hidden="true"></i></button>
-            </div>
-            <div class="form-error-message" data-error-for="password" hidden></div>
-          </div>
-
-          <div class="auth-remember">
-            <input type="checkbox" id="remember" />
-            <label for="remember">Remember me for 30 days</label>
-          </div>
-
-          <div class="auth-form-error" id="loginFormError" hidden></div>
-
-          <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginSubmit">
-            <span><i class="fas fa-sign-in-alt" aria-hidden="true"></i> Sign In</span>
-          </button>
-        </form>
-
-        <p class="auth-footer">Don't have an account? <a href="#" onclick="document.querySelector('[data-target=register-panel]').click();return false;">Create one free →</a></p>
-      </div>
-
-      <!-- ===== REGISTER ===== -->
-      <div id="register-panel" class="auth-panel">
-        <div class="auth-head">
-          <h2>Create your free account</h2>
-          <p>Join thousands of VAs and businesses on Jobseekers.ph.</p>
+          <div class="form-error-message" data-error-for="password" hidden></div>
         </div>
 
-        <!-- Role selection -->
-        <p class="auth-ask">I want to...</p>
+        <div class="auth-remember">
+          <input type="checkbox" id="remember" />
+          <label for="remember">Remember me for 30 days</label>
+        </div>
+
+        <div class="auth-form-error" id="loginFormError" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">
+          <span>Sign in</span>
+        </button>
+      </form>
+
+      <div class="auth-divider">or</div>
+      <p class="auth-swap">New to Jobseekers.ph? <a href="#" onclick="document.querySelector('[data-target=register-panel]').click();return false;">Create an account</a></p>
+    </div>
+
+    <!-- ===== REGISTER ===== -->
+    <div id="register-panel" class="auth-panel">
+      <form id="registerForm" novalidate>
+        <input type="hidden" name="role" id="registerRole" value="client" />
+
+        <p class="auth-ask">I want to…</p>
         <div class="role-selector" id="roleSelector" role="radiogroup" aria-label="Account type">
           <div class="role-card selected" data-role="client" role="radio" aria-checked="true" tabindex="0">
             <div class="role-icon">🔍</div>
             <h4>Hire a VA</h4>
-            <p>I need remote support for my business</p>
+            <p>I need remote support for my business.</p>
           </div>
           <div class="role-card" data-role="va" role="radio" aria-checked="false" tabindex="0">
             <div class="role-icon">💼</div>
             <h4>Work as a VA</h4>
-            <p>I want to find remote work opportunities</p>
+            <p>I want to find remote work opportunities.</p>
           </div>
         </div>
 
-        <!-- Social Login -->
-        <div class="social-login">
-          <button type="button" class="social-btn">
-            <img src="https://www.google.com/favicon.ico" width="18" height="18" alt="" style="border-radius:2px;" />
-            Continue with Google
-          </button>
-          <button type="button" class="social-btn">
-            <img src="https://facebook.com/favicon.ico" width="18" height="18" alt="" style="border-radius:2px;" />
-            Continue with Facebook
-          </button>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="rFirst">First name <span class="form-required" aria-hidden="true">*</span></label>
+            <input type="text" id="rFirst" name="firstName" class="form-control" placeholder="Juan" autocomplete="given-name" required />
+            <div class="form-error-message" data-error-for="firstName" hidden></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rLast">Last name <span class="form-required" aria-hidden="true">*</span></label>
+            <input type="text" id="rLast" name="lastName" class="form-control" placeholder="dela Cruz" autocomplete="family-name" required />
+            <div class="form-error-message" data-error-for="lastName" hidden></div>
+          </div>
         </div>
 
-        <div class="divider">or register with email</div>
+        <div class="form-group">
+          <label class="form-label" for="rEmail">Email address <span class="form-required" aria-hidden="true">*</span></label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <input type="email" id="rEmail" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-error-message" data-error-for="email" hidden></div>
+        </div>
 
-        <form id="registerForm" novalidate>
-          <input type="hidden" name="role" id="registerRole" value="client" />
-
+        <!-- Client-only fields -->
+        <div class="role-fields" data-role-fields="client">
+          <div class="form-group">
+            <label class="form-label" for="rCompany">Company name <span class="form-required" aria-hidden="true">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-building" aria-hidden="true"></i>
+              <input type="text" id="rCompany" name="companyName" class="form-control" placeholder="Carter Digital" autocomplete="organization" />
+            </div>
+            <div class="form-error-message" data-error-for="companyName" hidden></div>
+          </div>
           <div class="form-row-2">
             <div class="form-group">
-              <label class="form-label" for="rFirst">First Name <span class="form-required" aria-hidden="true">*</span></label>
-              <input type="text" id="rFirst" name="firstName" class="form-control" placeholder="Juan" autocomplete="given-name" required />
-              <div class="form-error-message" data-error-for="firstName" hidden></div>
+              <label class="form-label" for="rSize">Company size <span class="form-required" aria-hidden="true">*</span></label>
+              <select id="rSize" name="companySize" class="form-control">
+                <option value="">Choose one…</option>
+                <option>Just me</option>
+                <option>2-10</option>
+                <option>11-50</option>
+                <option>51-200</option>
+                <option>200+</option>
+              </select>
+              <div class="form-error-message" data-error-for="companySize" hidden></div>
             </div>
             <div class="form-group">
-              <label class="form-label" for="rLast">Last Name <span class="form-required" aria-hidden="true">*</span></label>
-              <input type="text" id="rLast" name="lastName" class="form-control" placeholder="dela Cruz" autocomplete="family-name" required />
-              <div class="form-error-message" data-error-for="lastName" hidden></div>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="rEmail">Email Address <span class="form-required" aria-hidden="true">*</span></label>
-            <div class="input-icon-wrap">
-              <i class="fas fa-envelope" aria-hidden="true"></i>
-              <input type="email" id="rEmail" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
-            </div>
-            <div class="form-error-message" data-error-for="email" hidden></div>
-          </div>
-
-          <!-- Client-only fields -->
-          <div class="role-fields" data-role-fields="client">
-            <div class="form-group">
-              <label class="form-label" for="rCompany">Company Name <span class="form-required" aria-hidden="true">*</span></label>
-              <div class="input-icon-wrap">
-                <i class="fas fa-building" aria-hidden="true"></i>
-                <input type="text" id="rCompany" name="companyName" class="form-control" placeholder="Carter Digital" autocomplete="organization" />
-              </div>
-              <div class="form-error-message" data-error-for="companyName" hidden></div>
-            </div>
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="rSize">Company Size <span class="form-required" aria-hidden="true">*</span></label>
-                <select id="rSize" name="companySize" class="form-control">
-                  <option value="">Choose one…</option>
-                  <option>Just me</option>
-                  <option>2-10</option>
-                  <option>11-50</option>
-                  <option>51-200</option>
-                  <option>200+</option>
-                </select>
-                <div class="form-error-message" data-error-for="companySize" hidden></div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="rSource">How did you hear about us?</label>
-                <select id="rSource" name="source" class="form-control">
-                  <option value="">Pick one (optional)</option>
-                  <option>Google / search</option>
-                  <option>Facebook</option>
-                  <option>Friend / referral</option>
-                  <option>LinkedIn</option>
-                  <option>Podcast / blog</option>
-                  <option>Other</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- VA-only fields -->
-          <div class="role-fields" data-role-fields="va" hidden>
-            <div class="form-group">
-              <label class="form-label" for="rMobile">Mobile Number <span class="form-required" aria-hidden="true">*</span></label>
-              <div class="input-icon-wrap">
-                <i class="fas fa-mobile-alt" aria-hidden="true"></i>
-                <input type="tel" id="rMobile" name="mobile" class="form-control" placeholder="09171234567" autocomplete="tel" inputmode="tel" />
-              </div>
-              <p class="form-hint">We send weekly payouts to this GCash number.</p>
-              <div class="form-error-message" data-error-for="mobile" hidden></div>
-            </div>
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="rCity">City / Province <span class="form-required" aria-hidden="true">*</span></label>
-                <input type="text" id="rCity" name="city" class="form-control" placeholder="Cebu City" autocomplete="address-level2" />
-                <div class="form-error-message" data-error-for="city" hidden></div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="rYears">Experience</label>
-                <select id="rYears" name="years" class="form-control">
-                  <option value="">Pick one</option>
-                  <option>Less than 1 year</option>
-                  <option>1-2 years</option>
-                  <option>3-5 years</option>
-                  <option>5+ years</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="rSkill">Primary Skill <span class="form-required" aria-hidden="true">*</span></label>
-              <select id="rSkill" name="skill" class="form-control">
-                <option value="">Pick your main offer…</option>
-                <option>General Admin VA</option>
-                <option>Executive VA</option>
-                <option>Social Media VA</option>
-                <option>Customer Support</option>
-                <option>Bookkeeping</option>
-                <option>Graphic Design</option>
-                <option>Video Editing</option>
-                <option>SEO / Content Writer</option>
-                <option>Lead Generation</option>
-                <option>Real Estate VA</option>
+              <label class="form-label" for="rSource">How did you hear?</label>
+              <select id="rSource" name="source" class="form-control">
+                <option value="">Optional</option>
+                <option>Google / search</option>
+                <option>Facebook</option>
+                <option>Friend / referral</option>
+                <option>LinkedIn</option>
+                <option>Podcast / blog</option>
                 <option>Other</option>
               </select>
-              <div class="form-error-message" data-error-for="skill" hidden></div>
             </div>
           </div>
+        </div>
 
+        <!-- VA-only fields -->
+        <div class="role-fields" data-role-fields="va" hidden>
           <div class="form-group">
-            <label class="form-label" for="rPassword">Password <span class="form-required" aria-hidden="true">*</span></label>
-            <div class="pw-wrap">
-              <div class="input-icon-wrap">
-                <i class="fas fa-lock" aria-hidden="true"></i>
-                <input type="password" id="rPassword" name="password" class="form-control" placeholder="Min. 8 characters" autocomplete="new-password" required />
-              </div>
-              <button type="button" class="pw-toggle" aria-label="Show password"><i class="fas fa-eye" aria-hidden="true"></i></button>
+            <label class="form-label" for="rMobile">Mobile number <span class="form-required" aria-hidden="true">*</span></label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+              <input type="tel" id="rMobile" name="mobile" class="form-control" placeholder="09171234567" autocomplete="tel" inputmode="tel" />
             </div>
-            <div class="pw-strength" id="pwStrength">
-              <div class="pw-strength-bars"><div class="pw-strength-bar"></div><div class="pw-strength-bar"></div><div class="pw-strength-bar"></div><div class="pw-strength-bar"></div></div>
-              <p class="pw-strength-label">Use 8+ characters with letters, numbers &amp; symbols</p>
-            </div>
-            <div class="form-error-message" data-error-for="password" hidden></div>
+            <p class="form-hint">We send weekly payouts to this GCash number.</p>
+            <div class="form-error-message" data-error-for="mobile" hidden></div>
           </div>
-
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="rCity">City / province <span class="form-required" aria-hidden="true">*</span></label>
+              <input type="text" id="rCity" name="city" class="form-control" placeholder="Cebu City" autocomplete="address-level2" />
+              <div class="form-error-message" data-error-for="city" hidden></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rYears">Experience</label>
+              <select id="rYears" name="years" class="form-control">
+                <option value="">Pick one</option>
+                <option>Less than 1 year</option>
+                <option>1-2 years</option>
+                <option>3-5 years</option>
+                <option>5+ years</option>
+              </select>
+            </div>
+          </div>
           <div class="form-group">
-            <label class="form-label" for="rConfirm">Confirm Password <span class="form-required" aria-hidden="true">*</span></label>
+            <label class="form-label" for="rSkill">Primary skill <span class="form-required" aria-hidden="true">*</span></label>
+            <select id="rSkill" name="skill" class="form-control">
+              <option value="">Pick your main offer…</option>
+              <option>General Admin VA</option>
+              <option>Executive VA</option>
+              <option>Social Media VA</option>
+              <option>Customer Support</option>
+              <option>Bookkeeping</option>
+              <option>Graphic Design</option>
+              <option>Video Editing</option>
+              <option>SEO / Content Writer</option>
+              <option>Lead Generation</option>
+              <option>Real Estate VA</option>
+              <option>Other</option>
+            </select>
+            <div class="form-error-message" data-error-for="skill" hidden></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rPassword">Password <span class="form-required" aria-hidden="true">*</span></label>
+          <div class="pw-wrap">
             <div class="input-icon-wrap">
               <i class="fas fa-lock" aria-hidden="true"></i>
-              <input type="password" id="rConfirm" class="form-control" placeholder="Repeat your password" autocomplete="new-password" required />
+              <input type="password" id="rPassword" name="password" class="form-control" placeholder="Min. 8 characters" autocomplete="new-password" required />
             </div>
-            <div class="confirm-match" id="confirmMatch" hidden></div>
+            <button type="button" class="pw-toggle" aria-label="Show password"><i class="fas fa-eye" aria-hidden="true"></i></button>
           </div>
-
-          <div class="auth-terms">
-            <label class="auth-terms-label">
-              <input type="checkbox" id="rAgree" required />
-              <span>I agree to the <a href="terms" class="link-primary">Terms of Service</a> and <a href="privacy" class="link-primary">Privacy Policy</a>. I am at least 18 years old.</span>
-            </label>
+          <div class="pw-strength" id="pwStrength">
+            <div class="pw-strength-bars"><div class="pw-strength-bar"></div><div class="pw-strength-bar"></div><div class="pw-strength-bar"></div><div class="pw-strength-bar"></div></div>
+            <p class="pw-strength-label">Use 8+ characters with letters, numbers &amp; symbols</p>
           </div>
-
-          <div class="auth-form-error" id="registerFormError" hidden></div>
-
-          <button type="submit" class="btn btn-primary btn-lg btn-block" id="registerSubmit">
-            <span><i class="fas fa-user-plus" aria-hidden="true"></i> Create Free Account</span>
-          </button>
-
-          <p class="auth-perks-row">
-            <i class="fas fa-check-circle" aria-hidden="true"></i> Free forever &nbsp;·&nbsp;
-            <i class="fas fa-check-circle" aria-hidden="true"></i> No credit card &nbsp;·&nbsp;
-            <i class="fas fa-check-circle" aria-hidden="true"></i> Cancel anytime
-          </p>
-        </form>
-
-        <p class="auth-footer">Already have an account? <a href="#" onclick="document.querySelector('[data-target=login-panel]').click();return false;">Sign in →</a></p>
-      </div>
-
-      <!-- Footer links -->
-      <div style="text-align:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);">
-        <div style="display:flex; justify-content:center; gap:1.5rem; font-size:0.8125rem; color:var(--text-light);">
-          <a href="privacy" style="color:var(--text-light);">Privacy Policy</a>
-          <a href="terms" style="color:var(--text-light);">Terms of Service</a>
-          <a href="contact" style="color:var(--text-light);">Support</a>
+          <div class="form-error-message" data-error-for="password" hidden></div>
         </div>
-        <p style="font-size:0.75rem; color:var(--text-light); margin-top:0.75rem;">© 2026 Jobseekers.ph</p>
-      </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rConfirm">Confirm password <span class="form-required" aria-hidden="true">*</span></label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <input type="password" id="rConfirm" class="form-control" placeholder="Repeat your password" autocomplete="new-password" required />
+          </div>
+          <div class="confirm-match" id="confirmMatch" hidden></div>
+        </div>
+
+        <div class="auth-terms">
+          <label class="auth-terms-label">
+            <input type="checkbox" id="rAgree" required />
+            <span>I agree to the <a href="terms" class="link-primary">Terms of Service</a> and <a href="privacy" class="link-primary">Privacy Policy</a>. I am at least 18 years old.</span>
+          </label>
+        </div>
+
+        <div class="auth-form-error" id="registerFormError" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="registerSubmit">
+          <span>Create account</span>
+        </button>
+
+        <p class="auth-perks-row">
+          <i class="fas fa-check-circle" aria-hidden="true"></i> Free forever &nbsp;·&nbsp;
+          <i class="fas fa-check-circle" aria-hidden="true"></i> No credit card &nbsp;·&nbsp;
+          <i class="fas fa-check-circle" aria-hidden="true"></i> Cancel anytime
+        </p>
+      </form>
+
+      <div class="auth-divider">or</div>
+      <p class="auth-swap">Already have an account? <a href="#" onclick="document.querySelector('[data-target=login-panel]').click();return false;">Sign in</a></p>
     </div>
   </div>
+</section>
 
-</div>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
+  </div>
+</footer>
 
 <script src="js/main.js"></script>
 <script>
@@ -538,6 +901,31 @@
   if (params.get('tab') === 'register' || window.location.hash === '#register') {
     document.querySelector('[data-target="register-panel"]').click();
   }
+})();
+</script>
+<script>
+// Tab switcher + password-toggle (page-local; does not alter form submit logic).
+(function () {
+  const tabs = document.querySelectorAll('.auth-tab');
+  const panels = document.querySelectorAll('.auth-panel');
+  function activate(targetId) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.target === targetId));
+    panels.forEach(p => p.classList.toggle('active', p.id === targetId));
+    document.body.dataset.authtab = targetId === 'register-panel' ? 'register' : 'login';
+  }
+  tabs.forEach(t => t.addEventListener('click', () => activate(t.dataset.target)));
+
+  // Password visibility toggles
+  document.querySelectorAll('.pw-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = btn.parentElement.querySelector('input');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+    });
+  });
 })();
 </script>
 </body>

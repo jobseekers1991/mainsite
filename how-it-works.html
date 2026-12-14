@@ -1,14 +1,241 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How It Works — Jobseekers.ph</title>
+  <title>How it works — Jobseekers.ph</title>
+  <meta name="description" content="Post, shortlist, and hire a verified Filipino VA in a few days. Or build a profile, apply, and get paid weekly. Here's exactly how." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    /* ---------- How-it-works hero ---------- */
+    .how-hero {
+      padding: 6rem 2rem 3rem;
+      background: var(--paper);
+    }
+    .how-hero .wrap { text-align: left; }
+    .how-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .how-hero .crumb a { color: var(--muted); }
+    .how-hero .crumb a:hover { color: var(--ink); }
+    .how-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 22ch;
+    }
+    .how-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .how-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 54ch;
+      margin: 0;
+    }
+
+    /* ---------- Tabs (duplicated from home.css for page scope) ---------- */
+    .how-tabs-wrap {
+      display: flex;
+      justify-content: flex-start;
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+    }
+    .how-tabs {
+      display: inline-flex;
+      background: var(--paper-2);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .how-tab {
+      background: transparent;
+      border: 0;
+      padding: 0.55rem 1.3rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .how-tab.active { background: var(--ink); color: var(--paper); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ---------- Steps list ---------- */
+    .steps {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+    .step {
+      background: #fff;
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .step .n {
+      font-family: 'Fraunces', serif;
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .step h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0;
+      max-width: 22ch;
+    }
+    .step p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .step ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .step ul li {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.55;
+    }
+    .step ul li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+    }
+    .step .step-cta { margin-top: 1rem; }
+
+    /* ---------- Pricing teaser strip ---------- */
+    .teaser {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3rem;
+      align-items: end;
+    }
+    @media (max-width: 760px) { .teaser { grid-template-columns: 1fr; gap: 1.5rem; } }
+    .teaser h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      line-height: 1.08;
+      margin: 0 0 0.75rem;
+      max-width: 20ch;
+    }
+    .teaser p { color: var(--muted); margin: 0 0 1rem; max-width: 46ch; }
+    .teaser .nums-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .teaser .nums-mini > div {
+      padding: 1.5rem 1rem;
+      border-right: 1px solid var(--line);
+    }
+    .teaser .nums-mini > div:last-child { border-right: none; }
+    .teaser .nums-mini b {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .teaser .nums-mini span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 1.4rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after { content: "–"; }
+    .faq-item p {
+      margin: 0 0 1.5rem;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 68ch;
+    }
+    .faq-foot {
+      max-width: 820px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .faq-foot p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+  </style>
 </head>
 <body>
 
@@ -16,344 +243,259 @@
 <nav class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index" class="navbar-logo">
-      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="logo-icon"></div>
       Jobseekers<span class="dot">.ph</span>
     </a>
     <ul class="navbar-nav">
-      <li><a href="index">Home</a></li>
-      <li><a href="find-vas">Find VAs</a></li>
-      <li><a href="browse-jobs">Browse Jobs</a></li>
-      <li><a href="ai-match"><i class="fas fa-magic" style="color:var(--secondary);font-size:0.8em;"></i> AI Match</a></li>
-      <li><a href="how-it-works" class="active">How It Works</a></li>
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works" class="active">How it works</a></li>
       <li><a href="pricing">Pricing</a></li>
       <li class="nav-dropdown">
-        <button type="button">More <i class="fas fa-chevron-down"></i></button>
+        <button type="button">More</button>
         <div class="nav-dropdown-menu">
           <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
           <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
           <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
           <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
-          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; Brownout-ready badge</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
           <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
       </li>
     </ul>
     <div class="navbar-actions">
-      <a href="auth" class="btn btn-outline-primary btn-sm">Login</a>
-      <a href="post-job" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Post a Job</a>
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
     </div>
-    <button class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index">Home</a><a href="find-vas">Find VAs</a><a href="browse-jobs">Browse Jobs</a>
-  <a href="how-it-works">How It Works</a><a href="pricing">Pricing</a><a href="about">About</a><a href="contact">Contact</a>
-  <div class="mobile-menu-label">Tools &amp; Resources</div>
-  <a href="ai-match">AI Match</a><a href="academy">VA Academy</a><a href="community">Community</a>
-  <a href="work-tools">Work Tools</a><a href="compliance">Contracts &amp; Taxes</a><a href="setup-check">Setup Check</a>
-  <div class="mobile-actions"><a href="auth" class="btn btn-outline-primary">Login</a><a href="post-job" class="btn btn-primary">Post a Job</a></div>
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
+  </div>
 </div>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-content">
-    <div class="breadcrumb"><a href="index">Home</a><i class="fas fa-chevron-right"></i><span>How It Works</span></div>
-    <h1>Simple. Fast. Effective.</h1>
-    <p>Whether you're a business owner looking for support or a talented VA ready to work, Jobseekers.ph makes the process effortless.</p>
+<!-- PAGE HEADER -->
+<section class="how-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; How it works</div>
+    <h1>Hire, or get hired, in <span class="accent">a week</span> — not a quarter.</h1>
+    <p class="lead">Post a role or build a profile. Shortlist in days, trial on escrow, and run payroll weekly. Here's the full flow for both sides.</p>
   </div>
 </section>
 
-<!-- TABS INTRO -->
-<section style="background:#fff; padding:4rem 1.5rem;">
-  <div class="container">
-    <div class="how-tabs-wrap" style="margin-bottom:4rem;">
-      <div class="how-tabs">
-        <button class="how-tab active" data-target="client-flow">I'm a Client</button>
-        <button class="how-tab" data-target="va-flow">I'm a VA</button>
+<!-- TABS + FLOWS -->
+<section>
+  <div class="how-tabs-wrap">
+    <div class="how-tabs" role="tablist">
+      <button class="how-tab active" data-target="client-flow" type="button">For clients</button>
+      <button class="how-tab" data-target="va-flow" type="button">For virtual assistants</button>
+    </div>
+  </div>
+
+  <!-- CLIENT FLOW -->
+  <div id="client-flow" class="tab-panel active">
+    <div class="section-head" style="margin-bottom:2.5rem;">
+      <div>
+        <span class="eyebrow">For clients</span>
+        <h2>From first post to first invoice in four steps.</h2>
       </div>
+      <p>No agency middlemen. Post the role, meet candidates, run a paid trial, and pay weekly through escrow.</p>
     </div>
 
-    <!-- CLIENT FLOW -->
-    <div id="client-flow" class="tab-panel active">
-      <div class="section-header" style="margin-bottom:3rem;">
-        <span class="section-badge"><i class="fas fa-building"></i> For Clients</span>
-        <h2 class="section-title">Hire your perfect VA in 3 steps</h2>
-        <p class="section-sub">No guesswork, no middlemen. Find, vet, and hire — all in one place.</p>
+    <div class="steps on-scroll">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>Post the role or browse the directory.</h3>
+        <p>Describe the work in about five minutes. Or skip the form and search the verified directory by skill, rate, and availability.</p>
+        <ul>
+          <li>Posting a job is free.</li>
+          <li>Filter by skill, rate, timezone, and tools.</li>
+          <li>Qualified applicants arrive within hours.</li>
+        </ul>
+        <div class="step-cta"><a href="post-job" class="btn btn-primary btn-sm">Post a job</a></div>
       </div>
 
-      <!-- Step 1 -->
-      <div class="two-col gap-xl on-scroll">
-        <div>
-          <div style="display:inline-flex; align-items:center; gap:0.75rem; background:rgba(79,70,229,0.08); border-radius:var(--radius-full); padding:0.5rem 1.25rem; margin-bottom:1.5rem;">
-            <div style="width:28px; height:28px; background:var(--grad-primary); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.8125rem; font-weight:700;">1</div>
-            <span style="font-weight:600; color:var(--primary); font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em;">Step One</span>
-          </div>
-          <h3 style="font-size:2rem; font-weight:800; color:var(--dark); margin-bottom:1rem;">Post your job or browse directly</h3>
-          <p style="color:var(--text-light); line-height:1.85; margin-bottom:1.5rem; font-size:1rem;">Describe exactly what you need in our simple job posting form. Takes less than 5 minutes. Or skip straight to browsing our curated directory of verified VAs.</p>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem;">
-            <li style="display:flex; align-items:center; gap:0.75rem; font-size:0.9375rem; color:var(--text);">
-              <span style="width:22px; height:22px; background:rgba(16,185,129,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--success); font-size:0.75rem; flex-shrink:0;"><i class="fas fa-check"></i></span>
-              Post a job in under 5 minutes, completely free
-            </li>
-            <li style="display:flex; align-items:center; gap:0.75rem; font-size:0.9375rem; color:var(--text);">
-              <span style="width:22px; height:22px; background:rgba(16,185,129,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--success); font-size:0.75rem; flex-shrink:0;"><i class="fas fa-check"></i></span>
-              Filter by skills, rate, availability, and experience
-            </li>
-            <li style="display:flex; align-items:center; gap:0.75rem; font-size:0.9375rem; color:var(--text);">
-              <span style="width:22px; height:22px; background:rgba(16,185,129,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--success); font-size:0.75rem; flex-shrink:0;"><i class="fas fa-check"></i></span>
-              Get matched with qualified VAs within hours
-            </li>
-          </ul>
-          <a href="post-job" class="btn btn-primary" style="margin-top:2rem;"><i class="fas fa-plus"></i> Post a Job Free</a>
-        </div>
-        <div style="background:var(--bg); border-radius:var(--radius-2xl); padding:2rem; border:1px solid var(--border);">
-          <div style="background:#fff; border-radius:var(--radius-xl); padding:1.5rem; box-shadow:var(--shadow-md); margin-bottom:1rem;">
-            <p style="font-size:0.8125rem; font-weight:600; color:var(--text-light); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">Active Job Posting</p>
-            <h4 style="font-size:1rem; font-weight:700; color:var(--dark); margin-bottom:0.5rem;">Executive Virtual Assistant</h4>
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-              <span class="badge badge-new">Live</span>
-              <span style="font-size:0.8rem; color:var(--text-light);"><i class="fas fa-clock"></i> Posted 2 hours ago</span>
-            </div>
-            <div style="background:rgba(79,70,229,0.06); border-radius:var(--radius-md); padding:0.875rem; font-size:0.875rem; color:var(--text-light);">
-              <strong style="color:var(--primary);">24 applicants</strong> have applied · <strong style="color:var(--primary);">3 shortlisted</strong>
-            </div>
-          </div>
-          <div style="display:flex; gap:0.75rem; align-items:center; background:#fff; border-radius:var(--radius-xl); padding:1rem 1.25rem; box-shadow:var(--shadow-sm); border:1px solid var(--border);">
-            <img src="https://i.pravatar.cc/150?img=47" style="width:40px; height:40px; border-radius:50%; object-fit:cover;" alt="" />
-            <div style="flex:1;">
-              <div style="font-size:0.875rem; font-weight:700; color:var(--dark);">New Application from Maria S.</div>
-              <div style="font-size:0.75rem; color:var(--text-light);">5.0 ★ · $8/hr · Available Now</div>
-            </div>
-            <button class="btn btn-primary btn-xs">View</button>
-          </div>
-        </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>Shortlist and interview — free.</h3>
+        <p>Open full profiles, portfolios, verified reviews, and skill scores. Message candidates directly before you commit.</p>
+        <ul>
+          <li>Reviews come only from verified work.</li>
+          <li>Unlimited messaging on every plan.</li>
+          <li>AI Match proposes a top five with reasons.</li>
+        </ul>
+        <div class="step-cta"><a href="find-vas" class="btn btn-outline-primary btn-sm">Browse VAs</a></div>
       </div>
 
-      <!-- Step 2 -->
-      <div class="two-col gap-xl on-scroll">
-        <div style="background:var(--bg); border-radius:var(--radius-2xl); padding:2rem; border:1px solid var(--border); order:-1;">
-          <p style="font-size:0.8125rem; font-weight:600; color:var(--text-light); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:1.25rem;">VA Profile Preview</p>
-          <div class="va-card" style="box-shadow:var(--shadow-md);">
-            <div class="va-card-head">
-              <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=47" alt="Maria" /><div class="va-status online"></div></div>
-              <div class="va-info">
-                <div class="va-name">Maria Santos <span class="verified"><i class="fas fa-check-circle"></i></span></div>
-                <div class="va-title">Executive Virtual Assistant</div>
-                <div class="va-rating"><span class="stars">★★★★★</span> <strong>5.0</strong> (84)</div>
-              </div>
-              <div class="va-rate">$8/hr</div>
-            </div>
-            <div class="va-skills"><span class="skill-tag">Admin</span><span class="skill-tag">Email</span><span class="skill-tag">CRM</span></div>
-            <div class="va-card-foot">
-              <div class="va-location"><i class="fas fa-map-marker-alt"></i> Cebu, PH</div>
-              <a href="va-profile" class="btn btn-primary btn-sm">Full Profile</a>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div style="display:inline-flex; align-items:center; gap:0.75rem; background:rgba(79,70,229,0.08); border-radius:var(--radius-full); padding:0.5rem 1.25rem; margin-bottom:1.5rem;">
-            <div style="width:28px; height:28px; background:var(--grad-primary); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.8125rem; font-weight:700;">2</div>
-            <span style="font-weight:600; color:var(--primary); font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em;">Step Two</span>
-          </div>
-          <h3 style="font-size:2rem; font-weight:800; color:var(--dark); margin-bottom:1rem;">Review profiles &amp; shortlist candidates</h3>
-          <p style="color:var(--text-light); line-height:1.85; margin-bottom:1.5rem; font-size:1rem;">Browse detailed profiles with work history, portfolio samples, verified reviews, and skill assessments. Message candidates directly before committing to anything.</p>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem;">
-            <li style="display:flex; align-items:center; gap:0.75rem; font-size:0.9375rem;">
-              <span style="width:22px; height:22px; background:rgba(16,185,129,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--success); font-size:0.75rem; flex-shrink:0;"><i class="fas fa-check"></i></span>
-              Read 100% genuine, verified client reviews
-            </li>
-            <li style="display:flex; align-items:center; gap:0.75rem; font-size:0.9375rem;">
-              <span style="width:22px; height:22px; background:rgba(16,185,129,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--success); font-size:0.75rem; flex-shrink:0;"><i class="fas fa-check"></i></span>
-              Message candidates for free, no commitment required
-            </li>
-            <li style="display:flex; align-items:center; gap:0.75rem; font-size:0.9375rem;">
-              <span style="width:22px; height:22px; background:rgba(16,185,129,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--success); font-size:0.75rem; flex-shrink:0;"><i class="fas fa-check"></i></span>
-              View portfolio and skill assessment scores
-            </li>
-          </ul>
-          <a href="find-vas" class="btn btn-outline-primary" style="margin-top:2rem;"><i class="fas fa-users"></i> Browse VAs</a>
-        </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>Run a paid trial on escrow.</h3>
+        <p>Set a fixed 1–3 day scope. The trial is funded upfront and held in escrow, so the VA is paid for their time and you only release when it's done.</p>
+        <ul>
+          <li>Fixed scope, fixed budget.</li>
+          <li>Approve and release in one click.</li>
+          <li>Walk away with no notice if it's not a fit.</li>
+        </ul>
       </div>
 
-      <!-- Step 3 -->
-      <div class="two-col gap-xl on-scroll">
-        <div>
-          <div style="display:inline-flex; align-items:center; gap:0.75rem; background:rgba(79,70,229,0.08); border-radius:var(--radius-full); padding:0.5rem 1.25rem; margin-bottom:1.5rem;">
-            <div style="width:28px; height:28px; background:var(--grad-primary); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.8125rem; font-weight:700;">3</div>
-            <span style="font-weight:600; color:var(--primary); font-size:0.875rem; text-transform:uppercase; letter-spacing:0.05em;">Step Three</span>
-          </div>
-          <h3 style="font-size:2rem; font-weight:800; color:var(--dark); margin-bottom:1rem;">Hire, collaborate &amp; grow together</h3>
-          <p style="color:var(--text-light); line-height:1.85; margin-bottom:1.5rem; font-size:1rem;">Send a contract, agree on terms, and start working. Our platform handles time tracking, secure payments, and dispute resolution so you can focus on growth.</p>
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem;">
-            <li style="display:flex; align-items:center; gap:0.75rem; font-size:0.9375rem;">
-              <span style="width:22px; height:22px; background:rgba(16,185,129,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--success); font-size:0.75rem; flex-shrink:0;"><i class="fas fa-check"></i></span>
-              Secure escrow payment — pay only when satisfied
-            </li>
-            <li style="display:flex; align-items:center; gap:0.75rem; font-size:0.9375rem;">
-              <span style="width:22px; height:22px; background:rgba(16,185,129,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--success); font-size:0.75rem; flex-shrink:0;"><i class="fas fa-check"></i></span>
-              Built-in time tracking and weekly reports
-            </li>
-            <li style="display:flex; align-items:center; gap:0.75rem; font-size:0.9375rem;">
-              <span style="width:22px; height:22px; background:rgba(16,185,129,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--success); font-size:0.75rem; flex-shrink:0;"><i class="fas fa-check"></i></span>
-              30-day satisfaction guarantee or your money back
-            </li>
-          </ul>
-          <a href="auth" class="btn btn-primary" style="margin-top:2rem;"><i class="fas fa-rocket"></i> Get Started Free</a>
-        </div>
-        <div style="background:var(--bg); border-radius:var(--radius-2xl); padding:2rem; border:1px solid var(--border);">
-          <p style="font-size:0.8125rem; font-weight:600; color:var(--text-light); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:1.25rem;">Payment Dashboard</p>
-          <div style="background:#fff; border-radius:var(--radius-xl); padding:1.5rem; box-shadow:var(--shadow-md); margin-bottom:1rem;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
-              <div><div style="font-size:0.875rem; font-weight:600; color:var(--dark);">Maria Santos</div><div style="font-size:0.75rem; color:var(--text-light);">Weekly Payment · Oct 2026</div></div>
-              <span class="badge badge-new">Processed</span>
-            </div>
-            <div style="font-size:2rem; font-weight:800; color:var(--dark); font-family:'Poppins',sans-serif; margin-bottom:0.25rem;">$320.00</div>
-            <div style="font-size:0.8125rem; color:var(--text-light);">40 hrs × $8/hr · Secured ✓</div>
-          </div>
-          <div class="form-row-2">
-            <div style="background:#fff; border-radius:var(--radius-lg); padding:1rem; border:1px solid var(--border); text-align:center;">
-              <div style="font-size:1.25rem; font-weight:800; color:var(--success); font-family:'Poppins',sans-serif;">100%</div>
-              <div style="font-size:0.75rem; color:var(--text-light);">On-Time Rate</div>
-            </div>
-            <div style="background:#fff; border-radius:var(--radius-lg); padding:1rem; border:1px solid var(--border); text-align:center;">
-              <div style="font-size:1.25rem; font-weight:800; color:var(--primary); font-family:'Poppins',sans-serif;">5.0★</div>
-              <div style="font-size:0.75rem; color:var(--text-light);">Satisfaction</div>
-            </div>
-          </div>
-        </div>
+      <div class="step">
+        <span class="n">04</span>
+        <h3>Hire, pay weekly, and scale.</h3>
+        <p>Sign a contract, turn on time tracking, and let weekly payroll run itself. If your VA leaves in the first 30 days, we rebuild your shortlist free.</p>
+        <ul>
+          <li>Secure weekly escrow payouts.</li>
+          <li>Built-in time tracking and EOD reports.</li>
+          <li>Replacement Guarantee on every client plan.</li>
+        </ul>
+        <div class="step-cta"><a href="auth" class="btn btn-accent btn-sm">Create a client account</a></div>
       </div>
     </div>
+  </div>
 
-    <!-- VA FLOW -->
-    <div id="va-flow" class="tab-panel">
-      <div class="section-header" style="margin-bottom:3rem;">
-        <span class="section-badge"><i class="fas fa-user-tie"></i> For Virtual Assistants</span>
-        <h2 class="section-title">Launch your remote career in 3 easy steps</h2>
-        <p class="section-sub">Join 12,000+ Filipino VAs earning great income from the comfort of their homes.</p>
+  <!-- VA FLOW -->
+  <div id="va-flow" class="tab-panel">
+    <div class="section-head" style="margin-bottom:2.5rem;">
+      <div>
+        <span class="eyebrow">For virtual assistants</span>
+        <h2>Build, apply, deliver, and get paid every week.</h2>
+      </div>
+      <p>Joining Jobseekers.ph is free. Upgrade when the extra reach pays for itself.</p>
+    </div>
+
+    <div class="steps on-scroll">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>Build a profile that clients can trust.</h3>
+        <p>Add portfolio samples, past clients, certifications, and the tools you work with. Verify your ID for the trust badge.</p>
+        <ul>
+          <li>Free to create — forever.</li>
+          <li>ID verification unlocks the trust badge.</li>
+          <li>Setup Check adds speed and backup-power proof.</li>
+        </ul>
       </div>
 
-      <div class="how-steps" style="gap:3rem;">
-        <div class="how-step on-scroll" style="background:#fff; border-radius:var(--radius-xl); border:1px solid var(--border); padding:2.5rem;">
-          <div class="how-step-icon"><i class="fas fa-id-card"></i><span class="how-step-num">1</span></div>
-          <h3>Build Your Profile</h3>
-          <p>Create a professional profile showcasing your skills, portfolio, certifications, and work history. Our profile builder guides you through every step.</p>
-          <ul style="list-style:none; margin-top:1.25rem; display:flex; flex-direction:column; gap:0.5rem; text-align:left;">
-            <li style="font-size:0.875rem; color:var(--text-light);"><i class="fas fa-check-circle" style="color:var(--success); margin-right:0.5rem;"></i>100% free to create</li>
-            <li style="font-size:0.875rem; color:var(--text-light);"><i class="fas fa-check-circle" style="color:var(--success); margin-right:0.5rem;"></i>Add portfolio & samples</li>
-            <li style="font-size:0.875rem; color:var(--text-light);"><i class="fas fa-check-circle" style="color:var(--success); margin-right:0.5rem;"></i>Get ID-verified for trust badge</li>
-          </ul>
-        </div>
-
-        <div class="how-step on-scroll" style="background:#fff; border-radius:var(--radius-xl); border:1px solid var(--border); padding:2.5rem; transition-delay:0.15s;">
-          <div class="how-step-icon"><i class="fas fa-paper-plane"></i><span class="how-step-num">2</span></div>
-          <h3>Apply to Jobs</h3>
-          <p>Browse hundreds of remote job listings and send personalized proposals. Our matching algorithm also surfaces you to relevant clients automatically.</p>
-          <ul style="list-style:none; margin-top:1.25rem; display:flex; flex-direction:column; gap:0.5rem; text-align:left;">
-            <li style="font-size:0.875rem; color:var(--text-light);"><i class="fas fa-check-circle" style="color:var(--success); margin-right:0.5rem;"></i>Daily new job postings</li>
-            <li style="font-size:0.875rem; color:var(--text-light);"><i class="fas fa-check-circle" style="color:var(--success); margin-right:0.5rem;"></i>Proposal templates included</li>
-            <li style="font-size:0.875rem; color:var(--text-light);"><i class="fas fa-check-circle" style="color:var(--success); margin-right:0.5rem;"></i>Get matched automatically</li>
-          </ul>
-        </div>
-
-        <div class="how-step on-scroll" style="background:#fff; border-radius:var(--radius-xl); border:1px solid var(--border); padding:2.5rem; transition-delay:0.3s;">
-          <div class="how-step-icon"><i class="fas fa-coins"></i><span class="how-step-num">3</span></div>
-          <h3>Work &amp; Get Paid</h3>
-          <p>Work on your own schedule, track time with our built-in tools, and receive secure weekly payments. Build your reputation and command higher rates over time.</p>
-          <ul style="list-style:none; margin-top:1.25rem; display:flex; flex-direction:column; gap:0.5rem; text-align:left;">
-            <li style="font-size:0.875rem; color:var(--text-light);"><i class="fas fa-check-circle" style="color:var(--success); margin-right:0.5rem;"></i>Secure weekly payments</li>
-            <li style="font-size:0.875rem; color:var(--text-light);"><i class="fas fa-check-circle" style="color:var(--success); margin-right:0.5rem;"></i>Build long-term client relationships</li>
-            <li style="font-size:0.875rem; color:var(--text-light);"><i class="fas fa-check-circle" style="color:var(--success); margin-right:0.5rem;"></i>Earn more as you grow</li>
-          </ul>
-        </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>Apply to roles that actually fit.</h3>
+        <p>Browse the daily job board and send a short, personalised proposal. AI Match also surfaces your profile to relevant clients automatically.</p>
+        <ul>
+          <li>New roles posted every day.</li>
+          <li>Proposal templates built in.</li>
+          <li>Up to 5 applications free, unlimited on Pro.</li>
+        </ul>
       </div>
 
-      <div style="text-align:center; margin-top:3rem;">
-        <a href="auth" class="btn btn-primary btn-lg"><i class="fas fa-user-plus"></i> Create Free VA Profile</a>
-        <p style="color:var(--text-light); font-size:0.875rem; margin-top:1rem;">Join 12,000+ VAs already on the platform</p>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>Deliver a paid trial.</h3>
+        <p>Short, scoped trials paid through escrow. You get paid for your time whether or not the client continues — no free samples.</p>
+        <ul>
+          <li>Fixed scope, fixed fee, funded upfront.</li>
+          <li>Hours protected by escrow.</li>
+          <li>A clean exit if the fit isn't there.</li>
+        </ul>
       </div>
+
+      <div class="step">
+        <span class="n">04</span>
+        <h3>Get paid weekly and grow your rate.</h3>
+        <p>Track hours, send EOD reports, and receive weekly payouts. Repeat clients, verified reviews, and skill badges compound into higher rates.</p>
+        <ul>
+          <li>Weekly payout via GCash, bank, or PayPal.</li>
+          <li>10% service fee on Basic, 5% on Pro, 3% on Premium.</li>
+          <li>Free BIR-ready earnings summary.</li>
+        </ul>
+        <div class="step-cta"><a href="auth" class="btn btn-accent btn-sm">Create a VA profile</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING TEASER -->
+<section class="band-white">
+  <div class="teaser on-scroll">
+    <div>
+      <span class="eyebrow">What it costs</span>
+      <h2>Free to start. Fair fees when the work ships.</h2>
+      <p>Posting, browsing, and basic profiles are free on both sides. We only take a small cut of completed work — and it drops as you grow.</p>
+      <p><a href="pricing" class="btn btn-outline-primary btn-sm">See full pricing</a></p>
+    </div>
+    <div class="nums-mini">
+      <div><b>10%</b><span>Platform fee — Basic</span></div>
+      <div><b>5%</b><span>Platform fee — Pro</span></div>
+      <div><b>3%</b><span>Platform fee — Premium</span></div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="section" style="background:var(--bg);">
-  <div class="container" style="max-width:800px;">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-question-circle"></i> FAQ</span>
-      <h2 class="section-title">Frequently Asked Questions</h2>
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Common questions</span>
+      <h2>Answered before you ask.</h2>
     </div>
-
-    <div style="display:flex; flex-direction:column; gap:1rem;">
-      <!-- FAQ items -->
-      <div style="background:#fff; border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'; this.querySelector('i').classList.toggle('fa-chevron-up'); this.querySelector('i').classList.toggle('fa-chevron-down');" style="width:100%; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9375rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          Is it really free to post a job?
-          <i class="fas fa-chevron-down" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.25rem; color:var(--text-light); font-size:0.9375rem; line-height:1.75; border-top:1px solid var(--border);">
-          Yes! Posting a job on Jobseekers.ph is 100% free. You only pay a small platform fee (10%) when a VA starts working with you. There are no upfront costs, no monthly subscriptions required to post basic jobs.
-        </div>
-      </div>
-
-      <div style="background:#fff; border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'; this.querySelector('i').classList.toggle('fa-chevron-up'); this.querySelector('i').classList.toggle('fa-chevron-down');" style="width:100%; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9375rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          How are VAs verified on the platform?
-          <i class="fas fa-chevron-down" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.25rem; color:var(--text-light); font-size:0.9375rem; line-height:1.75; border-top:1px solid var(--border);">
-          All VAs go through a multi-step verification process including ID verification (government-issued ID), English proficiency assessment, and skill-based tests. Premium VAs also complete a background check. Verified profiles display a blue shield badge.
-        </div>
-      </div>
-
-      <div style="background:#fff; border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'; this.querySelector('i').classList.toggle('fa-chevron-up'); this.querySelector('i').classList.toggle('fa-chevron-down');" style="width:100%; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9375rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          What if I'm not satisfied with my VA?
-          <i class="fas fa-chevron-down" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.25rem; color:var(--text-light); font-size:0.9375rem; line-height:1.75; border-top:1px solid var(--border);">
-          We offer a 30-day satisfaction guarantee. If you're not happy with your VA within the first 30 days, we'll help you find a replacement at no extra cost, or issue a full refund. Your payment is always held in escrow until you approve the work.
-        </div>
-      </div>
-
-      <div style="background:#fff; border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'; this.querySelector('i').classList.toggle('fa-chevron-up'); this.querySelector('i').classList.toggle('fa-chevron-down');" style="width:100%; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9375rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          How do payments work?
-          <i class="fas fa-chevron-down" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.25rem; color:var(--text-light); font-size:0.9375rem; line-height:1.75; border-top:1px solid var(--border);">
-          Payments are processed weekly via our secure escrow system. As a client, you fund your account weekly in advance. The VA tracks hours worked, you review and approve, and funds are released. VAs are paid via PayPal, bank transfer, or GCash.
-        </div>
-      </div>
-
-      <div style="background:#fff; border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'; this.querySelector('i').classList.toggle('fa-chevron-up'); this.querySelector('i').classList.toggle('fa-chevron-down');" style="width:100%; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9375rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          I'm a VA — is the platform free for me?
-          <i class="fas fa-chevron-down" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.25rem; color:var(--text-light); font-size:0.9375rem; line-height:1.75; border-top:1px solid var(--border);">
-          Yes! Creating a VA profile and applying to jobs is free on our Basic plan. We take a 10% service fee from your earnings. If you upgrade to our Pro plan ($9.99/month), you get priority listing, unlimited proposals, and our service fee drops to 5%.
-        </div>
-      </div>
-    </div>
-
-    <div style="text-align:center; margin-top:2.5rem;">
-      <p style="color:var(--text-light); margin-bottom:1rem;">Still have questions?</p>
-      <a href="contact" class="btn btn-outline-primary"><i class="fas fa-envelope"></i> Contact Support</a>
-    </div>
+    <p>The things people check before they post a job or create a profile.</p>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Is posting a job really free?</summary>
+      <p>Yes. Posting is free with no monthly subscription required. We take a 10% platform fee from the VA's earnings once work starts — no upfront cost to you, no hidden listing fee.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How are VAs verified?</summary>
+      <p>Every VA passes ID verification against a government-issued ID, an English proficiency check, and a skill-based assessment for their category. Premium VAs also complete a background check. Verified profiles show a trust badge.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What if the VA doesn't work out?</summary>
+      <p>Escrow means you only release funds when you approve the work. In the first 30 days of a hire, our Replacement Guarantee rebuilds your shortlist within 48 hours — same role, same budget, no new posting fee.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do payments work?</summary>
+      <p>Clients fund weekly escrow in advance. The VA tracks hours, you review and approve, and funds release automatically. Payouts reach VAs by PayPal, bank transfer, or GCash.</p>
+    </details>
+    <details class="faq-item">
+      <summary>I'm a VA — is it free for me?</summary>
+      <p>Creating a profile and applying to up to 5 jobs a month is free on Basic (10% service fee). Pro drops the fee to 5% and unlocks unlimited applications and priority search placement.</p>
+    </details>
+  </div>
+  <div class="faq-foot">
+    <p>Still have a question? We usually reply within a business hour.</p>
+    <a href="contact" class="btn btn-outline-primary">Contact support</a>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-section">
-  <div class="hero-grid" style="position:absolute;inset:0;opacity:0.5;"></div>
-  <div class="cta-content" style="position:relative; z-index:1;">
-    <span class="section-badge" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#C7D2FE;"><i class="fas fa-rocket"></i> Ready?</span>
-    <h2 class="cta-title">Start your journey today</h2>
-    <p class="cta-sub">Whether you're looking to hire or looking to work, your next chapter begins here.</p>
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Start free. Scale when it's working.</h2>
+      <p class="cta-sub">Hire a verified VA this week, or build the profile that lands your next long-term client.</p>
+    </div>
     <div class="cta-ctas">
-      <a href="find-vas" class="btn btn-white btn-lg"><i class="fas fa-users"></i> Hire a VA</a>
-      <a href="auth" class="btn btn-outline-white btn-lg"><i class="fas fa-briefcase"></i> Find Work</a>
+      <a href="find-vas" class="btn btn-white btn-lg">Hire a VA</a>
+      <a href="auth" class="btn btn-outline-white btn-lg">Find work</a>
     </div>
   </div>
 </section>
@@ -362,17 +504,51 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index" class="navbar-logo"><div class="logo-icon"><i class="fas fa-briefcase"></i></div>Jobseekers<span class="dot">.ph</span></a>
-      <p class="footer-desc">Philippines' leading platform connecting world-class virtual assistants with global businesses.</p>
-      <div class="footer-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div>
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
     </div>
-    <div class="footer-col"><h4>For Clients</h4><ul class="footer-links"><li><a href="find-vas">Find VAs</a></li><li><a href="post-job">Post a Job</a></li><li><a href="ai-match">AI Match</a></li><li><a href="work-tools">Work Tools</a></li><li><a href="dashboard-client">Client Dashboard</a></li><li><a href="pricing">Pricing</a></li></ul></div>
-    <div class="footer-col"><h4>For VAs</h4><ul class="footer-links"><li><a href="browse-jobs">Browse Jobs</a></li><li><a href="auth">Create Profile</a></li><li><a href="academy">VA Academy</a></li><li><a href="community">Community</a></li><li><a href="compliance">Contracts &amp; Taxes</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about">About</a></li><li><a href="contact">Contact</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Jobseekers.ph · Made with ❤️ in the Philippines</p>
-    <div class="footer-bottom-links"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
   </div>
 </footer>
 

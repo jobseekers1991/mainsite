@@ -4,245 +4,609 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VA Academy — Jobseekers.ph</title>
+  <meta name="description" content="Free, timed assessments that earn verified badges on your VA profile. Taught by top-earning Filipino VAs, scored on the Jobseekers.ph platform." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
   <style>
-    /* ── Course cards (new) ── */
-    .ac-card { display:flex; flex-direction:column; border:1px solid var(--border); border-radius:var(--radius-lg); background:#fff; overflow:hidden; transition:transform 0.18s ease, box-shadow 0.18s ease; }
-    .ac-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
-    .ac-card-cover { height:120px; display:flex; align-items:center; justify-content:center; color:#fff; position:relative; font-size:2.5rem; }
-    .ac-card-cover .ac-badge { position:absolute; top:0.75rem; left:0.75rem; background:rgba(255,255,255,0.18); color:#fff; font-size:0.7rem; font-weight:700; padding:0.2rem 0.55rem; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; border:1px solid rgba(255,255,255,0.3); }
-    .ac-card-cover .ac-passed { position:absolute; top:0.75rem; right:0.75rem; background:#16A34A; color:#fff; font-size:0.72rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:999px; display:inline-flex; align-items:center; gap:0.25rem; }
-    .ac-card-body { padding:1.1rem 1.1rem 1.25rem; display:flex; flex-direction:column; gap:0.55rem; flex:1; }
-    .ac-card-body h3 { font-size:1.05rem; font-weight:800; color:var(--dark); margin:0; font-family:'Poppins', sans-serif; }
-    .ac-card-body p { font-size:0.825rem; color:var(--text-light); margin:0; line-height:1.55; }
-    .ac-card-meta { display:flex; flex-wrap:wrap; gap:0.5rem 0.875rem; font-size:0.72rem; color:var(--text-light); margin-top:0.1rem; }
-    .ac-card-meta i { color:var(--primary); margin-right:0.25rem; }
-    .ac-card-cta { display:flex; gap:0.5rem; margin-top:auto; padding-top:0.5rem; }
-    .ac-card-cta .btn { flex:1; justify-content:center; }
+    /* ---------- Academy hero ---------- */
+    .academy-hero {
+      padding: 6rem 2rem 3rem;
+      background: var(--paper);
+    }
+    .academy-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .academy-hero .crumb a { color: var(--muted); }
+    .academy-hero .crumb a:hover { color: var(--ink); }
+    .academy-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 22ch;
+    }
+    .academy-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .academy-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 56ch;
+      margin: 0 0 2rem;
+    }
+    .academy-hero .hero-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
-    /* ── Test modal ── */
-    .test-modal { position:fixed; inset:0; background:#F8FAFC; z-index:9000; display:none; overflow-y:auto; }
-    .test-modal.open { display:block; }
-    .test-modal-inner { max-width:900px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; padding:1.5rem 1rem 3rem; }
-    .test-stage { flex:1; display:flex; flex-direction:column; }
-    .test-stage[hidden] { display:none !important; }
-    .test-stage-card { background:#fff; border-radius:var(--radius-lg); box-shadow:0 1px 3px rgba(15,23,42,0.08); padding:2rem; }
+    /* ---------- Numbers strip ---------- */
+    .nums {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 720px) { .nums { grid-template-columns: repeat(2, 1fr); } }
+    .num { padding: 2rem 1.5rem; border-right: 1px solid var(--line); text-align: left; }
+    .num:last-child { border-right: none; }
+    @media (max-width: 720px) {
+      .num:nth-child(2n) { border-right: none; }
+      .num:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    .num b {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .num span { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.6rem; letter-spacing: 0.02em; }
 
-    /* Intro */
-    .test-intro-cover { width:72px; height:72px; border-radius:var(--radius-lg); display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.75rem; margin:0 auto 1rem; }
-    .test-intro-title { text-align:center; font-family:'Poppins',sans-serif; font-size:1.625rem; font-weight:800; color:var(--dark); margin:0 0 0.5rem; }
-    .test-intro-sub { text-align:center; color:var(--text-light); font-size:0.9rem; margin:0 0 1.75rem; max-width:560px; margin-left:auto; margin-right:auto; }
-    .test-intro-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.75rem; margin-bottom:1.75rem; }
-    .test-intro-grid > div { background:var(--bg); border-radius:var(--radius-md); padding:0.85rem 0.75rem; text-align:center; }
-    .test-intro-grid strong { display:block; font-size:1.25rem; font-weight:800; color:var(--dark); font-family:'Poppins',sans-serif; }
-    .test-intro-grid span { font-size:0.72rem; color:var(--text-light); text-transform:uppercase; letter-spacing:0.05em; }
-    .test-intro-rules { list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-direction:column; gap:0.625rem; font-size:0.85rem; color:var(--text); }
-    .test-intro-rules li { display:flex; align-items:flex-start; gap:0.625rem; }
-    .test-intro-rules i { color:var(--primary); width:16px; margin-top:0.2rem; flex-shrink:0; }
-    .test-intro-actions { display:flex; gap:0.75rem; justify-content:flex-end; flex-wrap:wrap; }
-    @media (max-width: 640px) {
-      .test-intro-grid { grid-template-columns:repeat(2, 1fr); }
+    /* ---------- Course index (serif list) ---------- */
+    .course-index {
+      max-width: 1200px;
+      margin: 0 auto;
+      list-style: none;
+      padding: 0;
+    }
+    .course-index li {
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr) auto;
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .course-index li:last-child { border-bottom: 1px solid var(--line); }
+    @media (max-width: 720px) {
+      .course-index li { grid-template-columns: 2.5rem 1fr; gap: 1rem; }
+      .course-index li .count { grid-column: 1 / -1; padding-left: 3.5rem; }
+    }
+    .course-index .n { font-family: 'Fraunces', serif; color: var(--muted); font-size: 1.1rem; }
+    .course-index .name {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .course-index .name small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 0.4rem;
+      letter-spacing: 0;
+      line-height: 1.5;
+      max-width: 60ch;
+    }
+    .course-index .count {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
     }
 
-    /* Topbar */
-    .test-topbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.875rem 1.1rem; background:#fff; border-radius:var(--radius-lg); margin-bottom:0.5rem; box-shadow:0 1px 3px rgba(15,23,42,0.06); }
-    .test-topbar-left { display:flex; flex-direction:column; gap:0.1rem; min-width:0; }
-    .test-topbar-course { font-weight:700; color:var(--dark); font-size:0.9rem; }
-    .test-topbar-pos { font-size:0.75rem; color:var(--text-light); }
-    .test-topbar-timer { font-family:'Poppins', sans-serif; font-size:1.25rem; font-weight:800; color:var(--dark); background:var(--bg); padding:0.4rem 0.9rem; border-radius:var(--radius-md); min-width:96px; text-align:center; }
-    .test-topbar-timer.warning { color:#D97706; background:rgba(245,158,11,0.08); }
-    .test-topbar-timer.critical { color:#DC2626; background:rgba(239,68,68,0.08); }
-    .test-topbar-exit { background:transparent; border:none; color:var(--text-light); font-size:1.1rem; padding:0.3rem 0.5rem; cursor:pointer; border-radius:var(--radius-md); }
-    .test-topbar-exit:hover { background:var(--bg); color:var(--dark); }
-    .test-progress-bar { height:4px; background:var(--border); border-radius:999px; overflow:hidden; margin-bottom:1rem; }
-    .test-progress-fill { height:100%; background:var(--primary); border-radius:999px; transition:width 0.2s ease; }
+    /* ---------- Course cards (editorial) ---------- */
+    .courses-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) { .courses-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .courses-grid { grid-template-columns: 1fr; } }
+    .ac-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .ac-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .ac-card-cover { display: none; }
+    .ac-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .ac-card-head .ac-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .ac-card .ac-passed {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      color: var(--accent);
+      border: 1px solid rgba(31,111,78,0.35);
+      background: rgba(31,111,78,0.08);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .ac-card-body { display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+    .ac-card-body h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .ac-card-body p { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.6; }
+    .ac-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.78rem;
+      color: var(--ink-2);
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .ac-card-meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .ac-card-meta i { color: var(--accent); }
+    .ac-card-cta { margin-top: 0.75rem; display: flex; }
+    .ac-card-cta .btn { flex: 1; justify-content: center; }
 
-    /* Navigator strip */
-    .test-navigator { display:flex; flex-wrap:wrap; gap:0.375rem; margin-bottom:1rem; padding:0.75rem; background:#fff; border-radius:var(--radius-lg); box-shadow:0 1px 3px rgba(15,23,42,0.06); }
-    .test-nav-btn { width:34px; height:34px; border-radius:var(--radius-md); border:1.5px solid var(--border); background:#fff; font-weight:700; font-size:0.78rem; cursor:pointer; color:var(--text-light); transition:all 0.15s ease; position:relative; }
-    .test-nav-btn:hover { border-color:var(--primary); color:var(--primary); }
-    .test-nav-btn.answered { background:rgba(79,70,229,0.08); color:var(--primary); border-color:rgba(79,70,229,0.4); }
-    .test-nav-btn.flagged { border-color:#F59E0B; color:#B45309; }
-    .test-nav-btn.flagged.answered { background:rgba(245,158,11,0.1); }
-    .test-nav-btn.current { background:var(--primary); color:#fff; border-color:var(--primary); box-shadow:0 0 0 3px rgba(79,70,229,0.15); }
-    .test-nav-btn.flagged::after { content:''; position:absolute; top:2px; right:2px; width:6px; height:6px; background:#F59E0B; border-radius:50%; }
-    .test-nav-btn.current.flagged::after { background:#fff; }
+    /* ---------- "What you get" ---------- */
+    .get-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    @media (max-width: 900px) { .get-grid { grid-template-columns: 1fr; } }
+    .get-item { background: #fff; padding: 2rem 1.75rem; }
+    .get-item .n { font-family: 'Fraunces', serif; color: var(--accent); font-size: 1.1rem; display: block; margin-bottom: 0.9rem; }
+    .get-item h3 { font-size: 1.15rem; font-weight: 500; margin: 0 0 0.6rem; }
+    .get-item p { color: var(--muted); font-size: 0.93rem; line-height: 1.65; margin: 0; }
 
-    /* Question card */
-    .test-card { background:#fff; border-radius:var(--radius-lg); padding:1.75rem; box-shadow:0 1px 3px rgba(15,23,42,0.06); }
-    .test-card-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
-    .test-qnum { font-size:0.75rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.08em; background:rgba(79,70,229,0.08); padding:0.25rem 0.625rem; border-radius:999px; }
-    .test-flag-btn { background:transparent; border:1.5px solid var(--border); color:var(--text-light); font-size:0.78rem; font-weight:600; padding:0.4rem 0.75rem; border-radius:var(--radius-md); cursor:pointer; display:inline-flex; align-items:center; gap:0.375rem; transition:all 0.15s ease; }
-    .test-flag-btn:hover { border-color:#F59E0B; color:#B45309; }
-    .test-flag-btn[aria-pressed="true"] { background:rgba(245,158,11,0.1); border-color:#F59E0B; color:#B45309; }
-    .test-qtext { font-size:1.05rem; color:var(--dark); line-height:1.6; margin:0 0 1.25rem; font-weight:500; }
-    .test-options { display:flex; flex-direction:column; gap:0.625rem; }
+    /* ---------- Pullquote ---------- */
+    .pullquote {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .pullquote blockquote {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 1.5rem;
+    }
+    .pullquote blockquote::before { content: "\201C"; color: var(--accent); margin-right: 0.1em; }
+    .pullquote .attr {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .pullquote .attr img {
+      width: 48px; height: 48px; border-radius: 50%;
+      object-fit: cover; border: 1px solid var(--line);
+    }
+    .pullquote .attr strong { font-family: 'Inter', sans-serif; font-weight: 600; color: var(--ink); display: block; font-size: 0.95rem; }
+    .pullquote .attr span { font-size: 0.82rem; color: var(--muted); }
+
+    /* ---------- Rising Talent grid (editorial va-card) ---------- */
+    .va-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) { .va-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .va-grid { grid-template-columns: 1fr; } }
+    .va-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.18s ease;
+    }
+    .va-card:hover { border-color: var(--line-strong); }
+    .va-card .va-card-head { display: flex; gap: 0.85rem; align-items: center; margin-bottom: 1rem; }
+    .va-card .va-avatar { position: relative; width: 52px; height: 52px; }
+    .va-card .va-avatar img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+    .va-card .va-status { position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); border: 2px solid var(--card); }
+    .va-card .va-status.online { background: var(--accent); }
+    .va-card .va-status.away { background: var(--gold); }
+    .va-card .va-name { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 500; color: var(--ink); margin-bottom: 0.1rem; }
+    .va-card .va-title { font-size: 0.82rem; color: var(--muted); }
+    .va-card .va-rating { font-size: 0.78rem; color: var(--ink-2); margin-top: 0.15rem; }
+    .va-card .va-rating .stars { color: var(--gold); letter-spacing: 1px; }
+    .va-card .va-rating strong { color: var(--ink); font-weight: 600; }
+    .va-card .va-badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+    .va-card .feat-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      background: var(--paper);
+      letter-spacing: 0.02em;
+    }
+    .va-card .feat-badge.cert { color: var(--accent); border-color: rgba(31,111,78,0.3); background: rgba(31,111,78,0.06); }
+    .va-card .va-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      gap: 0.75rem;
+    }
+    .va-card .va-rate {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ---------- Test modal (functional engine, restyled to paper) ---------- */
+    .test-modal { position: fixed; inset: 0; background: var(--paper); z-index: 9000; display: none; overflow-y: auto; }
+    .test-modal.open { display: block; }
+    .test-modal-inner { max-width: 900px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding: 2rem 1.5rem 3rem; }
+    .test-stage { flex: 1; display: flex; flex-direction: column; }
+    .test-stage[hidden] { display: none !important; }
+    .test-stage-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 2.5rem; }
+    .test-intro-cover {
+      width: 72px; height: 72px; border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.75rem; margin: 0 auto 1.25rem;
+    }
+    .test-intro-title {
+      text-align: center;
+      font-family: 'Fraunces', serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 0.6rem;
+      letter-spacing: -0.015em;
+    }
+    .test-intro-sub { text-align: center; color: var(--muted); font-size: 0.95rem; max-width: 560px; margin: 0 auto 2rem; line-height: 1.6; }
+    .test-intro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 2rem; }
+    .test-intro-grid > div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 0.75rem; text-align: center; }
+    .test-intro-grid strong { display: block; font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 500; color: var(--ink); }
+    .test-intro-grid span { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .test-intro-rules { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.9rem; color: var(--ink-2); }
+    .test-intro-rules li { display: flex; align-items: flex-start; gap: 0.7rem; }
+    .test-intro-rules i { color: var(--accent); width: 16px; margin-top: 0.25rem; flex-shrink: 0; }
+    .test-intro-actions { display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap; }
+    @media (max-width: 640px) { .test-intro-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .test-topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 0.75rem; }
+    .test-topbar-left { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+    .test-topbar-course { font-family: 'Fraunces', serif; font-weight: 500; color: var(--ink); font-size: 1rem; }
+    .test-topbar-pos { font-size: 0.78rem; color: var(--muted); }
+    .test-topbar-timer {
+      font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 500;
+      color: var(--ink); background: var(--paper); padding: 0.4rem 0.95rem;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      min-width: 96px; text-align: center;
+    }
+    .test-topbar-timer.warning { color: var(--gold); border-color: rgba(180,138,60,0.4); }
+    .test-topbar-timer.critical { color: #b22222; border-color: rgba(178,34,34,0.4); }
+    .test-topbar-exit { background: transparent; border: none; color: var(--muted); font-size: 1.1rem; padding: 0.3rem 0.5rem; cursor: pointer; border-radius: var(--radius); }
+    .test-topbar-exit:hover { background: var(--paper); color: var(--ink); }
+    .test-progress-bar { height: 3px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
+    .test-progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.2s ease; }
+
+    .test-navigator { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; padding: 0.85rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+    .test-nav-btn {
+      width: 34px; height: 34px; border-radius: var(--radius);
+      border: 1px solid var(--line-strong); background: #fff;
+      font-weight: 600; font-size: 0.78rem; cursor: pointer;
+      color: var(--muted); transition: all 0.15s ease; position: relative;
+      font-family: 'Inter', sans-serif;
+    }
+    .test-nav-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .test-nav-btn.answered { background: rgba(31,111,78,0.08); color: var(--accent); border-color: rgba(31,111,78,0.4); }
+    .test-nav-btn.flagged { border-color: var(--gold); color: #8a6a2d; }
+    .test-nav-btn.flagged.answered { background: rgba(180,138,60,0.1); }
+    .test-nav-btn.current { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .test-nav-btn.flagged::after { content: ''; position: absolute; top: 2px; right: 2px; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+    .test-nav-btn.current.flagged::after { background: #fff; }
+
+    .test-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; }
+    .test-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .test-qnum {
+      font-size: 0.7rem; font-weight: 600; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.14em;
+      background: rgba(31,111,78,0.08); padding: 0.3rem 0.7rem; border-radius: 999px;
+    }
+    .test-flag-btn {
+      background: transparent; border: 1px solid var(--line-strong); color: var(--muted);
+      font-size: 0.8rem; font-weight: 600; padding: 0.4rem 0.8rem;
+      border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.15s ease;
+    }
+    .test-flag-btn:hover { border-color: var(--gold); color: #8a6a2d; }
+    .test-flag-btn[aria-pressed="true"] { background: rgba(180,138,60,0.12); border-color: var(--gold); color: #8a6a2d; }
+    .test-qtext { font-family: 'Fraunces', serif; font-size: 1.2rem; color: var(--ink); line-height: 1.5; margin: 0 0 1.5rem; font-weight: 500; letter-spacing: -0.01em; }
+    .test-options { display: flex; flex-direction: column; gap: 0.6rem; }
     .test-option {
-      display:flex; align-items:center; gap:0.75rem; padding:0.875rem 1rem;
-      border:1.5px solid var(--border); border-radius:var(--radius-md);
-      cursor:pointer; background:#fff; transition:all 0.15s ease; font-size:0.9rem; color:var(--text);
+      display: flex; align-items: center; gap: 0.85rem; padding: 0.95rem 1.1rem;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      cursor: pointer; background: #fff;
+      transition: all 0.15s ease;
+      font-size: 0.94rem; color: var(--ink-2); font-family: 'Inter', sans-serif;
     }
-    .test-option:hover { border-color:var(--primary); background:rgba(79,70,229,0.03); }
-    .test-option.selected { border-color:var(--primary); background:rgba(79,70,229,0.08); color:var(--dark); font-weight:600; }
+    .test-option:hover { border-color: var(--line-strong); background: var(--paper); }
+    .test-option.selected { border-color: var(--ink); background: var(--paper); color: var(--ink); font-weight: 500; }
     .test-option .test-option-mark {
-      width:22px; height:22px; border-radius:50%; border:2px solid var(--border);
-      display:flex; align-items:center; justify-content:center; flex-shrink:0;
-      font-size:0.7rem; font-weight:800; color:var(--text-light); background:#fff;
+      width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line-strong);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 0.72rem; font-weight: 600; color: var(--muted); background: #fff;
+      font-family: 'Inter', sans-serif;
     }
-    .test-option.selected .test-option-mark { border-color:var(--primary); background:var(--primary); color:#fff; }
-    .test-option input[type="radio"] { display:none; }
-    .test-footer { display:flex; align-items:center; gap:0.75rem; justify-content:space-between; margin-top:1rem; padding:0.875rem; background:#fff; border-radius:var(--radius-lg); box-shadow:0 1px 3px rgba(15,23,42,0.06); }
-    .test-footer-hint { font-size:0.78rem; color:var(--text-light); text-align:center; flex:1; }
+    .test-option.selected .test-option-mark { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .test-option input[type="radio"] { display: none; }
+    .test-footer { display: flex; align-items: center; gap: 0.75rem; justify-content: space-between; margin-top: 1rem; padding: 0.95rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+    .test-footer-hint { font-size: 0.8rem; color: var(--muted); text-align: center; flex: 1; }
 
     /* Results */
-    .test-result-seal { width:88px; height:88px; border-radius:50%; margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; font-size:2.25rem; color:#fff; background:var(--grad-primary); box-shadow:0 10px 30px rgba(79,70,229,0.35); }
-    .test-result-seal.fail { background:linear-gradient(135deg,#F59E0B,#DC2626); box-shadow:0 10px 30px rgba(239,68,68,0.25); }
-    .test-result-title { text-align:center; font-family:'Poppins',sans-serif; font-size:1.75rem; font-weight:800; color:var(--dark); margin:0 0 0.375rem; }
-    .test-result-sub { text-align:center; color:var(--text-light); font-size:0.9rem; margin:0 0 1.5rem; }
-    .test-result-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.75rem; margin-bottom:1.5rem; }
-    .test-result-grid > div { background:var(--bg); border-radius:var(--radius-md); padding:0.85rem 0.75rem; text-align:center; }
-    .test-result-grid strong { display:block; font-size:1.25rem; font-weight:800; color:var(--dark); font-family:'Poppins',sans-serif; }
-    .test-result-grid span { font-size:0.72rem; color:var(--text-light); text-transform:uppercase; letter-spacing:0.05em; }
-    .test-review { margin-top:1.5rem; }
-    .test-review summary { cursor:pointer; font-weight:700; color:var(--dark); padding:0.625rem 0.875rem; background:var(--bg); border-radius:var(--radius-md); list-style:none; display:flex; align-items:center; gap:0.5rem; }
-    .test-review summary::-webkit-details-marker { display:none; }
-    .test-review summary i { color:var(--primary); }
-    .test-review-item { padding:0.875rem 0; border-bottom:1px solid var(--border); }
-    .test-review-item:last-child { border-bottom:none; }
-    .test-review-item .r-q { font-weight:600; color:var(--dark); margin-bottom:0.375rem; font-size:0.9rem; }
-    .test-review-item .r-ans { font-size:0.825rem; margin:0.2rem 0; }
-    .test-review-item .r-ans.correct { color:#15803D; }
-    .test-review-item .r-ans.wrong { color:#B91C1C; }
-    .test-review-item .r-explain { font-size:0.78rem; color:var(--text-light); margin-top:0.375rem; padding:0.5rem 0.75rem; background:var(--bg); border-radius:var(--radius-md); }
-    @media (max-width: 640px) {
-      .test-result-grid { grid-template-columns:repeat(2, 1fr); }
+    .test-result-seal {
+      width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 1.25rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.25rem; color: #fff; background: var(--accent);
+    }
+    .test-result-seal.fail { background: var(--gold); }
+    .test-result-title { text-align: center; font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 500; color: var(--ink); margin: 0 0 0.5rem; letter-spacing: -0.015em; }
+    .test-result-sub { text-align: center; color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; line-height: 1.6; }
+    .test-result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.75rem; }
+    .test-result-grid > div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 0.75rem; text-align: center; }
+    .test-result-grid strong { display: block; font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 500; color: var(--ink); }
+    .test-result-grid span { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .test-review { margin-top: 1.5rem; }
+    .test-review summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 0.75rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); list-style: none; display: flex; align-items: center; gap: 0.5rem; font-family: 'Inter', sans-serif; font-size: 0.9rem; }
+    .test-review summary::-webkit-details-marker { display: none; }
+    .test-review summary i { color: var(--accent); }
+    .test-review-item { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .test-review-item:last-child { border-bottom: none; }
+    .test-review-item .r-q { font-family: 'Fraunces', serif; font-weight: 500; color: var(--ink); margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .test-review-item .r-ans { font-size: 0.85rem; margin: 0.25rem 0; }
+    .test-review-item .r-ans.correct { color: var(--accent); }
+    .test-review-item .r-ans.wrong { color: #b22222; }
+    .test-review-item .r-explain { font-size: 0.82rem; color: var(--ink-2); margin-top: 0.4rem; padding: 0.6rem 0.85rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); line-height: 1.55; }
+    @media (max-width: 640px) { .test-result-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .cert-preview {
+      margin: 1.5rem 0;
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: #fff;
+      text-align: center;
+    }
+    .cert-preview .seal {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin: 0 auto 1rem;
     }
 
     @media print {
-      body > *:not(.test-modal) { display:none !important; }
-      .test-modal { position:static; background:#fff; }
-      .test-modal-inner { max-width:none; padding:0; }
-      .test-stage-card { box-shadow:none; padding:0; }
+      body > *:not(.test-modal) { display: none !important; }
+      .test-modal { position: static; background: #fff; }
+      .test-modal-inner { max-width: none; padding: 0; }
+      .test-stage-card { border: none; padding: 0; }
       .test-result-seal, .test-result-title, .test-result-sub, .test-result-grid,
-      .test-review, .test-intro-actions, .no-print { display:none !important; }
-      #testCert { display:block !important; border:none; box-shadow:none; }
+      .test-review, .test-intro-actions, .no-print { display: none !important; }
+      #testCert { display: block !important; border: none; }
     }
   </style>
+</head>
 <body>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index" class="navbar-logo">
-      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="logo-icon"></div>
       Jobseekers<span class="dot">.ph</span>
     </a>
     <ul class="navbar-nav">
-      <li><a href="index">Home</a></li>
-      <li><a href="find-vas">Find VAs</a></li>
-      <li><a href="browse-jobs">Browse Jobs</a></li>
-      <li><a href="ai-match"><i class="fas fa-magic" style="color:var(--secondary);font-size:0.8em;"></i> AI Match</a></li>
-      <li><a href="how-it-works">How It Works</a></li>
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
       <li><a href="pricing">Pricing</a></li>
       <li class="nav-dropdown">
-        <button type="button">More <i class="fas fa-chevron-down"></i></button>
+        <button type="button">More</button>
         <div class="nav-dropdown-menu">
-          <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
+          <a href="academy" class="active"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
           <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
           <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
           <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
-          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; Brownout-ready badge</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
           <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
       </li>
     </ul>
     <div class="navbar-actions">
-      <a href="auth" class="btn btn-outline-primary btn-sm">Login</a>
-      <a href="post-job" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Post a Job</a>
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
     </div>
-    <button class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index">Home</a><a href="find-vas">Find VAs</a><a href="browse-jobs">Browse Jobs</a>
-  <a href="how-it-works">How It Works</a><a href="pricing">Pricing</a><a href="about">About</a><a href="contact">Contact</a>
-  <div class="mobile-menu-label">Tools &amp; Resources</div>
-  <a href="ai-match">AI Match</a><a href="academy">VA Academy</a><a href="community">Community</a>
-  <a href="work-tools">Work Tools</a><a href="compliance">Contracts &amp; Taxes</a><a href="setup-check">Setup Check</a>
-  <div class="mobile-actions"><a href="auth" class="btn btn-outline-primary">Login</a><a href="post-job" class="btn btn-primary">Post a Job</a></div>
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
+  </div>
 </div>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-content">
-    <div class="breadcrumb"><a href="index">Home</a><i class="fas fa-chevron-right"></i><span>VA Academy</span></div>
-    <h1 data-tl="Libreng training. Totoong certificate. <span class='gradient-text'>Unang client mo.</span>">Free training. Real certificates. <span class="gradient-text">Your first client.</span></h1>
-    <p data-tl="Pumasa sa assessment, makakuha ng badge sa profile mo, at mapasama sa Rising Talent — kahit wala ka pang reviews.">Pass an assessment, earn a badge on your profile, and get featured in Rising Talent, even before your first review.</p>
-    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2rem;">
-      <a href="#courses" class="btn btn-white btn-lg"><i class="fas fa-play-circle"></i> Browse Courses</a>
-      <a href="#rising" class="btn btn-outline-white btn-lg"><i class="fas fa-seedling"></i> Hire Rising Talent</a>
+<!-- PAGE HEADER -->
+<section class="academy-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; VA Academy</div>
+    <h1>Free training. Real certificates. <span class="accent">Your first client.</span></h1>
+    <p class="lead">Pass a timed assessment, earn a verified badge on your profile, and join Rising Talent — the shortlist clients browse when they want vetted newcomers.</p>
+    <div class="hero-ctas">
+      <a href="#courses" class="btn btn-primary btn-lg">Browse assessments</a>
+      <a href="#rising" class="btn btn-outline-primary btn-lg">Hire Rising Talent</a>
     </div>
   </div>
 </section>
 
-<!-- STATS STRIP -->
-<div style="background:#fff; border-bottom:1px solid var(--border); padding:1.25rem 1.5rem;">
-  <div class="container" style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; text-align:center;">
-    <div><strong style="color:var(--dark); font-size:1.375rem; font-family:'Poppins',sans-serif;">12</strong><div style="font-size:0.8rem; color:var(--text-light);">Free Courses</div></div>
-    <div><strong style="color:var(--dark); font-size:1.375rem; font-family:'Poppins',sans-serif;">₱0</strong><div style="font-size:0.8rem; color:var(--text-light);">Cost, Forever</div></div>
-    <div><strong style="color:var(--dark); font-size:1.375rem; font-family:'Poppins',sans-serif;">3,200+</strong><div style="font-size:0.8rem; color:var(--text-light);">Certified VAs</div></div>
-    <div><strong style="color:var(--dark); font-size:1.375rem; font-family:'Poppins',sans-serif;">2.4×</strong><div style="font-size:0.8rem; color:var(--text-light);">More Interviews with a Badge</div></div>
-  </div>
-</div>
-
-<!-- HOW CERTIFICATES WORK -->
-<section class="section" style="background:var(--bg); padding-bottom:3rem;">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-route"></i> Your path</span>
-      <h2 class="section-title" data-tl="Mula baguhan hanggang hired">From newbie to hired</h2>
-    </div>
-    <div class="grid-4">
-      <div class="value-card on-scroll">
-        <div class="value-icon" style="background:rgba(79,70,229,0.1);color:var(--primary)"><i class="fas fa-book-open"></i></div>
-        <h3>1. Learn</h3>
-        <p>Short video lessons taught by top-earning Filipino VAs. Watch on mobile data, offline downloads included.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.1s">
-        <div class="value-icon" style="background:rgba(245,158,11,0.1);color:var(--accent)"><i class="fas fa-clipboard-check"></i></div>
-        <h3>2. Pass the assessment</h3>
-        <p>A timed, practical test with real client scenarios. Pass with 80% or more. You can retake it after 7 days.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.2s">
-        <div class="value-icon" style="background:rgba(16,185,129,0.1);color:var(--success)"><i class="fas fa-certificate"></i></div>
-        <h3>3. Earn the badge</h3>
-        <p>Your certificate appears on your profile and in search filters. Clients can verify it with one click.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.3s">
-        <div class="value-icon" style="background:rgba(236,72,153,0.1);color:#EC4899"><i class="fas fa-seedling"></i></div>
-        <h3>4. Get featured</h3>
-        <p>New VAs with 2+ certificates join <strong>Rising Talent</strong>, a section clients browse when they want vetted newcomers.</p>
-      </div>
-    </div>
+<!-- NUMBERS -->
+<section class="band-white" style="padding-top:3rem; padding-bottom:3rem;">
+  <div class="nums">
+    <div class="num"><b>12</b><span>Free assessments</span></div>
+    <div class="num"><b>₱0</b><span>Cost, forever</span></div>
+    <div class="num"><b>3,200+</b><span>Certified VAs</span></div>
+    <div class="num"><b>2.4&times;</b><span>More interviews with a badge</span></div>
   </div>
 </section>
 
-<!-- COURSES -->
-<section class="section" id="courses" style="background:#fff;">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-graduation-cap"></i> Skill assessments</span>
-      <h2 class="section-title" data-tl="Pumili ng pagsusulit">Pick an assessment</h2>
-      <p class="section-sub">Each test is timed, randomized, and scored. Pass with 80% to earn the badge on your public profile.</p>
+<!-- CATEGORY INDEX -->
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Course categories</span>
+      <h2>Six tracks, built around real client briefs.</h2>
     </div>
-
-    <div class="grid-3" id="courseGrid"></div>
+    <p>Every assessment is taught and reviewed by top-earning Filipino VAs. Pass with 80% or higher to earn the badge. You can retake after seven days.</p>
   </div>
+  <ol class="course-index">
+    <li>
+      <span class="n">01</span>
+      <div class="name">Foundations &amp; professional habits
+        <small>Time zones, client communication, security, and the basics every VA needs before their first client.</small>
+      </div>
+      <div class="count">2 assessments</div>
+    </li>
+    <li>
+      <span class="n">02</span>
+      <div class="name">Executive &amp; admin support
+        <small>Inbox zero, calendar triage, travel booking, and managing a founder's priorities across time zones.</small>
+      </div>
+      <div class="count">2 assessments</div>
+    </li>
+    <li>
+      <span class="n">03</span>
+      <div class="name">Ecommerce &amp; customer support
+        <small>Shopify ops, Gorgias tickets, Zendesk macros, and the shift patterns US and AU clients ask for.</small>
+      </div>
+      <div class="count">3 assessments</div>
+    </li>
+    <li>
+      <span class="n">04</span>
+      <div class="name">Bookkeeping &amp; back office
+        <small>QuickBooks Online, bank reconciliation, month-end close, and the reports US small businesses actually want.</small>
+      </div>
+      <div class="count">2 assessments</div>
+    </li>
+    <li>
+      <span class="n">05</span>
+      <div class="name">Social media &amp; content
+        <small>Content calendars, Canva brand kits, short-form video, and monthly reports clients don't ignore.</small>
+      </div>
+      <div class="count">2 assessments</div>
+    </li>
+    <li>
+      <span class="n">06</span>
+      <div class="name">Medical, legal &amp; specialised VA
+        <small>HIPAA basics, intake flows, and the compliance habits clients in regulated niches expect from day one.</small>
+      </div>
+      <div class="count">1 assessment</div>
+    </li>
+  </ol>
+</section>
+
+<!-- COURSES / FEATURED CARDS -->
+<section class="band-white" id="courses">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Skill assessments</span>
+      <h2>Pick an assessment.</h2>
+    </div>
+    <p>Each test is timed, randomised, and scored. Pass with 80% to earn the badge on your public profile and unlock Rising Talent.</p>
+  </div>
+  <div class="courses-grid" id="courseGrid"></div>
 </section>
 
 <!-- TEST ENGINE (fullscreen modal) -->
@@ -261,7 +625,7 @@
           <div><strong id="testIntroDiff">—</strong><span>Difficulty</span></div>
         </div>
         <ul class="test-intro-rules">
-          <li><i class="fas fa-random"></i> Questions are randomized from a larger bank each attempt.</li>
+          <li><i class="fas fa-random"></i> Questions are randomised from a larger bank each attempt.</li>
           <li><i class="fas fa-clock"></i> The timer auto-submits your answers when it reaches zero.</li>
           <li><i class="fas fa-flag"></i> You can flag questions for review and jump between them.</li>
           <li><i class="fas fa-shield-alt"></i> Passing grants a verified certificate on your public profile.</li>
@@ -322,10 +686,10 @@
 
         <div class="cert-preview print-area" id="testCert" hidden>
           <div class="seal"><i class="fas fa-award"></i></div>
-          <p style="font-size:0.8rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-light);">Certificate of Completion</p>
-          <h3 style="font-size:1.75rem; color:var(--dark); margin:0.5rem 0;" id="testCertName">Your Name</h3>
-          <p style="color:var(--text-light);">has passed the <strong style="color:var(--primary);" id="testCertCourse">Course</strong> assessment with <span id="testCertScore"></span></p>
-          <p style="font-size:0.8rem; color:var(--text-light); margin-top:1rem;">Jobseekers.ph VA Academy · <span id="testCertDate"></span></p>
+          <p style="font-size:0.75rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem;">Certificate of Completion</p>
+          <h3 style="font-family:'Fraunces',serif; font-size:1.75rem; color:var(--ink); margin:0.25rem 0 0.75rem; font-weight:500;" id="testCertName">Your Name</h3>
+          <p style="color:var(--ink-2); margin:0;">has passed the <strong style="color:var(--accent);" id="testCertCourse">Course</strong> assessment with <span id="testCertScore"></span></p>
+          <p style="font-size:0.78rem; color:var(--muted); margin-top:1.25rem;">Jobseekers.ph VA Academy · <span id="testCertDate"></span></p>
         </div>
 
         <details class="test-review" id="testReview">
@@ -333,7 +697,7 @@
           <div id="testReviewBody"></div>
         </details>
 
-        <div class="test-intro-actions no-print" id="testResultActions">
+        <div class="test-intro-actions no-print" id="testResultActions" style="margin-top: 1.5rem;">
           <button type="button" class="btn btn-ghost" data-test-close>Close</button>
           <button type="button" class="btn btn-outline-primary" id="testRetakeBtn"><i class="fas fa-redo"></i> Retake</button>
           <button type="button" class="btn btn-outline-primary" id="testPrintBtn"><i class="fas fa-print"></i> Print certificate</button>
@@ -344,50 +708,149 @@
   </div>
 </div>
 
+<!-- WHAT YOU GET -->
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">What you get</span>
+      <h2>Three things no bootcamp will sell you.</h2>
+    </div>
+    <p>We're not a diploma mill. Everything below exists because we've watched new VAs land their first client in two weeks when they have it.</p>
+  </div>
+  <div class="get-grid">
+    <div class="get-item">
+      <span class="n">01</span>
+      <h3>A verified badge on your profile</h3>
+      <p>Clients see the badge in search filters and on your profile card. They can click to verify the result and the date you passed.</p>
+    </div>
+    <div class="get-item">
+      <span class="n">02</span>
+      <h3>Live office hours, every week</h3>
+      <p>Thursday nights, Manila time. One of our head VAs answers questions on rate negotiation, client comms, and when to walk away.</p>
+    </div>
+    <div class="get-item">
+      <span class="n">03</span>
+      <h3>A real community, not a Facebook group</h3>
+      <p>Pass any assessment and you're in the private chat with 3,200+ working VAs. Real jobs get referred here before they hit the feed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PULLQUOTE -->
+<section class="band-white">
+  <div class="pullquote">
+    <blockquote>I came from BPO, zero portfolio, zero reviews. Took VA Foundations and Shopify Store Ops, got both badges, and landed a paid trial two weeks later. That trial became my full-time client.</blockquote>
+    <div class="attr">
+      <img src="https://i.pravatar.cc/150?img=68" alt="Mark Tolentino" />
+      <div>
+        <strong>Mark Tolentino</strong>
+        <span>Shopify Assistant · Pampanga</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- RISING TALENT -->
-<section class="section" id="rising" style="background:#fff;">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge" style="background:rgba(236,72,153,0.08); color:#BE185D; border-color:rgba(236,72,153,0.2);"><i class="fas fa-seedling"></i> Rising Talent</span>
-      <h2 class="section-title">New to the platform. Already proven.</h2>
-      <p class="section-sub">These VAs don't have many reviews yet, but they've passed our assessments, verified their setup, and are ready at entry-level rates. Great for a first hire or a paid trial.</p>
+<section id="rising">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Rising Talent</span>
+      <h2>New to the platform. Already proven.</h2>
     </div>
-    <div class="grid-4">
-      <div class="va-card">
-        <div class="va-card-head">
-          <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=44" alt="Kim Navarro" /><div class="va-status online"></div></div>
-          <div class="va-info"><div class="va-name">Kim Navarro</div><div class="va-title">Admin &amp; Data Entry</div><div class="va-rating"><span class="stars">★★★★★</span> <strong>4.9</strong> (6)</div></div>
+    <p>These VAs don't have many reviews yet, but they've passed our assessments, verified their setup, and are ready at entry-level rates. Good for a first hire or a paid trial.</p>
+  </div>
+  <div class="va-grid">
+    <div class="va-card">
+      <div class="va-card-head">
+        <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=44" alt="Kim Navarro" /><div class="va-status online"></div></div>
+        <div>
+          <div class="va-name">Kim Navarro</div>
+          <div class="va-title">Admin &amp; Data Entry</div>
+          <div class="va-rating"><span class="stars">★★★★★</span> <strong>4.9</strong> (6)</div>
         </div>
-        <div class="va-badges"><span class="feat-badge cert"><i class="fas fa-certificate"></i> VA Foundations</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> Google Workspace</span><span class="feat-badge brownout">⚡ Brownout-ready</span></div>
-        <div class="va-card-foot"><div class="va-rate">$5/hr</div><a href="va-profile" class="btn btn-primary btn-sm">View Profile</a></div>
       </div>
-      <div class="va-card">
-        <div class="va-card-head">
-          <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=38" alt="Bea Ocampo" /><div class="va-status online"></div></div>
-          <div class="va-info"><div class="va-name">Bea Ocampo</div><div class="va-title">Medical VA</div><div class="va-rating"><span class="stars">★★★★★</span> <strong>5.0</strong> (18)</div></div>
-        </div>
-        <div class="va-badges"><span class="feat-badge cert"><i class="fas fa-certificate"></i> HIPAA Basics</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> VA Foundations</span><span class="feat-badge brownout">⚡ Brownout-ready</span></div>
-        <div class="va-card-foot"><div class="va-rate">$9/hr</div><a href="va-profile" class="btn btn-primary btn-sm">View Profile</a></div>
+      <div class="va-badges">
+        <span class="feat-badge cert">VA Foundations</span>
+        <span class="feat-badge cert">Google Workspace</span>
+        <span class="feat-badge">Brownout-ready</span>
       </div>
-      <div class="va-card">
-        <div class="va-card-head">
-          <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=68" alt="Mark Tolentino" /><div class="va-status away"></div></div>
-          <div class="va-info"><div class="va-name">Mark Tolentino</div><div class="va-title">Shopify Assistant</div><div class="va-rating"><span class="stars">★★★★★</span> <strong>5.0</strong> (3)</div></div>
-        </div>
-        <div class="va-badges"><span class="feat-badge cert"><i class="fas fa-certificate"></i> Shopify Store Ops</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> VA Foundations</span></div>
-        <div class="va-card-foot"><div class="va-rate">$6/hr</div><a href="va-profile" class="btn btn-primary btn-sm">View Profile</a></div>
-      </div>
-      <div class="va-card">
-        <div class="va-card-head">
-          <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=29" alt="Lyka Ramos" /><div class="va-status online"></div></div>
-          <div class="va-info"><div class="va-name">Lyka Ramos</div><div class="va-title">Social Media Assistant</div><div class="va-rating"><span style="font-size:0.75rem; color:var(--text-light);">New: no reviews yet</span></div></div>
-        </div>
-        <div class="va-badges"><span class="feat-badge cert"><i class="fas fa-certificate"></i> Social Media Manager</span><span class="feat-badge cert"><i class="fas fa-certificate"></i> VA Foundations</span><span class="feat-badge brownout">⚡ Brownout-ready</span></div>
-        <div class="va-card-foot"><div class="va-rate">$5/hr</div><a href="va-profile" class="btn btn-primary btn-sm">View Profile</a></div>
+      <div class="va-card-foot">
+        <div class="va-rate">$5<span style="font-family:'Inter',sans-serif; font-size:0.78rem; color:var(--muted); font-weight:500;">/hr</span></div>
+        <a href="va-profile" class="btn btn-outline-primary btn-sm">View profile</a>
       </div>
     </div>
-    <div style="text-align:center; margin-top:2rem;">
-      <a href="find-vas?rising=1" class="btn btn-outline-primary"><i class="fas fa-seedling"></i> See all Rising Talent</a>
+    <div class="va-card">
+      <div class="va-card-head">
+        <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=38" alt="Bea Ocampo" /><div class="va-status online"></div></div>
+        <div>
+          <div class="va-name">Bea Ocampo</div>
+          <div class="va-title">Medical VA</div>
+          <div class="va-rating"><span class="stars">★★★★★</span> <strong>5.0</strong> (18)</div>
+        </div>
+      </div>
+      <div class="va-badges">
+        <span class="feat-badge cert">HIPAA Basics</span>
+        <span class="feat-badge cert">VA Foundations</span>
+        <span class="feat-badge">Brownout-ready</span>
+      </div>
+      <div class="va-card-foot">
+        <div class="va-rate">$9<span style="font-family:'Inter',sans-serif; font-size:0.78rem; color:var(--muted); font-weight:500;">/hr</span></div>
+        <a href="va-profile" class="btn btn-outline-primary btn-sm">View profile</a>
+      </div>
+    </div>
+    <div class="va-card">
+      <div class="va-card-head">
+        <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=68" alt="Mark Tolentino" /><div class="va-status away"></div></div>
+        <div>
+          <div class="va-name">Mark Tolentino</div>
+          <div class="va-title">Shopify Assistant</div>
+          <div class="va-rating"><span class="stars">★★★★★</span> <strong>5.0</strong> (3)</div>
+        </div>
+      </div>
+      <div class="va-badges">
+        <span class="feat-badge cert">Shopify Store Ops</span>
+        <span class="feat-badge cert">VA Foundations</span>
+      </div>
+      <div class="va-card-foot">
+        <div class="va-rate">$6<span style="font-family:'Inter',sans-serif; font-size:0.78rem; color:var(--muted); font-weight:500;">/hr</span></div>
+        <a href="va-profile" class="btn btn-outline-primary btn-sm">View profile</a>
+      </div>
+    </div>
+    <div class="va-card">
+      <div class="va-card-head">
+        <div class="va-avatar"><img src="https://i.pravatar.cc/150?img=29" alt="Lyka Ramos" /><div class="va-status online"></div></div>
+        <div>
+          <div class="va-name">Lyka Ramos</div>
+          <div class="va-title">Social Media Assistant</div>
+          <div class="va-rating"><span style="font-size:0.75rem; color:var(--muted);">New · no reviews yet</span></div>
+        </div>
+      </div>
+      <div class="va-badges">
+        <span class="feat-badge cert">Social Media Manager</span>
+        <span class="feat-badge cert">VA Foundations</span>
+        <span class="feat-badge">Brownout-ready</span>
+      </div>
+      <div class="va-card-foot">
+        <div class="va-rate">$5<span style="font-family:'Inter',sans-serif; font-size:0.78rem; color:var(--muted); font-weight:500;">/hr</span></div>
+        <a href="va-profile" class="btn btn-outline-primary btn-sm">View profile</a>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; max-width:1200px; margin:2.5rem auto 0;">
+    <a href="find-vas?rising=1" class="btn btn-outline-primary">See all Rising Talent</a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Free to take. Yours to keep.</h2>
+      <p class="cta-sub">Pick an assessment, pass with 80%, and the badge is on your profile the same day. No cost, no catch.</p>
+    </div>
+    <div class="cta-ctas">
+      <a href="#courses" class="btn btn-white btn-lg">Browse assessments</a>
+      <a href="auth" class="btn btn-outline-white btn-lg">Create profile</a>
     </div>
   </div>
 </section>
@@ -396,20 +859,51 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index" class="navbar-logo"><div class="logo-icon"><i class="fas fa-briefcase"></i></div>Jobseekers<span class="dot">.ph</span></a>
-      <p class="footer-desc">Philippines' leading platform connecting world-class virtual assistants with global businesses.</p>
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
       <div class="footer-social">
-        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
-    <div class="footer-col"><h4>For Clients</h4><ul class="footer-links"><li><a href="find-vas">Find VAs</a></li><li><a href="post-job">Post a Job</a></li><li><a href="ai-match">AI Match</a></li><li><a href="work-tools">Work Tools</a></li><li><a href="dashboard-client">Client Dashboard</a></li><li><a href="pricing">Pricing</a></li></ul></div>
-    <div class="footer-col"><h4>For VAs</h4><ul class="footer-links"><li><a href="browse-jobs">Browse Jobs</a></li><li><a href="auth">Create Profile</a></li><li><a href="academy">VA Academy</a></li><li><a href="community">Community</a></li><li><a href="compliance">Contracts &amp; Taxes</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about">About</a></li><li><a href="contact">Contact</a></li></ul></div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Jobseekers.ph · Made with ❤️ in the Philippines</p>
-    <div class="footer-bottom-links"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
   </div>
 </footer>
 
@@ -426,7 +920,7 @@
       title: 'VA Foundations',
       subtitle: 'Time zones, client communication, security, and professional habits every VA needs.',
       icon: 'fas fa-rocket',
-      cover: 'var(--grad-primary)',
+      cover: '#1f6f4e',
       badge: 'Start here',
       difficulty: 'Beginner',
       lessons: 8, hours: 2.5,
@@ -436,7 +930,7 @@
       title: 'Executive Assistant Pro',
       subtitle: 'Inbox zero, calendar triage, travel booking, and managing a CEO\'s priorities across time zones.',
       icon: 'fas fa-user-tie',
-      cover: 'linear-gradient(135deg,#0F172A,#312E81)',
+      cover: '#0f1210',
       difficulty: 'Intermediate',
       lessons: 12, hours: 4,
       testQuestions: 10, timeMinutes: 18, passPercent: 80,
@@ -445,7 +939,7 @@
       title: 'Shopify Store Ops',
       subtitle: 'Product listings, inventory, order processing, returns, and Gorgias support for ecommerce brands.',
       icon: 'fab fa-shopify',
-      cover: 'linear-gradient(135deg,#059669,#10B981)',
+      cover: '#0f3a2a',
       difficulty: 'Beginner',
       lessons: 10, hours: 3.5,
       testQuestions: 10, timeMinutes: 15, passPercent: 80,
@@ -454,7 +948,7 @@
       title: 'QuickBooks Bookkeeping',
       subtitle: 'Bank reconciliation, AP/AR, month-end close, and the reports US small businesses actually ask for.',
       icon: 'fas fa-calculator',
-      cover: 'linear-gradient(135deg,#0EA5E9,#2563EB)',
+      cover: '#2a2a2a',
       difficulty: 'Intermediate',
       lessons: 14, hours: 6,
       testQuestions: 10, timeMinutes: 20, passPercent: 80,
@@ -463,7 +957,7 @@
       title: 'Social Media Manager',
       subtitle: 'Content calendars, Canva design systems, short-form video, and monthly reports clients love.',
       icon: 'fas fa-hashtag',
-      cover: 'linear-gradient(135deg,#EC4899,#F59E0B)',
+      cover: '#b48a3c',
       difficulty: 'Beginner',
       lessons: 11, hours: 4,
       testQuestions: 10, timeMinutes: 15, passPercent: 80,
@@ -472,7 +966,7 @@
       title: 'Customer Support Excellence',
       subtitle: 'Ticket etiquette, de-escalation, macros, and CSAT habits for Zendesk, Freshdesk, and live chat.',
       icon: 'fas fa-headset',
-      cover: 'linear-gradient(135deg,#7C3AED,#A855F7)',
+      cover: '#111111',
       difficulty: 'Beginner',
       lessons: 9, hours: 3,
       testQuestions: 10, timeMinutes: 15, passPercent: 80,
@@ -647,14 +1141,14 @@
   // Course card rendering + passed-state loader
   // ------------------------------------------------------------
   function courseCardHTML(key, c, passed) {
-    const badges = [];
-    if (c.badge) badges.push(`<span class="ac-badge">${c.badge}</span>`);
-    if (passed) badges.push(`<span class="ac-passed"><i class="fas fa-check-circle"></i> Passed</span>`);
+    const passedBadge = passed
+      ? `<span class="ac-passed"><i class="fas fa-check-circle"></i> Passed</span>`
+      : (c.badge ? `<span class="ac-eyebrow">${c.badge}</span>` : `<span class="ac-eyebrow">${c.difficulty}</span>`);
     return `
       <div class="ac-card" data-course="${key}">
-        <div class="ac-card-cover" style="background:${c.cover};">
-          <i class="${c.icon}"></i>
-          ${badges.join('')}
+        <div class="ac-card-head">
+          <span class="ac-eyebrow">${c.difficulty}</span>
+          ${passed ? `<span class="ac-passed"><i class="fas fa-check-circle"></i> Passed</span>` : (c.badge ? `<span class="ac-eyebrow" style="color:var(--accent);">${c.badge}</span>` : '')}
         </div>
         <div class="ac-card-body">
           <h3>${c.title}</h3>
@@ -664,11 +1158,11 @@
             <span><i class="fas fa-clock"></i>${c.timeMinutes} min</span>
             <span><i class="fas fa-signal"></i>${c.difficulty}</span>
           </div>
-          <div class="ac-card-cta">
-            <button class="btn ${passed ? 'btn-outline-primary' : 'btn-primary'} btn-sm" data-start-test="${key}">
-              <i class="fas fa-${passed ? 'redo' : 'play'}"></i> ${passed ? 'Retake test' : 'Start test'}
-            </button>
-          </div>
+        </div>
+        <div class="ac-card-cta">
+          <button class="btn ${passed ? 'btn-outline-primary' : 'btn-primary'} btn-sm" data-start-test="${key}">
+            <i class="fas fa-${passed ? 'redo' : 'play'}"></i> ${passed ? 'Retake test' : 'Start test'}
+          </button>
         </div>
       </div>`;
   }
@@ -729,7 +1223,6 @@
     const bank = BANKS[courseKey] || [];
     if (!course || !bank.length) return;
 
-    // Build intro
     document.getElementById('testIntroCover').style.background = course.cover;
     document.getElementById('testIntroCover').innerHTML = `<i class="${course.icon}"></i>`;
     document.getElementById('testIntroTitle').textContent = course.title;
@@ -739,7 +1232,6 @@
     document.getElementById('testIntroPass').textContent = course.passPercent + '%';
     document.getElementById('testIntroDiff').textContent = course.difficulty;
 
-    // Pre-stage test state
     const sampled = shuffle(bank).slice(0, Math.min(course.testQuestions, bank.length));
     TEST = {
       courseKey, course,
@@ -780,7 +1272,6 @@
   document.querySelectorAll('[data-test-close]').forEach(btn => {
     btn.addEventListener('click', () => {
       if (!TEST) { closeTest(); return; }
-      // If in active test, confirm
       const stage = Array.from(testModal.querySelectorAll('.test-stage')).find(el => !el.hidden);
       if (stage && stage.getAttribute('data-stage') === 'active') {
         if (!confirm('Exit the test? Your progress will be lost.')) return;
@@ -845,7 +1336,7 @@
     const optsEl = document.getElementById('testOptions');
     optsEl.innerHTML = q.options.map((opt, idx) => {
       const selected = TEST.answers[TEST.current] === idx;
-      const label = String.fromCharCode(65 + idx); // A, B, C, D
+      const label = String.fromCharCode(65 + idx);
       return `
         <label class="test-option ${selected ? 'selected' : ''}" data-opt="${idx}">
           <span class="test-option-mark">${label}</span>
@@ -930,7 +1421,6 @@
     document.getElementById('testResultTime').textContent      = fmtClock(timeTaken);
     document.getElementById('testResultThreshold').textContent = TEST.course.passPercent + '%';
 
-    // Certificate card (shown only on pass)
     const certEl = document.getElementById('testCert');
     const retakeBtn = document.getElementById('testRetakeBtn');
     const printBtn  = document.getElementById('testPrintBtn');
@@ -942,14 +1432,12 @@
       document.getElementById('testCertDate').textContent   =
         new Date().toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' });
 
-      // Fetch signed-in user's name for the certificate; fall back silently
       fetch('/api/me').then(r => r.status === 200 ? r.json() : null).then(data => {
         const u = data && data.user;
         document.getElementById('testCertName').textContent =
           u ? `${u.firstName || ''} ${u.lastName || ''}`.trim() || 'Your Name' : 'Your Name';
       }).catch(() => {});
 
-      // Issue the certificate on the account; API is idempotent per course
       fetch('/api/academy/complete', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -968,7 +1456,6 @@
       profileLink.style.display = 'none';
     }
 
-    // Per-question review
     const reviewBody = document.getElementById('testReviewBody');
     reviewBody.innerHTML = TEST.questions.map((q, i) => {
       const a = TEST.answers[i];
@@ -983,12 +1470,11 @@
             Your answer: ${escapeHtml(userAns)}
           </div>
           ${!wasRight ? `<div class="r-ans correct"><i class="fas fa-check-circle"></i> Correct answer: ${escapeHtml(correctAns)}</div>` : ''}
-          ${q.explain ? `<div class="r-explain"><i class="fas fa-lightbulb" style="color:#D97706;"></i> ${escapeHtml(q.explain)}</div>` : ''}
+          ${q.explain ? `<div class="r-explain"><i class="fas fa-lightbulb" style="color:var(--gold);"></i> ${escapeHtml(q.explain)}</div>` : ''}
         </div>`;
     }).join('');
 
     showStage('results');
-    // Re-render the behind-modal course grid so the Passed badge appears
     if (passed) renderCourses();
   }
 

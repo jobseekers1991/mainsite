@@ -4,11 +4,361 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Community — Jobseekers.ph</title>
+  <meta name="description" content="A forum for working Filipino virtual assistants. Honest salary benchmarks, scam alerts, night-shift crew, and first-client advice — English, Tagalog or Taglish." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    /* ---------- Community hero ---------- */
+    .community-hero {
+      padding: 6rem 2rem 3rem;
+      background: var(--paper);
+    }
+    .community-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .community-hero .crumb a { color: var(--muted); }
+    .community-hero .crumb a:hover { color: var(--ink); }
+    .community-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 22ch;
+    }
+    .community-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .community-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 56ch;
+      margin: 0 0 2rem;
+    }
+    .community-hero .hero-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* ---------- Stats strip ---------- */
+    .nums {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 720px) { .nums { grid-template-columns: repeat(2, 1fr); } }
+    .num { padding: 2rem 1.5rem; border-right: 1px solid var(--line); text-align: left; }
+    .num:last-child { border-right: none; }
+    @media (max-width: 720px) {
+      .num:nth-child(2n) { border-right: none; }
+      .num:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    .num b {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .num span { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.6rem; letter-spacing: 0.02em; }
+
+    /* ---------- Forum layout ---------- */
+    .forum-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .forum-layout { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .forum-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .forum-card + .forum-card { margin-top: 1rem; }
+    .sidebar-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .cat-filter {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      background: transparent;
+      border: none;
+      padding: 0.55rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .cat-filter:hover { background: var(--paper); color: var(--ink); }
+    .cat-filter.active { background: var(--paper); color: var(--ink); font-weight: 600; }
+    #forumCats { display: flex; flex-direction: column; gap: 0.1rem; }
+
+    .live-rooms h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin: 0 0 0.6rem;
+      color: var(--ink);
+    }
+    .live-rooms p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .live-rooms .room {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.82rem; color: var(--ink-2);
+      padding: 0.3rem 0;
+    }
+    .live-rooms .online-dot {
+      display: inline-block;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .forum-main-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .forum-main-head h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .form-control {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.75rem 0.95rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .form-control:focus { outline: none; border-color: var(--ink); background: #fff; }
+    .form-textarea { min-height: 90px; resize: vertical; line-height: 1.55; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 500px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+    /* Thread list */
+    #threadList { padding: 0; overflow: hidden; }
+    #threadList > p { padding: 2rem 1.5rem; margin: 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    .forum-thread {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) auto;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--line);
+      color: inherit;
+      text-decoration: none;
+      transition: background 0.15s ease;
+      align-items: center;
+    }
+    .forum-thread:first-child { border-top: none; }
+    .forum-thread:hover { background: var(--paper); }
+    .forum-thread img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+    .forum-thread h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 0.2rem;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .forum-thread p { font-size: 0.78rem; color: var(--muted); margin: 0; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .forum-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      border: 1px solid rgba(31,111,78,0.3);
+      background: rgba(31,111,78,0.06);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .forum-stats { display: flex; gap: 1rem; text-align: right; }
+    .forum-stats > div { display: flex; flex-direction: column; }
+    .forum-stats strong {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .forum-stats > div > *:last-child, .forum-stats div span {
+      font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem;
+    }
+    @media (max-width: 600px) {
+      .forum-thread { grid-template-columns: 36px 1fr; }
+      .forum-thread img { width: 36px; height: 36px; }
+      .forum-stats { grid-column: 1 / -1; justify-content: flex-start; }
+    }
+
+    /* Salary benchmark table */
+    .bench-wrap { max-width: 1000px; margin: 0 auto; }
+    .filter-bar {
+      display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .search-field {
+      flex: 2; min-width: 240px;
+      position: relative;
+    }
+    .search-field i {
+      position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: 0.85rem;
+    }
+    .search-field input {
+      width: 100%; padding: 0.75rem 1rem 0.75rem 2.2rem;
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; color: var(--ink);
+      background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+      transition: border-color 0.15s ease;
+    }
+    .search-field input:focus { outline: none; border-color: var(--ink); }
+    .filter-sel {
+      padding: 0.75rem 1rem; font-family: 'Inter', sans-serif; font-size: 0.88rem;
+      color: var(--ink); background: var(--card); border: 1px solid var(--line);
+      border-radius: 999px; cursor: pointer;
+    }
+
+    .table-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+    .doc-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    .doc-table thead th {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-align: left;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .doc-table tbody td {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      vertical-align: middle;
+    }
+    .doc-table tbody tr:first-child td { border-top: none; }
+    .doc-table tbody td strong { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 500; color: var(--ink); }
+    .doc-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-family: 'Fraunces', serif; font-weight: 500; color: var(--ink); }
+    .doc-table td.num.median { color: var(--accent); }
+    .bench-bar {
+      position: relative;
+      width: 100%; height: 6px;
+      background: var(--paper-2);
+      border-radius: 999px;
+    }
+    .bench-bar span {
+      position: absolute; top: 0; height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      opacity: 0.35;
+    }
+    .table-responsive { overflow-x: auto; }
+
+    /* Stories */
+    .stories-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) { .stories-grid { grid-template-columns: 1fr; } }
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .story-card .story-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 600;
+      align-self: flex-start;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+      width: 100%;
+    }
+    .story-card blockquote {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.005em;
+      flex: 1;
+    }
+    .story-card blockquote::before { content: "\201C"; color: var(--accent); margin-right: 0.1em; }
+    .story-author {
+      display: flex; gap: 0.85rem; align-items: center;
+      padding-top: 1rem; border-top: 1px solid var(--line);
+    }
+    .story-author img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+    .story-author strong { font-family: 'Inter', sans-serif; font-weight: 600; color: var(--ink); display: block; font-size: 0.9rem; }
+    .story-author span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Reply + detail inside forum */
+    #threadDetail { margin-top: 1rem; }
+    #threadBack { padding: 0; color: var(--accent); background: transparent; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+    #threadTitle { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 500; color: var(--ink); margin: 0.75rem 0 0.25rem; letter-spacing: -0.015em; }
+    #threadMeta { font-size: 0.82rem; color: var(--muted); margin: 0; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    #threadBody { font-size: 0.95rem; color: var(--ink-2); line-height: 1.7; margin: 1.25rem 0 0; white-space: pre-wrap; }
+  </style>
 </head>
 <body>
 
@@ -16,187 +366,245 @@
 <nav class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index" class="navbar-logo">
-      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="logo-icon"></div>
       Jobseekers<span class="dot">.ph</span>
     </a>
     <ul class="navbar-nav">
-      <li><a href="index">Home</a></li>
-      <li><a href="find-vas">Find VAs</a></li>
-      <li><a href="browse-jobs">Browse Jobs</a></li>
-      <li><a href="ai-match"><i class="fas fa-magic" style="color:var(--secondary);font-size:0.8em;"></i> AI Match</a></li>
-      <li><a href="how-it-works">How It Works</a></li>
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
       <li><a href="pricing">Pricing</a></li>
       <li class="nav-dropdown">
-        <button type="button">More <i class="fas fa-chevron-down"></i></button>
+        <button type="button">More</button>
         <div class="nav-dropdown-menu">
           <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
-          <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
+          <a href="community" class="active"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
           <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
           <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
-          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; Brownout-ready badge</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
           <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
       </li>
     </ul>
     <div class="navbar-actions">
-      <a href="auth" class="btn btn-outline-primary btn-sm">Login</a>
-      <a href="post-job" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Post a Job</a>
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
     </div>
-    <button class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index">Home</a><a href="find-vas">Find VAs</a><a href="browse-jobs">Browse Jobs</a>
-  <a href="how-it-works">How It Works</a><a href="pricing">Pricing</a><a href="about">About</a><a href="contact">Contact</a>
-  <div class="mobile-menu-label">Tools &amp; Resources</div>
-  <a href="ai-match">AI Match</a><a href="academy">VA Academy</a><a href="community">Community</a>
-  <a href="work-tools">Work Tools</a><a href="compliance">Contracts &amp; Taxes</a><a href="setup-check">Setup Check</a>
-  <div class="mobile-actions"><a href="auth" class="btn btn-outline-primary">Login</a><a href="post-job" class="btn btn-primary">Post a Job</a></div>
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
+  </div>
 </div>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-content">
-    <div class="breadcrumb"><a href="index">Home</a><i class="fas fa-chevron-right"></i><span>Community</span></div>
-    <h1 data-tl="Hindi ka nag-iisa, <span class='gradient-text'>ka-VA.</span>">You're not alone, <span class="gradient-text">ka-VA.</span></h1>
-    <p data-tl="Magtanong, magbahagi, at alamin kung magkano talaga ang rate ng kapwa mo VA. English, Tagalog, o Taglish — lahat welcome.">Ask questions, share wins, and see what other VAs actually charge. English, Tagalog or Taglish, everyone's welcome here.</p>
-    <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap; margin-top:2rem;">
-      <a href="#forum" class="btn btn-white"><i class="fas fa-comments"></i> Forum</a>
-      <a href="#salaries" class="btn btn-outline-white"><i class="fas fa-chart-bar"></i> Salary Benchmarks</a>
-      <a href="#stories" class="btn btn-outline-white"><i class="fas fa-trophy"></i> Success Stories</a>
+<!-- PAGE HEADER -->
+<section class="community-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; Community</div>
+    <h1>You're not alone, <span class="accent">ka-VA</span>.</h1>
+    <p class="lead">Ask questions, share wins, and see what other VAs actually charge. English, Tagalog or Taglish — everyone's welcome. Working VAs only, no recruiters pretending.</p>
+    <div class="hero-ctas">
+      <a href="#forum" class="btn btn-primary btn-lg">Open the forum</a>
+      <a href="#salaries" class="btn btn-outline-primary btn-lg">Salary benchmarks</a>
+      <a href="#stories" class="btn btn-outline-primary btn-lg">Success stories</a>
     </div>
   </div>
 </section>
 
+<!-- NUMBERS -->
+<section class="band-white" style="padding-top:3rem; padding-bottom:3rem;">
+  <div class="nums">
+    <div class="num"><b>8,400+</b><span>Working VAs on the forum</span></div>
+    <div class="num"><b>1,900+</b><span>Active threads</span></div>
+    <div class="num"><b>42,000+</b><span>Posts &amp; replies</span></div>
+    <div class="num"><b>14</b><span>Role benchmarks</span></div>
+  </div>
+</section>
+
 <!-- FORUM -->
-<section class="section" id="forum" style="background:var(--bg); padding-top:3.5rem;">
-  <div class="container">
-    <div class="layout-sidebar">
-      <aside>
-        <div class="sidebar-card">
-          <div class="sidebar-title">Topics</div>
-          <div id="forumCats" style="display:flex; flex-direction:column; gap:0.25rem;">
-            <button class="btn btn-ghost btn-sm cat-filter active" data-cat="all" style="justify-content:flex-start;"># All topics</button>
-            <button class="btn btn-ghost btn-sm cat-filter" data-cat="Newbies" style="justify-content:flex-start;"># Newbies / Baguhan</button>
-            <button class="btn btn-ghost btn-sm cat-filter" data-cat="Night Shift" style="justify-content:flex-start;"># Night Shift Crew</button>
-            <button class="btn btn-ghost btn-sm cat-filter" data-cat="Taxes" style="justify-content:flex-start;"># Taxes &amp; BIR</button>
-            <button class="btn btn-ghost btn-sm cat-filter" data-cat="Rates" style="justify-content:flex-start;"># Rates &amp; Negotiation</button>
-            <button class="btn btn-ghost btn-sm cat-filter" data-cat="Tools" style="justify-content:flex-start;"># Tools &amp; Setup</button>
-            <button class="btn btn-ghost btn-sm cat-filter" data-cat="Scam Alert" style="justify-content:flex-start;"># Scam Alerts 🚨</button>
-          </div>
-        </div>
-        <div class="sidebar-card" style="background:var(--grad-primary); border:none; color:#fff;">
-          <h3 style="color:#fff; font-size:1rem; margin-bottom:0.5rem;"><i class="fas fa-headset"></i> Live chat rooms</h3>
-          <p style="font-size:0.8125rem; color:rgba(255,255,255,0.8); line-height:1.6; margin-bottom:0.75rem;">Real-time channels for when you need help <em>now</em>, like at 3AM on a night shift.</p>
-          <div style="font-size:0.8125rem; display:flex; flex-direction:column; gap:0.25rem; margin-bottom:1rem;">
-            <span><span class="online-dot" style="display:inline-block;"></span> #general · 412 online</span>
-            <span><span class="online-dot" style="display:inline-block;"></span> #graveyard-gang · 238 online</span>
-            <span><span class="online-dot" style="display:inline-block;"></span> #first-client-help · 96 online</span>
-          </div>
-          <a href="auth" class="btn btn-white btn-sm" style="width:100%;">Join the chat</a>
-        </div>
-      </aside>
+<section id="forum">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Active discussions</span>
+      <h2>What VAs are actually talking about.</h2>
+    </div>
+    <p>Topics stay on-platform and under light moderation. No recruiter DMs. Off-platform contact in replies is held for review.</p>
+  </div>
 
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
-          <h2 style="font-size:1.375rem; color:var(--dark);" data-tl="Usapang VA">VA Talk</h2>
-          <button class="btn btn-primary btn-sm" id="newTopicBtn"><i class="fas fa-plus"></i> Start New Topic</button>
+  <div class="forum-layout">
+    <aside>
+      <div class="forum-card">
+        <div class="sidebar-title">Topics</div>
+        <div id="forumCats">
+          <button class="cat-filter active" data-cat="all"># All topics</button>
+          <button class="cat-filter" data-cat="Newbies"># Newbies / Baguhan</button>
+          <button class="cat-filter" data-cat="Night Shift"># Night Shift Crew</button>
+          <button class="cat-filter" data-cat="Taxes"># Taxes &amp; BIR</button>
+          <button class="cat-filter" data-cat="Rates"># Rates &amp; Negotiation</button>
+          <button class="cat-filter" data-cat="Tools"># Tools &amp; Setup</button>
+          <button class="cat-filter" data-cat="Scam Alert"># Scam Alerts</button>
         </div>
+      </div>
+      <div class="forum-card live-rooms">
+        <div class="sidebar-title">Live chat rooms</div>
+        <p>Real-time channels for when you need help <em>now</em> — like at 3 AM on a night shift.</p>
+        <div class="room"><span class="online-dot"></span> #general · 412 online</div>
+        <div class="room"><span class="online-dot"></span> #graveyard-gang · 238 online</div>
+        <div class="room"><span class="online-dot"></span> #first-client-help · 96 online</div>
+        <a href="auth" class="btn btn-primary btn-sm" style="width:100%; justify-content:center; margin-top:1rem;">Join the chat</a>
+      </div>
+    </aside>
 
-        <form id="newTopicForm" class="sidebar-card" hidden>
-          <div class="form-group"><label class="form-label" for="topicTitle">Title</label><input id="topicTitle" class="form-control" placeholder="e.g. Paano mag-negotiate ng raise after 6 months?" maxlength="200" required /></div>
-          <div class="form-group"><label class="form-label" for="topicBody">Details (optional)</label><textarea id="topicBody" class="form-control form-textarea" style="min-height:90px;" placeholder="Share more context so people can actually help." maxlength="8000"></textarea></div>
-          <div class="form-row-2">
-            <div class="form-group"><label class="form-label" for="topicCat">Topic</label>
-              <select id="topicCat" class="form-control"><option>Newbies</option><option>Night Shift</option><option>Taxes</option><option>Rates</option><option>Tools</option><option>Scam Alert</option><option>Stories</option><option>General</option></select></div>
-            <div class="form-group" style="display:flex; align-items:flex-end;"><button class="btn btn-primary" style="width:100%;" type="submit">Post topic</button></div>
+    <div>
+      <div class="forum-main-head">
+        <h2>VA Talk</h2>
+        <button class="btn btn-primary btn-sm" id="newTopicBtn"><i class="fas fa-plus"></i> Start new topic</button>
+      </div>
+
+      <form id="newTopicForm" class="forum-card" hidden style="margin-bottom:1rem;">
+        <div class="form-group">
+          <label class="form-label" for="topicTitle">Title</label>
+          <input id="topicTitle" name="topicTitle" class="form-control" placeholder="e.g. Paano mag-negotiate ng raise after 6 months?" maxlength="200" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="topicBody">Details (optional)</label>
+          <textarea id="topicBody" name="topicBody" class="form-control form-textarea" placeholder="Share more context so people can actually help." maxlength="8000"></textarea>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="topicCat">Topic</label>
+            <select id="topicCat" name="topicCat" class="form-control">
+              <option>Newbies</option><option>Night Shift</option><option>Taxes</option>
+              <option>Rates</option><option>Tools</option><option>Scam Alert</option>
+              <option>Stories</option><option>General</option>
+            </select>
           </div>
-          <p id="topicError" style="font-size:0.78rem; color:var(--danger); margin:0;" hidden></p>
+          <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" type="submit">Post topic</button>
+          </div>
+        </div>
+        <p id="topicError" style="font-size:0.82rem; color:#b22222; margin:0;" hidden></p>
+      </form>
+
+      <div class="forum-card" id="threadList" style="padding:0;"></div>
+
+      <div class="forum-card" id="threadDetail" hidden>
+        <button id="threadBack"><i class="fas fa-arrow-left"></i> Back to topics</button>
+        <h3 id="threadTitle"></h3>
+        <p id="threadMeta"></p>
+        <p id="threadBody"></p>
+        <hr style="margin:1.5rem 0; border:0; border-top:1px solid var(--line);" />
+        <strong style="font-family:'Inter',sans-serif; font-size:0.75rem; color:var(--muted); letter-spacing:0.12em; text-transform:uppercase;"><span id="replyCount">0</span> replies</strong>
+        <div id="replyList" style="margin-top:0.75rem;"></div>
+        <form id="replyForm" style="margin-top:1.25rem;" hidden>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <textarea id="replyBody" name="replyBody" class="form-control form-textarea" style="min-height:80px;" placeholder="Write a helpful reply…" maxlength="4000" required></textarea>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:center;">
+            <button class="btn btn-primary btn-sm" type="submit">Post reply</button>
+            <p id="replyError" style="font-size:0.82rem; color:#b22222; margin:0;" hidden></p>
+          </div>
         </form>
-
-        <div class="sidebar-card" style="padding:0; overflow:hidden;" id="threadList"></div>
-
-        <!-- Thread detail panel, shown when a thread is clicked. Everything is rendered
-             inline so we avoid a page change — faster, and preserves the salary
-             benchmarks scroll position. -->
-        <div class="sidebar-card" id="threadDetail" hidden style="margin-top:1rem;">
-          <button class="btn btn-ghost btn-sm" id="threadBack" style="padding:0; color:var(--primary);"><i class="fas fa-arrow-left"></i> Back to topics</button>
-          <h3 id="threadTitle" style="font-size:1.25rem; color:var(--dark); margin:0.75rem 0 0.25rem;"></h3>
-          <p id="threadMeta" style="font-size:0.8125rem; color:var(--text-light); margin:0;"></p>
-          <p id="threadBody" style="font-size:0.9375rem; color:var(--text); line-height:1.65; margin:1rem 0 0; white-space:pre-wrap;"></p>
-          <hr style="margin:1.25rem 0; border:0; border-top:1px solid var(--border);" />
-          <strong style="font-size:0.9375rem; color:var(--dark);"><span id="replyCount">0</span> replies</strong>
-          <div id="replyList" style="margin-top:0.75rem;"></div>
-          <form id="replyForm" style="margin-top:1rem;" hidden>
-            <div class="form-group" style="margin-bottom:0.5rem;">
-              <textarea id="replyBody" class="form-control form-textarea" style="min-height:70px;" placeholder="Write a helpful reply…" maxlength="4000" required></textarea>
-            </div>
-            <div style="display:flex; gap:0.5rem; align-items:center;">
-              <button class="btn btn-primary btn-sm" type="submit">Post reply</button>
-              <p id="replyError" style="font-size:0.78rem; color:var(--danger); margin:0;" hidden></p>
-            </div>
-          </form>
-          <p id="replyAuthWarn" style="font-size:0.8125rem; color:var(--text-light); margin-top:1rem; text-align:center;" hidden>
-            <a href="auth" style="color:var(--primary); font-weight:600;">Sign in</a> to join the conversation.
-          </p>
-        </div>
+        <p id="replyAuthWarn" style="font-size:0.85rem; color:var(--muted); margin-top:1rem; text-align:center;" hidden>
+          <a href="auth" style="color:var(--accent); font-weight:600;">Sign in</a> to join the conversation.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- SALARY BENCHMARKS -->
-<section class="section" id="salaries" style="background:#fff;">
-  <div class="container" style="max-width:1000px;">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-chart-bar"></i> Salary Benchmarks</span>
-      <h2 class="section-title" data-tl="Magkano ba talaga?">What do VAs actually earn?</h2>
-      <p class="section-sub">Hourly rates from hires on Jobseekers.ph over the last 12 months. Use them to price yourself or to set a fair budget.</p>
+<section class="band-white" id="salaries">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Salary benchmarks</span>
+      <h2>What do VAs actually earn?</h2>
+    </div>
+    <p>Hourly rates from hires on Jobseekers.ph over the last 12 months. Use them to price yourself fairly or set an honest budget.</p>
+  </div>
+  <div class="bench-wrap">
+    <div class="filter-bar">
+      <div class="search-field">
+        <i class="fas fa-search"></i>
+        <input type="text" id="benchSearch" name="benchSearch" placeholder="Search a role, e.g. bookkeeper" />
+      </div>
+      <select class="filter-sel" id="benchCur" name="benchCur">
+        <option value="USD">Show in USD / hr</option>
+        <option value="PHP">Show in PHP / hr</option>
+        <option value="PHPM">Show monthly full-time (PHP)</option>
+      </select>
     </div>
 
-    <div class="filter-bar" style="margin-bottom:1rem;">
-      <div class="search-field" style="flex:2;"><i class="fas fa-search"></i><input type="text" id="benchSearch" placeholder="Search a role, e.g. bookkeeper" /></div>
-      <select class="filter-sel" id="benchCur"><option value="USD">Show in USD / hr</option><option value="PHP">Show in PHP / hr</option><option value="PHPM">Show monthly full-time (PHP)</option></select>
+    <div class="table-wrap">
+      <div class="table-responsive">
+        <table class="doc-table">
+          <thead><tr><th>Role</th><th class="num">Entry (25th)</th><th class="num">Median</th><th class="num">Senior (75th)</th><th style="width:30%;">Range</th></tr></thead>
+          <tbody id="benchBody"></tbody>
+        </table>
+      </div>
     </div>
-
-    <div class="table-responsive" style="border:1px solid var(--border);">
-      <table class="doc-table" style="min-width:640px;">
-        <thead><tr><th>Role</th><th class="num">Entry (25th)</th><th class="num">Median</th><th class="num">Senior (75th)</th><th style="width:30%;">Range</th></tr></thead>
-        <tbody id="benchBody"></tbody>
-      </table>
-    </div>
-    <p style="font-size:0.78rem; color:var(--text-light); margin-top:0.75rem;"><i class="fas fa-info-circle"></i> PHP figures use ₱57.50 per USD. Monthly = 160 hours. Updated monthly.</p>
+    <p style="font-size:0.78rem; color:var(--muted); margin-top:0.85rem;"><i class="fas fa-info-circle"></i> PHP figures use ₱57.50 per USD. Monthly = 160 hours. Updated monthly.</p>
   </div>
 </section>
 
 <!-- SUCCESS STORIES -->
-<section class="section" id="stories" style="background:var(--bg);">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-trophy"></i> Success Stories</span>
-      <h2 class="section-title" data-tl="Mula sa komunidad">From the community</h2>
+<section id="stories">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Success stories</span>
+      <h2>From the community.</h2>
     </div>
-    <div class="grid-3">
-      <div class="testimonial-card">
-        <div class="va-badges"><span class="feat-badge rising"><i class="fas fa-seedling"></i> Started as Rising Talent</span></div>
-        <p class="t-text">"Zero reviews, galing BPO. I took VA Foundations and the Shopify course, got the badges, and landed a paid trial within two weeks. That trial became a full-time client. ₱18k/month to ₱52k/month in 5 months."</p>
-        <div class="t-author"><img src="https://i.pravatar.cc/150?img=68" alt="Mark Tolentino" /><div class="t-author-info"><h4>Mark Tolentino</h4><p>Shopify Assistant · Pampanga</p></div></div>
-      </div>
-      <div class="testimonial-card">
-        <div class="va-badges"><span class="feat-badge brownout">⚡ Brownout-ready</span></div>
-        <p class="t-text">"Typhoon season used to scare my clients. Now my profile shows my UPS and Smart backup, and my client literally said that's why he picked me over two cheaper applicants."</p>
-        <div class="t-author"><img src="https://i.pravatar.cc/150?img=38" alt="Bea Ocampo" /><div class="t-author-info"><h4>Bea Ocampo</h4><p>Medical VA · Baguio</p></div></div>
-      </div>
-      <div class="testimonial-card">
-        <div class="va-badges"><span class="feat-badge cert"><i class="fas fa-chart-line"></i> Used salary benchmarks</span></div>
-        <p class="t-text">"I was charging $4/hr as a bookkeeper for 3 years. The benchmarks showed the median was $10. I raised to $9 with my next client, and nobody even negotiated. Sana nalaman ko 'to dati."</p>
-        <div class="t-author"><img src="https://i.pravatar.cc/150?img=12" alt="Ramon Dela Cruz" /><div class="t-author-info"><h4>Ramon Dela Cruz</h4><p>Bookkeeper · Davao City</p></div></div>
+    <p>Three stories we didn't edit much. They come up repeatedly in forum threads and we think they're useful for anyone starting out.</p>
+  </div>
+  <div class="stories-grid">
+    <div class="story-card">
+      <span class="story-tag">Started as Rising Talent</span>
+      <blockquote>Zero reviews, galing BPO. I took VA Foundations and Shopify Store Ops, got the badges, and landed a paid trial within two weeks. That trial became a full-time client. ₱18k to ₱52k a month in 5 months.</blockquote>
+      <div class="story-author">
+        <img src="https://i.pravatar.cc/150?img=68" alt="Mark Tolentino" />
+        <div><strong>Mark Tolentino</strong><span>Shopify Assistant · Pampanga</span></div>
       </div>
     </div>
-    <div style="text-align:center; margin-top:2rem;">
-      <a href="#forum" class="btn btn-primary" id="shareStoryBtn"><i class="fas fa-pen"></i> Share your story</a>
+    <div class="story-card">
+      <span class="story-tag">Brownout-ready badge</span>
+      <blockquote>Typhoon season used to scare my clients. Now my profile shows my UPS and Smart backup, and my client literally said that's why he picked me over two cheaper applicants.</blockquote>
+      <div class="story-author">
+        <img src="https://i.pravatar.cc/150?img=38" alt="Bea Ocampo" />
+        <div><strong>Bea Ocampo</strong><span>Medical VA · Baguio</span></div>
+      </div>
     </div>
+    <div class="story-card">
+      <span class="story-tag">Used salary benchmarks</span>
+      <blockquote>I was charging $4/hr as a bookkeeper for 3 years. The benchmarks showed the median was $10. I raised to $9 with my next client, and nobody even negotiated. Sana nalaman ko 'to dati.</blockquote>
+      <div class="story-author">
+        <img src="https://i.pravatar.cc/150?img=12" alt="Ramon Dela Cruz" />
+        <div><strong>Ramon Dela Cruz</strong><span>Bookkeeper · Davao City</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; max-width:1200px; margin:2.5rem auto 0;">
+    <button class="btn btn-outline-primary" id="shareStoryBtn"><i class="fas fa-pen"></i> Share your story</button>
   </div>
 </section>
 <script>
@@ -215,24 +623,69 @@
   });
 </script>
 
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Hop in. Say hi.</h2>
+      <p class="cta-sub">Free to join. No recruiters. English, Tagalog, Taglish — whichever. We'll see you in the threads.</p>
+    </div>
+    <div class="cta-ctas">
+      <a href="auth" class="btn btn-white btn-lg">Create account</a>
+      <a href="#forum" class="btn btn-outline-white btn-lg">Browse the forum</a>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index" class="navbar-logo"><div class="logo-icon"><i class="fas fa-briefcase"></i></div>Jobseekers<span class="dot">.ph</span></a>
-      <p class="footer-desc">Philippines' leading platform connecting world-class virtual assistants with global businesses.</p>
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
       <div class="footer-social">
-        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
-    <div class="footer-col"><h4>For Clients</h4><ul class="footer-links"><li><a href="find-vas">Find VAs</a></li><li><a href="post-job">Post a Job</a></li><li><a href="ai-match">AI Match</a></li><li><a href="work-tools">Work Tools</a></li><li><a href="dashboard-client">Client Dashboard</a></li><li><a href="pricing">Pricing</a></li></ul></div>
-    <div class="footer-col"><h4>For VAs</h4><ul class="footer-links"><li><a href="browse-jobs">Browse Jobs</a></li><li><a href="auth">Create Profile</a></li><li><a href="academy">VA Academy</a></li><li><a href="community">Community</a></li><li><a href="compliance">Contracts &amp; Taxes</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about">About</a></li><li><a href="contact">Contact</a></li></ul></div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Jobseekers.ph · Made with ❤️ in the Philippines</p>
-    <div class="footer-bottom-links"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
   </div>
 </footer>
 
@@ -256,7 +709,7 @@
   };
   const authorAvatar = t => t.authorHasAvatar
     ? '/api/avatar/' + encodeURIComponent(t.authorId)
-    : ('https://ui-avatars.com/api/?size=80&background=E2E8F0&color=4F46E5&name=' + encodeURIComponent(authorName(t)));
+    : ('https://ui-avatars.com/api/?size=80&background=efece4&color=1f6f4e&name=' + encodeURIComponent(authorName(t)));
 
   /* ---------- Forum state ---------- */
   let activeCat = 'all';
@@ -268,7 +721,6 @@
   const threadDetailEl = document.getElementById('threadDetail');
   const topicForm = document.getElementById('newTopicForm');
 
-  // Fetch /api/me once on page load so we know whether to let the user post.
   fetch('/api/me', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
     me = d && d.ok ? d.user : null;
     updateAuthUI();
@@ -284,7 +736,7 @@
   }
 
   async function loadThreads() {
-    threadListEl.innerHTML = '<p style="padding:2rem; text-align:center; color:var(--text-light);">Loading…</p>';
+    threadListEl.innerHTML = '<p>Loading…</p>';
     const qs = new URLSearchParams({ limit: '30' });
     if (activeCat && activeCat !== 'all') qs.set('category', activeCat);
     try {
@@ -298,23 +750,22 @@
   function renderThreads() {
     if (!threads.length) {
       threadListEl.innerHTML = `
-        <p style="padding:2.5rem 1.5rem; text-align:center; color:var(--text-light);">
-          <i class="fas fa-comments" style="font-size:2rem; color:var(--border); display:block; margin-bottom:0.75rem;"></i>
+        <p style="padding:2.5rem 1.5rem; margin:0;">
           No topics in ${activeCat === 'all' ? 'the community' : activeCat} yet.<br>
-          Be the first — click <strong>Start New Topic</strong>.
+          Be the first — click <strong>Start new topic</strong>.
         </p>`;
       return;
     }
     threadListEl.innerHTML = threads.map(t => `
       <a href="#" class="forum-thread" data-tid="${esc(t.id)}">
-        <img src="${esc(authorAvatar(t))}" alt="" onerror="this.src='https://ui-avatars.com/api/?size=80&background=E2E8F0&color=4F46E5&name=${encodeURIComponent(authorName(t))}'" />
+        <img src="${esc(authorAvatar(t))}" alt="" onerror="this.src='https://ui-avatars.com/api/?size=80&background=efece4&color=1f6f4e&name=${encodeURIComponent(authorName(t))}'" />
         <div>
           <h4>${esc(t.title)}</h4>
           <p><span class="forum-tag">${esc(t.category)}</span>${esc(authorName(t))} · ${relTime(t.lastReplyAt || t.createdAt)}</p>
         </div>
         <div class="forum-stats">
-          <div><strong>${t.replyCount || 0}</strong>replies</div>
-          <div><strong>${Number(t.views || 0).toLocaleString()}</strong>views</div>
+          <div><strong>${t.replyCount || 0}</strong><span>replies</span></div>
+          <div><strong>${Number(t.views || 0).toLocaleString()}</strong><span>views</span></div>
         </div>
       </a>`).join('');
   }
@@ -327,16 +778,13 @@
   });
 
   document.querySelectorAll('.cat-filter').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('.cat-filter').forEach(b => { b.classList.remove('active'); b.style.color = ''; });
+    document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    btn.style.color = 'var(--primary)';
     activeCat = btn.dataset.cat;
-    // If we were viewing a thread, go back to the list when switching categories.
     threadDetailEl.hidden = true;
     threadListEl.hidden = false;
     loadThreads();
   }));
-  document.querySelector('.cat-filter.active').style.color = 'var(--primary)';
 
   /* ---------- New topic ---------- */
   document.getElementById('newTopicBtn').addEventListener('click', () => {
@@ -366,10 +814,8 @@
       }
       topicForm.reset();
       topicForm.hidden = true;
-      if (data.flagged) {
-        showToast('Topic submitted — held for a quick Trust & Safety review.');
-      } else {
-        showToast('Topic posted!');
+      if (typeof showToast === 'function') {
+        showToast(data.flagged ? 'Topic submitted — held for a quick Trust & Safety review.' : 'Topic posted!');
       }
       await loadThreads();
       if (!data.flagged) openThread(data.id);
@@ -415,13 +861,13 @@
 
   function renderReplies(replies) {
     document.getElementById('replyList').innerHTML = replies.length ? replies.map(r => `
-      <div style="display:flex; gap:0.75rem; padding:0.9rem 0; border-top:1px solid var(--border);">
-        <img src="${esc(r.authorHasAvatar ? '/api/avatar/' + encodeURIComponent(r.authorId) : 'https://ui-avatars.com/api/?size=50&background=E2E8F0&color=4F46E5&name=' + encodeURIComponent(((r.authorFirstName || '') + ' ' + (r.authorLastName || '')).trim() || 'VA'))}" alt="" style="width:36px; height:36px; border-radius:50%; flex-shrink:0; object-fit:cover;" />
+      <div style="display:flex; gap:0.85rem; padding:1rem 0; border-top:1px solid var(--line);">
+        <img src="${esc(r.authorHasAvatar ? '/api/avatar/' + encodeURIComponent(r.authorId) : 'https://ui-avatars.com/api/?size=50&background=efece4&color=1f6f4e&name=' + encodeURIComponent(((r.authorFirstName || '') + ' ' + (r.authorLastName || '')).trim() || 'VA'))}" alt="" style="width:36px; height:36px; border-radius:50%; flex-shrink:0; object-fit:cover; border:1px solid var(--line);" />
         <div style="flex:1;">
-          <div style="font-size:0.8125rem; color:var(--text-light); margin-bottom:0.2rem;"><strong style="color:var(--dark);">${esc(((r.authorFirstName || '') + ' ' + ((r.authorLastName || '')[0] || '')).trim() + (r.authorLastName ? '.' : '') || 'A VA')}</strong> · ${relTime(r.createdAt)}</div>
-          <div style="font-size:0.9375rem; color:var(--text); line-height:1.6; white-space:pre-wrap;">${esc(r.body)}</div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:0.3rem;"><strong style="color:var(--ink); font-family:'Inter',sans-serif; font-weight:600;">${esc(((r.authorFirstName || '') + ' ' + ((r.authorLastName || '')[0] || '')).trim() + (r.authorLastName ? '.' : '') || 'A VA')}</strong> · ${relTime(r.createdAt)}</div>
+          <div style="font-size:0.93rem; color:var(--ink-2); line-height:1.65; white-space:pre-wrap;">${esc(r.body)}</div>
         </div>
-      </div>`).join('') : '<p style="font-size:0.875rem; color:var(--text-light); padding:0.75rem 0;">No replies yet. Be the first to help.</p>';
+      </div>`).join('') : '<p style="font-size:0.88rem; color:var(--muted); padding:0.75rem 0;">No replies yet. Be the first to help.</p>';
   }
 
   document.getElementById('threadBack').addEventListener('click', () => {
@@ -450,10 +896,8 @@
         errorEl.hidden = false;
         return;
       }
-      if (data.flagged) {
-        showToast('Reply held for review (looked like off-platform contact).');
-      } else {
-        showToast('Reply posted!');
+      if (typeof showToast === 'function') {
+        showToast(data.flagged ? 'Reply held for review (looked like off-platform contact).' : 'Reply posted!');
       }
       document.getElementById('replyBody').value = '';
       await openThread(currentThreadId);
@@ -497,13 +941,13 @@
     const q = document.getElementById('benchSearch').value.trim().toLowerCase();
     document.getElementById('benchBody').innerHTML = BENCH.filter(([role]) => role.toLowerCase().includes(q)).map(([role, lo, mid, hi]) => `
       <tr>
-        <td><strong style="color:var(--dark);">${role}</strong></td>
+        <td><strong>${role}</strong></td>
         <td class="num">${fmt(lo)}</td>
-        <td class="num" style="font-weight:700; color:var(--primary);">${fmt(mid)}</td>
+        <td class="num median">${fmt(mid)}</td>
         <td class="num">${fmt(hi)}</td>
         <td><div class="bench-bar"><span style="left:${lo / MAX * 100}%; width:${(hi - lo) / MAX * 100}%;"></span>
-          <i style="position:absolute; top:-3px; left:calc(${mid / MAX * 100}% - 1px); width:3px; height:14px; background:var(--dark); border-radius:2px;"></i></div></td>
-      </tr>`).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--text-light);">No matching role</td></tr>';
+          <i style="position:absolute; top:-3px; left:calc(${mid / MAX * 100}% - 1px); width:3px; height:12px; background:var(--ink); border-radius:2px;"></i></div></td>
+      </tr>`).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--muted);">No matching role</td></tr>';
   }
   document.getElementById('benchSearch').addEventListener('input', renderBench);
   document.getElementById('benchCur').addEventListener('input', renderBench);

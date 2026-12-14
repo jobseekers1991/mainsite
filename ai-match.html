@@ -4,11 +4,345 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Match — Jobseekers.ph</title>
+  <meta name="description" content="Describe the role. Get three Filipino virtual assistants who actually fit — scored on skills, shift, budget and track record." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    /* ---------- AI Match hero ---------- */
+    .match-hero {
+      padding: 6rem 2rem 3rem;
+      background: var(--paper);
+    }
+    .match-hero .wrap { text-align: left; }
+    .match-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .match-hero .crumb a { color: var(--muted); }
+    .match-hero .crumb a:hover { color: var(--ink); }
+    .match-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 22ch;
+    }
+    .match-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .match-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    /* ---------- Match form strip ---------- */
+    .match-form-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .match-form-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .match-form-card .form-label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+    .match-form-card .form-required { color: var(--accent); }
+    .match-form-card textarea,
+    .match-form-card input,
+    .match-form-card select {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .match-form-card textarea { min-height: 140px; resize: vertical; line-height: 1.55; }
+    .match-form-card textarea:focus,
+    .match-form-card input:focus,
+    .match-form-card select:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: #fff;
+    }
+    .match-form-card .form-group { margin-bottom: 1.5rem; }
+    .match-form-card .form-group:last-child { margin-bottom: 0; }
+    .match-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+    }
+    .match-examples .example-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .match-examples .example-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .match-examples .examples-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      align-self: center;
+      letter-spacing: 0.04em;
+    }
+    .match-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 720px) { .match-grid-3 { grid-template-columns: 1fr; } }
+    .input-icon-wrap { position: relative; }
+    .input-icon-wrap i {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .input-icon-wrap input { padding-left: 2.1rem; }
+    .must-haves {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+    @media (max-width: 720px) { .must-haves { grid-template-columns: 1fr; } }
+    .must-haves label {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .must-haves label:hover { border-color: var(--line-strong); background: #fff; }
+    .must-haves input { width: auto; margin: 0.2rem 0 0; }
+    .must-haves strong { display: block; font-family: 'Inter', sans-serif; font-size: 0.88rem; color: var(--ink); font-weight: 600; margin-bottom: 0.1rem; }
+    .must-haves small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .match-submit { width: 100%; justify-content: center; margin-top: 0.5rem; }
+
+    /* ---------- Loading / results ---------- */
+    .match-loading {
+      display: none;
+      margin-top: 2rem;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--muted);
+    }
+    .match-loading.show { display: block; }
+    .match-loading i { font-size: 1.3rem; color: var(--accent); margin-bottom: 0.6rem; }
+    .match-loading p { margin: 0; font-size: 0.92rem; }
+
+    .match-summary-note {
+      margin-top: 2rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      background: #fff;
+      font-size: 0.92rem;
+      color: var(--ink-2);
+    }
+    .match-summary-note.warn { border-left-color: var(--gold); background: var(--paper); }
+
+    .match-result {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr auto;
+      gap: 1.5rem;
+      padding: 1.75rem;
+      margin-top: 1rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      align-items: start;
+    }
+    @media (max-width: 720px) { .match-result { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; } }
+    .match-rank {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      padding-top: 0.2rem;
+    }
+    .match-who { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+    .match-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 1rem;
+      border: 1px solid var(--line);
+    }
+    .match-who h3 { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 500; margin: 0 0 0.15rem; line-height: 1.2; }
+    .match-who p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    .va-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .va-badges .feat-badge, .va-badges .verified {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      background: var(--paper);
+      letter-spacing: 0.02em;
+    }
+    .va-badges .verified { color: var(--accent); border-color: rgba(31,111,78,0.3); background: rgba(31,111,78,0.06); }
+    .match-reasons { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+    .match-reasons li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; }
+    .match-reasons li i { color: var(--accent); font-size: 0.75rem; margin-top: 0.3rem; flex-shrink: 0; }
+    .match-reasons li.miss i { color: var(--gold); }
+    .match-reasons li.miss { color: var(--muted); }
+    .match-score { text-align: center; min-width: 110px; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; }
+    .match-score-ring {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--line) 0);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .match-score-ring::before {
+      content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--card);
+    }
+    .match-score-ring span { position: relative; font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 500; color: var(--ink); }
+    .match-score small { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .match-score .btn { width: 100%; justify-content: center; }
+
+    /* ---------- Steps + honesty + examples ---------- */
+    .steps-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    @media (max-width: 720px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step { background: #fff; padding: 2rem 1.75rem; }
+    .step .n {
+      font-family: 'Fraunces', serif;
+      color: var(--accent);
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+    .step h3 { font-size: 1.15rem; font-weight: 500; margin: 0 0 0.6rem; }
+    .step p { color: var(--muted); font-size: 0.93rem; line-height: 1.65; margin: 0; }
+
+    /* Weights breakdown */
+    .weights {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 720px) { .weights { grid-template-columns: repeat(2, 1fr); } }
+    .weight {
+      padding: 1.5rem 1.25rem;
+      border-right: 1px solid var(--line);
+    }
+    .weight:last-child { border-right: none; }
+    @media (max-width: 720px) {
+      .weight:nth-child(2n) { border-right: none; }
+      .weight:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    .weight b {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .weight span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .weight p { margin: 0; color: var(--ink-2); font-size: 0.88rem; line-height: 1.55; }
+
+    /* Honesty block */
+    .honesty-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .honesty-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .honesty-grid h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      line-height: 1.1;
+      max-width: 18ch;
+      margin: 0 0 1.25rem;
+    }
+    .honesty-grid .eyebrow { display: block; margin-bottom: 1rem; }
+    .honesty-list { list-style: none; padding: 0; margin: 0; }
+    .honesty-list li {
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .honesty-list li:first-child { border-top: none; padding-top: 0; }
+    .honesty-list .n {
+      font-family: 'Fraunces', serif;
+      color: var(--muted);
+      font-size: 1rem;
+      padding-top: 0.15rem;
+    }
+    .honesty-list h4 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 500; margin: 0 0 0.3rem; color: var(--ink); }
+    .honesty-list p { margin: 0; color: var(--ink-2); font-size: 0.93rem; line-height: 1.65; }
+  </style>
 </head>
 <body>
 
@@ -16,113 +350,126 @@
 <nav class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index" class="navbar-logo">
-      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="logo-icon"></div>
       Jobseekers<span class="dot">.ph</span>
     </a>
     <ul class="navbar-nav">
-      <li><a href="index">Home</a></li>
-      <li><a href="find-vas">Find VAs</a></li>
-      <li><a href="browse-jobs">Browse Jobs</a></li>
-      <li><a href="ai-match" class="active"><i class="fas fa-magic" style="color:var(--secondary);font-size:0.8em;"></i> AI Match</a></li>
-      <li><a href="how-it-works">How It Works</a></li>
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match" class="active">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
       <li><a href="pricing">Pricing</a></li>
       <li class="nav-dropdown">
-        <button type="button">More <i class="fas fa-chevron-down"></i></button>
+        <button type="button">More</button>
         <div class="nav-dropdown-menu">
           <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
           <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
           <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
           <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
-          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; Brownout-ready badge</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
           <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
       </li>
     </ul>
     <div class="navbar-actions">
-      <a href="auth" class="btn btn-outline-primary btn-sm">Login</a>
-      <a href="post-job" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Post a Job</a>
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
     </div>
-    <button class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index">Home</a><a href="find-vas">Find VAs</a><a href="browse-jobs">Browse Jobs</a>
-  <a href="how-it-works">How It Works</a><a href="pricing">Pricing</a><a href="about">About</a><a href="contact">Contact</a>
-  <div class="mobile-menu-label">Tools &amp; Resources</div>
-  <a href="ai-match">AI Match</a><a href="academy">VA Academy</a><a href="community">Community</a>
-  <a href="work-tools">Work Tools</a><a href="compliance">Contracts &amp; Taxes</a><a href="setup-check">Setup Check</a>
-  <div class="mobile-actions"><a href="auth" class="btn btn-outline-primary">Login</a><a href="post-job" class="btn btn-primary">Post a Job</a></div>
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
+  </div>
 </div>
 
-<!-- PAGE HERO -->
-<section class="page-hero" style="padding-bottom:6rem;">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-content">
-    <div class="breadcrumb"><a href="index">Home</a><i class="fas fa-chevron-right"></i><span>AI Match</span></div>
-    <h1 data-tl="Ilarawan ang role. <span class='gradient-text'>Top 5 VAs</span> agad.">Describe the role. Get your <span class="gradient-text">top 5 VAs</span> instantly.</h1>
-    <p data-tl="Huwag nang mag-scroll sa 500 profiles. Ikukumpara namin ang skills, shift, budget at track record ng bawat VA.">Skip scrolling through 500 profiles. We compare every VA's skills, shift, budget and track record, then tell you exactly why each one fits.</p>
+<!-- PAGE HEADER -->
+<section class="match-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; AI Match</div>
+    <h1>Describe the role. Get three VAs that <span class="accent">actually fit</span>.</h1>
+    <p class="lead">Skip scrolling through 500 profiles. Tell us what you need, we score every verified VA on skills, shift, budget and track record, then tell you exactly why each one made the shortlist.</p>
   </div>
 </section>
 
 <!-- MATCH FORM -->
-<section style="padding:0 1.5rem 3rem; background:var(--bg);">
-  <div class="match-form-card">
-    <form id="matchForm">
-      <div class="form-group">
-        <label class="form-label" for="roleDesc">What do you need help with? <span class="form-required">*</span></label>
-        <textarea id="roleDesc" class="form-control form-textarea" style="min-height:130px;" required
-          placeholder="e.g. I run a Shopify store and need someone to handle customer emails in Gorgias, update product listings and track inventory. We're in New York so I need coverage during EST business hours."></textarea>
-        <div class="match-examples">
-          <span style="font-size:0.775rem; color:var(--text-light); align-self:center;">Try:</span>
-          <button type="button" data-example="Executive assistant to manage my inbox, calendar and travel. Must know HubSpot CRM. I'm in New York (EST).">Executive assistant</button>
-          <button type="button" data-example="Bookkeeper for QuickBooks Online — monthly reconciliation, invoicing and payroll in Gusto. Sydney-based business.">Bookkeeper (AU)</button>
-          <button type="button" data-example="Social media manager for Instagram and TikTok: content calendar, Canva graphics, captions and monthly analytics.">Social media</button>
-          <button type="button" data-example="Customer support for our SaaS: live chat and email tickets in Zendesk, US Pacific hours.">Customer support (PST)</button>
-          <button type="button" data-example="Real estate cold caller to generate leads and set appointments, logging everything in Podio. EST hours.">Real estate caller</button>
-        </div>
-      </div>
-
-      <div class="option-grid cols-3" style="align-items:start;">
+<section style="padding-top: 1rem; padding-bottom: 4rem;">
+  <div class="match-form-wrap">
+    <div class="match-form-card">
+      <form id="matchForm">
         <div class="form-group">
-          <label class="form-label" for="clientTz">Your working hours</label>
-          <select id="clientTz" class="form-control">
-            <option value="any">Detect from description</option>
-            <option value="us-east">US Eastern (EST)</option>
-            <option value="us-west">US Pacific (PST)</option>
-            <option value="uk">UK business hours</option>
-            <option value="au">AU business hours</option>
-            <option value="ph">PH / Asia daytime</option>
-          </select>
+          <label class="form-label" for="roleDesc">What do you need help with? <span class="form-required">*</span></label>
+          <textarea id="roleDesc" name="roleDesc" required
+            placeholder="e.g. I run a Shopify store and need someone to handle customer emails in Gorgias, update product listings and track inventory. We're in New York so I need coverage during EST business hours."></textarea>
+          <div class="match-examples">
+            <span class="examples-label">Try:</span>
+            <button type="button" class="example-btn" data-example="Executive assistant to manage my inbox, calendar and travel. Must know HubSpot CRM. I'm in New York (EST).">Executive assistant</button>
+            <button type="button" class="example-btn" data-example="Bookkeeper for QuickBooks Online — monthly reconciliation, invoicing and payroll in Gusto. Sydney-based business.">Bookkeeper (AU)</button>
+            <button type="button" class="example-btn" data-example="Social media manager for Instagram and TikTok: content calendar, Canva graphics, captions and monthly analytics.">Social media</button>
+            <button type="button" class="example-btn" data-example="Customer support for our SaaS: live chat and email tickets in Zendesk, US Pacific hours.">Customer support (PST)</button>
+            <button type="button" class="example-btn" data-example="Real estate cold caller to generate leads and set appointments, logging everything in Podio. EST hours.">Real estate caller</button>
+          </div>
         </div>
+
+        <div class="match-grid-3">
+          <div class="form-group">
+            <label class="form-label" for="clientTz">Your working hours</label>
+            <select id="clientTz" name="clientTz">
+              <option value="any">Detect from description</option>
+              <option value="us-east">US Eastern (EST)</option>
+              <option value="us-west">US Pacific (PST)</option>
+              <option value="uk">UK business hours</option>
+              <option value="au">AU business hours</option>
+              <option value="ph">PH / Asia daytime</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="budget">Max budget / hr</label>
+            <div class="input-icon-wrap"><i class="fas fa-dollar-sign"></i><input id="budget" name="budget" type="number" min="3" max="50" placeholder="e.g. 10" /></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hours">Hours per week</label>
+            <select id="hours" name="hours">
+              <option>Full-time (40 hrs)</option>
+              <option>Part-time (20 hrs)</option>
+              <option>Project / ad hoc</option>
+            </select>
+          </div>
+        </div>
+
         <div class="form-group">
-          <label class="form-label" for="budget">Max budget</label>
-          <div class="input-icon-wrap"><i class="fas fa-dollar-sign"></i><input id="budget" type="number" min="3" max="50" class="form-control" placeholder="per hour, e.g. 10" /></div>
+          <label class="form-label">Must-haves</label>
+          <div class="must-haves">
+            <label><input type="checkbox" id="mustBrownout" name="mustBrownout" /><span><strong>Brownout-ready</strong><small>Backup power &amp; internet verified</small></span></label>
+            <label><input type="checkbox" id="mustTrial" name="mustTrial" /><span><strong>Offers a paid trial</strong><small>1–3 day trial before you commit</small></span></label>
+            <label><input type="checkbox" id="mustEnglish" name="mustEnglish" /><span><strong>English 90+</strong><small>Verified English test score</small></span></label>
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="hours">Hours per week</label>
-          <select id="hours" class="form-control">
-            <option>Full-time (40 hrs)</option>
-            <option>Part-time (20 hrs)</option>
-            <option>Project / ad hoc</option>
-          </select>
-        </div>
-      </div>
 
-      <div class="form-group">
-        <label class="form-label">Must-haves</label>
-        <div class="option-grid cols-3">
-          <label class="option-tile"><input type="checkbox" id="mustBrownout" /><span><strong>⚡ Brownout-ready</strong><small>Backup power &amp; internet verified</small></span></label>
-          <label class="option-tile"><input type="checkbox" id="mustTrial" /><span><strong>Offers a paid trial</strong><small>1–3 day trial before you commit</small></span></label>
-          <label class="option-tile"><input type="checkbox" id="mustEnglish" /><span><strong>English 90+</strong><small>Verified English test score</small></span></label>
-        </div>
-      </div>
+        <button type="submit" class="btn btn-primary btn-lg match-submit">Find my matches</button>
+      </form>
+    </div>
 
-      <button type="submit" class="btn btn-primary btn-lg" style="width:100%;"><i class="fas fa-magic"></i> Find My Matches</button>
-    </form>
-  </div>
-
-  <!-- RESULTS -->
-  <div class="container" style="max-width:880px; margin-top:2.5rem;">
+    <!-- RESULTS -->
     <div class="match-loading" id="matchLoading">
       <i class="fas fa-circle-notch fa-spin"></i>
       <p id="loadingText">Reading your role description…</p>
@@ -133,34 +480,107 @@
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="section" style="background:#fff;">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-magic"></i> How matching works</span>
-      <h2 class="section-title">Every match comes with a reason</h2>
-      <p class="section-sub">No black box. Each VA is scored on the five things clients tell us matter most.</p>
+<section class="band-white">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">How the match works</span>
+      <h2>Three steps. No black box.</h2>
     </div>
-    <div class="grid-4">
-      <div class="value-card on-scroll">
-        <div class="value-icon" style="background:rgba(79,70,229,0.1);color:var(--primary)"><i class="fas fa-puzzle-piece"></i></div>
-        <h3>Skills &amp; tools (45%)</h3>
-        <p>We read your description for skills and software, like "Gorgias" or "reconciliation", and compare them with each VA's verified skills.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.1s">
-        <div class="value-icon" style="background:rgba(49,46,129,0.1);color:#312E81"><i class="fas fa-moon"></i></div>
-        <h3>Shift fit (20%)</h3>
-        <p>Most Filipino VAs work night or graveyard shifts. We only rank VAs high if they already work your hours.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.2s">
-        <div class="value-icon" style="background:rgba(16,185,129,0.1);color:var(--success)"><i class="fas fa-wallet"></i></div>
-        <h3>Budget (15%)</h3>
-        <p>VAs within your rate rank first. Slightly-above-budget experts still appear, clearly labeled.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.3s">
-        <div class="value-icon" style="background:rgba(245,158,11,0.1);color:var(--accent)"><i class="fas fa-bolt"></i></div>
-        <h3>Track record &amp; reliability (20%)</h3>
-        <p>Ratings, response time, Brownout-ready setup, and Academy certificates, so new VAs with proven skills still get a fair shot.</p>
-      </div>
+    <p>Every match comes with a reason. You see what matched, what didn't, and why — so you can tune the shortlist in one more sentence.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step">
+      <span class="n">01</span>
+      <h3>You describe the role</h3>
+      <p>Write it like you'd brief a new hire. Tools, tasks, time zone, budget. Plain language works — we read it, not a form.</p>
+    </div>
+    <div class="step">
+      <span class="n">02</span>
+      <h3>We score every verified VA</h3>
+      <p>Skills, shift fit, budget, and reliability signals. Only VAs we've verified by email, setup, and track record are in the pool.</p>
+    </div>
+    <div class="step">
+      <span class="n">03</span>
+      <h3>You get a shortlist with reasons</h3>
+      <p>Three to five candidates with a match score, matched skills, missing skills, and a direct link to view the profile or message.</p>
+    </div>
+  </div>
+
+  <div class="weights">
+    <div class="weight">
+      <b>45%</b>
+      <span>Skills &amp; tools</span>
+      <p>We parse your description for tools and tasks ("Gorgias", "reconciliation"), then compare against verified skills.</p>
+    </div>
+    <div class="weight">
+      <b>20%</b>
+      <span>Shift fit</span>
+      <p>Most Filipino VAs work night or graveyard shifts. We only rank VAs high when they already work your hours.</p>
+    </div>
+    <div class="weight">
+      <b>15%</b>
+      <span>Budget</span>
+      <p>VAs inside your rate rank first. Slightly-above-budget experts still appear, clearly labeled.</p>
+    </div>
+    <div class="weight">
+      <b>20%</b>
+      <span>Track record</span>
+      <p>Ratings, response time, backup power, Academy certificates. New VAs with proven skills still get a fair shot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HONESTY -->
+<section>
+  <div class="honesty-grid">
+    <div>
+      <span class="eyebrow">What this isn't</span>
+      <h2>We don't hide what the match does.</h2>
+      <p style="color: var(--muted); margin: 0;">Plenty of "AI matching" pages wave a magic wand. Ours is a scoring engine over verified profiles — straight-forward, inspectable, and sometimes wrong.</p>
+    </div>
+    <ol class="honesty-list">
+      <li>
+        <span class="n">01</span>
+        <div>
+          <h4>It's not magic</h4>
+          <p>It's keyword extraction plus a weighted score. It helps you skip the pile, not replace the interview. The interview still matters.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">02</span>
+        <div>
+          <h4>It only ranks verified VAs</h4>
+          <p>No scraped profiles, no fake accounts. Every candidate has a verified email, a reviewed profile, and a real listed rate.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">03</span>
+        <div>
+          <h4>It will miss sometimes</h4>
+          <p>If the brief is vague or the vocabulary is uncommon, the matches soften. Add tools or tasks and search again — the shortlist sharpens fast.</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">04</span>
+        <div>
+          <h4>Your data stays with us</h4>
+          <p>The description you type is used to score matches and stored against your account if you're signed in. We don't sell briefs. Ever.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Describe the role. See the fit.</h2>
+      <p class="cta-sub">Free to use. No sign-up to search. Create an account only when you're ready to message.</p>
+    </div>
+    <div class="cta-ctas">
+      <a href="#matchForm" class="btn btn-white btn-lg">Try the matcher</a>
+      <a href="post-job" class="btn btn-outline-white btn-lg">Post a job instead</a>
     </div>
   </div>
 </section>
@@ -169,20 +589,51 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index" class="navbar-logo"><div class="logo-icon"><i class="fas fa-briefcase"></i></div>Jobseekers<span class="dot">.ph</span></a>
-      <p class="footer-desc">Philippines' leading platform connecting world-class virtual assistants with global businesses.</p>
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
       <div class="footer-social">
-        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
-    <div class="footer-col"><h4>For Clients</h4><ul class="footer-links"><li><a href="find-vas">Find VAs</a></li><li><a href="post-job">Post a Job</a></li><li><a href="ai-match">AI Match</a></li><li><a href="work-tools">Work Tools</a></li><li><a href="dashboard-client">Client Dashboard</a></li><li><a href="pricing">Pricing</a></li></ul></div>
-    <div class="footer-col"><h4>For VAs</h4><ul class="footer-links"><li><a href="browse-jobs">Browse Jobs</a></li><li><a href="auth">Create Profile</a></li><li><a href="academy">VA Academy</a></li><li><a href="community">Community</a></li><li><a href="compliance">Contracts &amp; Taxes</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about">About</a></li><li><a href="contact">Contact</a></li></ul></div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Jobseekers.ph · Made with ❤️ in the Philippines</p>
-    <div class="footer-bottom-links"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
   </div>
 </footer>
 
@@ -238,9 +689,8 @@
       ? ` matched against VAs who could work <strong>${SHIFTS[shift].label}</strong>${detected ? ' (detected from your description)' : ''}`
       : '';
     summaryEl.innerHTML = `
-      <div class="alert alert-info" style="margin-bottom:1.5rem;">
-        <i class="fas fa-magic" style="margin-top:0.2rem;"></i>
-        <div>Found <strong>${totalCandidates.toLocaleString()}</strong> VAs matching your keywords${shiftLine}. Showing top ${matches.length}. Not quite right? Add tools or tasks to your description and search again.</div>
+      <div class="match-summary-note">
+        Found <strong>${totalCandidates.toLocaleString()}</strong> VAs matching your keywords${shiftLine}. Showing top ${matches.length}. Not quite right? Add tools or tasks to your description and search again.
       </div>`;
 
     resultsEl.innerHTML = matches.map((m, i) => {
@@ -251,39 +701,37 @@
       const missingList = (m.missing || []).map(titleCase).join(', ');
       const reasons = [];
       if (matchedList) reasons.push({ ok: true, text: `Matches <strong>${esc(matchedList)}</strong> — ${m.matched.length} of ${keywords.length} skills you asked for` });
-      if (v.certs && v.certs.length) reasons.push({ ok: true, text: `Training-center certified · ${esc(v.certs.slice(0, 3).join(', '))}` });
+      if (v.certs && v.certs.length) reasons.push({ ok: true, text: `Academy certified · ${esc(v.certs.slice(0, 3).join(', '))}` });
       if (v.featured) reasons.push({ ok: true, text: `Featured graduate` });
       if ((v.services || []).length >= 3) reasons.push({ ok: true, text: `Lists ${v.services.length} active services` });
       reasons.push({ ok: true, text: `Based in <strong>${esc(loc)}</strong> · Email verified` });
       if (missingList) reasons.push({ ok: false, text: `Not listed: ${esc(missingList)}` });
 
       return `
-        <div class="match-result" style="animation-delay:${i * 0.08}s">
-          <div class="match-rank">${i + 1}</div>
+        <div class="match-result">
+          <div class="match-rank">${String(i + 1).padStart(2, '0')}</div>
           <div>
             <div class="match-who">
-              <div style="width:60px;height:60px;border-radius:50%;background:hsl(${hue},62%,52%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.125rem;border:3px solid var(--border);">${esc(initials(v.name))}</div>
+              <div class="match-avatar" style="background:hsl(${hue},40%,38%);">${esc(initials(v.name))}</div>
               <div>
                 <h3>${esc(v.name)}</h3>
                 <p>${esc(v.title)} · ${esc(loc)}</p>
               </div>
             </div>
             <div class="va-badges">
-              ${v.featured ? '<span class="feat-badge cert"><i class="fas fa-crown"></i> Featured</span>' : ''}
-              ${v.certs && v.certs.length ? '<span class="feat-badge cert"><i class="fas fa-certificate"></i> Training-center certified</span>' : ''}
-              <span class="verified"><i class="fas fa-check-circle"></i> Email verified</span>
+              ${v.featured ? '<span class="feat-badge">Featured</span>' : ''}
+              ${v.certs && v.certs.length ? '<span class="feat-badge">Academy certified</span>' : ''}
+              <span class="verified">Email verified</span>
             </div>
             <ul class="match-reasons">
-              ${reasons.map(r => `<li class="${r.ok ? '' : 'miss'}"><i class="fas ${r.ok ? 'fa-check' : 'fa-exclamation'}"></i><span>${r.text}</span></li>`).join('')}
+              ${reasons.map(r => `<li class="${r.ok ? '' : 'miss'}"><i class="fas ${r.ok ? 'fa-check' : 'fa-minus'}"></i><span>${r.text}</span></li>`).join('')}
             </ul>
           </div>
           <div class="match-score">
             <div class="match-score-ring" style="--pct:${m.score}"><span>${m.score}%</span></div>
             <small>match</small>
-            <div style="display:flex; flex-direction:column; gap:0.375rem;">
-              <a href="/${encodeURIComponent(v.slug)}" class="btn btn-primary btn-sm">View Profile</a>
-              <a href="messages?as=client&to=${encodeURIComponent(v.slug)}" class="btn btn-outline-primary btn-sm"><i class="fas fa-paper-plane"></i> Message</a>
-            </div>
+            <a href="/${encodeURIComponent(v.slug)}" class="btn btn-primary btn-sm">View profile</a>
+            <a href="messages?as=client&to=${encodeURIComponent(v.slug)}" class="btn btn-outline-primary btn-sm">Message</a>
           </div>
         </div>`;
     }).join('');
@@ -309,7 +757,7 @@
     if (!keywords.length) {
       setTimeout(() => {
         loadingEl.classList.remove('show');
-        summaryEl.innerHTML = '<div class="alert alert-warn"><i class="fas fa-info-circle"></i> We couldn\'t spot specific skills in your description. Mention tasks or tools (e.g. "QuickBooks", "Instagram", "cold calling") for sharper matches.</div>';
+        summaryEl.innerHTML = '<div class="match-summary-note warn">We couldn\'t spot specific skills in your description. Mention tasks or tools (e.g. "QuickBooks", "Instagram", "cold calling") for sharper matches.</div>';
       }, 400);
       return;
     }
@@ -324,15 +772,14 @@
       data = await res.json();
     } catch (err) {
       loadingEl.classList.remove('show');
-      summaryEl.innerHTML = '<div class="alert alert-warn"><i class="fas fa-exclamation-triangle"></i> Couldn\'t reach the matching service. Try again.</div>';
+      summaryEl.innerHTML = '<div class="match-summary-note warn">Couldn\'t reach the matching service. Try again.</div>';
       return;
     }
 
-    // Short artificial delay so the loading step UI doesn't flash past
     setTimeout(() => {
       loadingEl.classList.remove('show');
       if (!data.ok || !data.matches || !data.matches.length) {
-        summaryEl.innerHTML = `<div class="alert alert-warn"><i class="fas fa-info-circle"></i> ${esc(data.error || 'No VAs matched those keywords yet. Try different terms.')}</div>`;
+        summaryEl.innerHTML = `<div class="match-summary-note warn">${esc(data.error || 'No VAs matched those keywords yet. Try different terms.')}</div>`;
         return;
       }
       renderResults(data.matches, keywords, shift, !!detected, data.totalCandidates || data.matches.length);

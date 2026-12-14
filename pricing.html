@@ -1,14 +1,465 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pricing — Jobseekers.ph</title>
+  <meta name="description" content="Free to post, free to apply. Pay only on completed work, with a platform fee that drops as you grow. Full plans for clients and VAs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    /* ---------- Pricing hero ---------- */
+    .pricing-hero {
+      padding: 6rem 2rem 3rem;
+      background: var(--paper);
+    }
+    .pricing-hero .wrap { text-align: left; }
+    .pricing-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .pricing-hero .crumb a { color: var(--muted); }
+    .pricing-hero .crumb a:hover { color: var(--ink); }
+    .pricing-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 22ch;
+    }
+    .pricing-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .pricing-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 54ch;
+      margin: 0;
+    }
+
+    /* ---------- Audience switch ---------- */
+    .price-tabs-wrap {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .price-tabs {
+      display: inline-flex;
+      background: var(--paper-2);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .price-tab {
+      background: transparent;
+      border: 0;
+      padding: 0.55rem 1.3rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .price-tab.active { background: var(--ink); color: var(--paper); }
+
+    /* ---------- Pricing cards ---------- */
+    .price-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) { .price-grid { grid-template-columns: 1fr; } }
+
+    .plan {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+    }
+    .plan.highlight {
+      background: #0f1210;
+      border-color: #0f1210;
+      color: var(--paper);
+    }
+    .plan.highlight .plan-name,
+    .plan.highlight .plan-price b,
+    .plan.highlight .plan-features li { color: #fff; }
+    .plan.highlight .plan-desc,
+    .plan.highlight .plan-period,
+    .plan.highlight .plan-foot { color: #a9ada4; }
+    .plan.highlight .plan-features li::before { background: var(--gold); }
+    .plan.highlight .eyebrow { color: #a0a79e; }
+
+    .plan .plan-tag {
+      position: absolute;
+      top: -10px;
+      left: 1.5rem;
+      background: var(--paper);
+      padding: 0 0.6rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .plan.highlight .plan-tag {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .plan .eyebrow { display: block; }
+    .plan .plan-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0.25rem 0 0.25rem;
+    }
+    .plan .plan-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin: 0 0 0.5rem;
+    }
+    .plan .plan-price {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 1.25rem 0;
+      margin: 0.5rem 0;
+    }
+    .plan.highlight .plan-price {
+      border-color: rgba(255,255,255,0.14);
+    }
+    .plan .plan-price b {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 2.6rem;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .plan .plan-price b sup {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-right: 0.15rem;
+      vertical-align: super;
+      top: -0.6rem;
+    }
+    .plan .plan-period {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+    }
+    .plan-features li {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-2);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+    .plan-features li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+    }
+    .plan-features li.off { color: var(--muted); }
+    .plan-features li.off::before { background: transparent; border: 1px solid var(--line-strong); }
+    .plan.highlight .plan-features li.off { color: #6d726a; }
+    .plan.highlight .plan-features li.off::before { background: transparent; border-color: rgba(255,255,255,0.25); }
+
+    .plan .plan-cta { margin-top: 0.75rem; }
+    .plan .plan-foot {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: left;
+      margin: 0.25rem 0 0;
+    }
+
+    /* ---------- Comparison table ---------- */
+    .compare-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .compare th, .compare td {
+      padding: 1.1rem 1.25rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    .compare th {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      background: var(--paper);
+    }
+    .compare th.col-head {
+      font-family: 'Fraunces', serif;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      font-size: 1rem;
+      color: var(--ink);
+      text-align: center;
+    }
+    .compare th.col-head.feat { color: #fff; background: #0f1210; }
+    .compare td { color: var(--ink-2); vertical-align: middle; }
+    .compare td.val { text-align: center; }
+    .compare td.feat {
+      background: rgba(31, 111, 78, 0.05);
+      font-weight: 500;
+      color: var(--accent-ink);
+      text-align: center;
+    }
+    .compare tr:last-child td { border-bottom: none; }
+
+    /* ---------- Quote + guarantee ---------- */
+    .combo {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) { .combo { grid-template-columns: 1fr; } }
+    .quote-card, .guarantee-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem;
+    }
+    .quote-card blockquote {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.45;
+      color: var(--ink);
+      margin: 0 0 1.5rem;
+    }
+    .quote-card blockquote::before { content: "\201C"; color: var(--accent); margin-right: 0.1em; }
+    .quote-card .q-attr {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .quote-card .q-attr img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    .quote-card .q-attr strong {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+    .quote-card .q-attr span { color: var(--muted); font-size: 0.82rem; }
+
+    .guarantee-card .eyebrow { display: block; margin-bottom: 0.75rem; }
+    .guarantee-card h3 {
+      font-size: 1.5rem;
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+      max-width: 18ch;
+    }
+    .guarantee-card p { color: var(--muted); line-height: 1.7; margin: 0 0 1.25rem; }
+    .guarantee-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .guarantee-card ul li {
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      padding-left: 1.1rem;
+      position: relative;
+    }
+    .guarantee-card ul li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+    }
+
+    /* ---------- Included-everywhere grid ---------- */
+    .inc-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    @media (max-width: 900px) { .inc-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .inc-grid { grid-template-columns: 1fr; } }
+    .inc {
+      background: #fff;
+      padding: 1.75rem;
+      color: var(--ink);
+      display: block;
+    }
+    .inc:hover { background: var(--paper); }
+    .inc .n {
+      font-family: 'Fraunces', serif;
+      color: var(--accent);
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .inc h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin: 0 0 0.5rem;
+    }
+    .inc p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ---------- Replacement block ---------- */
+    .replace-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .replace-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .replace-grid .eyebrow { display: block; margin-bottom: 0.9rem; }
+    .replace-grid h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      margin: 0 0 1.25rem;
+      max-width: 20ch;
+    }
+    .replace-grid p { color: var(--ink-2); line-height: 1.75; margin: 0 0 1.25rem; }
+    .replace-steps {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .replace-steps .rs {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .replace-steps .rs:first-child { padding-top: 0; }
+    .replace-steps .rs:last-child { padding-bottom: 0; border-bottom: none; }
+    .replace-steps .rs .n {
+      font-family: 'Fraunces', serif;
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1;
+      padding-top: 0.15rem;
+      flex-shrink: 0;
+      width: 2rem;
+    }
+    .replace-steps .rs strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+    .replace-steps .rs span { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+
+    /* ---------- FAQ ---------- */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 1.4rem;
+      color: var(--muted);
+    }
+    .faq-item[open] summary::after { content: "–"; }
+    .faq-item p {
+      margin: 0 0 1.5rem;
+      color: var(--ink-2);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 68ch;
+    }
+  </style>
 </head>
 <body>
 
@@ -16,414 +467,433 @@
 <nav class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index" class="navbar-logo">
-      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="logo-icon"></div>
       Jobseekers<span class="dot">.ph</span>
     </a>
     <ul class="navbar-nav">
-      <li><a href="index">Home</a></li>
-      <li><a href="find-vas">Find VAs</a></li>
-      <li><a href="browse-jobs">Browse Jobs</a></li>
-      <li><a href="ai-match"><i class="fas fa-magic" style="color:var(--secondary);font-size:0.8em;"></i> AI Match</a></li>
-      <li><a href="how-it-works">How It Works</a></li>
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
       <li><a href="pricing" class="active">Pricing</a></li>
       <li class="nav-dropdown">
-        <button type="button">More <i class="fas fa-chevron-down"></i></button>
+        <button type="button">More</button>
         <div class="nav-dropdown-menu">
           <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
           <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
           <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
           <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
-          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; Brownout-ready badge</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
           <a href="about"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
       </li>
     </ul>
     <div class="navbar-actions">
-      <a href="auth" class="btn btn-outline-primary btn-sm">Login</a>
-      <a href="post-job" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Post a Job</a>
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
     </div>
-    <button class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index">Home</a><a href="find-vas">Find VAs</a><a href="browse-jobs">Browse Jobs</a>
-  <a href="how-it-works">How It Works</a><a href="pricing">Pricing</a><a href="about">About</a><a href="contact">Contact</a>
-  <div class="mobile-menu-label">Tools &amp; Resources</div>
-  <a href="ai-match">AI Match</a><a href="academy">VA Academy</a><a href="community">Community</a>
-  <a href="work-tools">Work Tools</a><a href="compliance">Contracts &amp; Taxes</a><a href="setup-check">Setup Check</a>
-  <div class="mobile-actions"><a href="auth" class="btn btn-outline-primary">Login</a><a href="post-job" class="btn btn-primary">Post a Job</a></div>
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
+  </div>
 </div>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-content">
-    <div class="breadcrumb"><a href="index">Home</a><i class="fas fa-chevron-right"></i><span>Pricing</span></div>
-    <h1>Simple, Transparent Pricing</h1>
-    <p>No hidden fees. No surprises. Choose the plan that works for your needs and scale as you grow.</p>
-    <!-- Toggle -->
-    <div style="display:inline-flex; align-items:center; gap:0.75rem; margin-top:2rem; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:var(--radius-full); padding:0.5rem 1.25rem;">
-      <span style="color:rgba(255,255,255,0.7); font-size:0.9rem; font-weight:500;">Monthly</span>
-      <div style="width:44px; height:24px; background:var(--primary); border-radius:var(--radius-full); position:relative; cursor:pointer;">
-        <div style="position:absolute; top:3px; right:3px; width:18px; height:18px; background:#fff; border-radius:50%;"></div>
-      </div>
-      <span style="color:#fff; font-size:0.9rem; font-weight:600;">Annual</span>
-      <span style="background:rgba(245,158,11,0.2); color:var(--accent); font-size:0.75rem; font-weight:700; padding:0.125rem 0.625rem; border-radius:var(--radius-full); border:1px solid rgba(245,158,11,0.3);">Save 30%</span>
-    </div>
+<!-- PAGE HEADER -->
+<section class="pricing-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; Pricing</div>
+    <h1>Honest pricing. <span class="accent">No surprises.</span></h1>
+    <p class="lead">Free to post. Free to apply. We take a small cut of completed work, and it drops as you grow. Pick a side below.</p>
   </div>
 </section>
 
 <!-- CLIENT PRICING -->
-<section class="section" style="background:#fff;">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-building"></i> For Clients</span>
-      <h2 class="section-title">Hire the best VA for your business</h2>
-      <p class="section-sub">All plans include access to our full VA directory, secure payments, and dedicated support.</p>
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">For clients</span>
+      <h2>Hire a VA at the pace your business needs.</h2>
+    </div>
+    <p>Every plan includes the full VA directory, escrow payments, AI Match, and the Replacement Guarantee. You scale the extras.</p>
+  </div>
+
+  <div class="price-grid on-scroll">
+    <!-- Starter -->
+    <div class="plan">
+      <span class="eyebrow">Starter</span>
+      <div class="plan-name">For your first hire</div>
+      <p class="plan-desc">Solopreneurs and small teams hiring their first VA.</p>
+      <div class="plan-price">
+        <b><sup>$</sup>0</b>
+        <span class="plan-period">per month · always free</span>
+      </div>
+      <ul class="plan-features">
+        <li>Up to 3 active job posts</li>
+        <li>Full VA directory access</li>
+        <li>Message up to 5 VAs</li>
+        <li>10% platform service fee</li>
+        <li>Work Tools: timer, EOD reports, invoices</li>
+        <li class="off">Featured job listing</li>
+        <li class="off">Priority candidate matching</li>
+        <li class="off">Dedicated account manager</li>
+      </ul>
+      <div class="plan-cta"><a href="auth" class="btn btn-outline-primary" style="width:100%; justify-content:center;">Get started free</a></div>
     </div>
 
-    <div class="grid-3">
-      <!-- Starter -->
-      <div class="pricing-card on-scroll">
-        <div class="pricing-icon" style="background:rgba(100,116,139,0.1); color:#64748B;"><i class="fas fa-seedling"></i></div>
-        <div class="pricing-name">Starter</div>
-        <div class="pricing-desc">Perfect for small businesses and solopreneurs hiring their first VA.</div>
-        <div class="pricing-price">
-          <div class="pricing-amount"><sup>$</sup>0</div>
-          <div class="pricing-period">/ month · Always free</div>
-        </div>
-        <ul class="pricing-features">
-          <li><i class="fas fa-check check"></i> Post up to 3 active jobs</li>
-          <li><i class="fas fa-check check"></i> Browse full VA directory</li>
-          <li><i class="fas fa-check check"></i> Message up to 5 VAs</li>
-          <li><i class="fas fa-check check"></i> 10% platform service fee</li>
-          <li><i class="fas fa-check check"></i> Work Tools: time tracker, EOD reports, invoices</li>
-          <li class="disabled"><i class="fas fa-times cross"></i> <span class="dim">Featured job listing</span></li>
-          <li class="disabled"><i class="fas fa-times cross"></i> <span class="dim">Priority candidate matching</span></li>
-          <li class="disabled"><i class="fas fa-times cross"></i> <span class="dim">Dedicated account manager</span></li>
-        </ul>
-        <a href="auth" class="btn btn-outline-primary" style="width:100%;">Get Started Free</a>
+    <!-- Professional (highlighted) -->
+    <div class="plan highlight">
+      <div class="plan-tag">Most popular</div>
+      <span class="eyebrow">Professional</span>
+      <div class="plan-name">For growing teams</div>
+      <p class="plan-desc">Hire faster, feature roles, and cut the service fee.</p>
+      <div class="plan-price">
+        <b><sup>₱</sup>2,899</b>
+        <span class="plan-period">per month · approx. $49 USD</span>
       </div>
+      <ul class="plan-features">
+        <li>Unlimited active job posts</li>
+        <li>Full VA directory access</li>
+        <li>Unlimited messaging</li>
+        <li>7% platform service fee</li>
+        <li>Advanced time tracking &amp; reports</li>
+        <li>3 featured job listings / month</li>
+        <li>Priority candidate matching</li>
+        <li class="off">Dedicated account manager</li>
+      </ul>
+      <div class="plan-cta"><a href="upgrade?plan=client_pro" class="btn btn-white" style="width:100%; justify-content:center;">Upgrade to Professional</a></div>
+      <p class="plan-foot">Monthly · cancel anytime</p>
+    </div>
 
-      <!-- Professional -->
-      <div class="pricing-card featured on-scroll" style="transition-delay:0.15s;">
-        <div class="pricing-popular">Most Popular</div>
-        <div class="pricing-icon" style="background:rgba(79,70,229,0.1); color:var(--primary);"><i class="fas fa-briefcase"></i></div>
-        <div class="pricing-name">Professional</div>
-        <div class="pricing-desc">For growing businesses that want to hire faster and smarter.</div>
-        <div class="pricing-price">
-          <div class="pricing-amount"><sup>₱</sup>2,899</div>
-          <div class="pricing-period">/ month · ≈ $49 USD</div>
-        </div>
-        <ul class="pricing-features">
-          <li><i class="fas fa-check check"></i> Unlimited active job posts</li>
-          <li><i class="fas fa-check check"></i> Browse full VA directory</li>
-          <li><i class="fas fa-check check"></i> Unlimited messaging</li>
-          <li><i class="fas fa-check check"></i> <strong>7% platform service fee</strong></li>
-          <li><i class="fas fa-check check"></i> Advanced time tracking & reports</li>
-          <li><i class="fas fa-check check"></i> 3 featured job listings/month</li>
-          <li><i class="fas fa-check check"></i> Priority candidate matching</li>
-          <li class="disabled"><i class="fas fa-times cross"></i> <span class="dim">Dedicated account manager</span></li>
-        </ul>
-        <a href="upgrade?plan=client_pro" class="btn btn-primary" style="width:100%;">Upgrade to Professional</a>
-        <p style="text-align:center; font-size:0.75rem; color:var(--text-light); margin-top:0.75rem;">Monthly · cancel anytime</p>
+    <!-- Enterprise -->
+    <div class="plan">
+      <span class="eyebrow">Enterprise</span>
+      <div class="plan-name">For high-volume hiring</div>
+      <p class="plan-desc">Agencies and larger teams running continuous hiring.</p>
+      <div class="plan-price">
+        <b><sup>$</sup>149</b>
+        <span class="plan-period">per month · custom PHP pricing</span>
       </div>
-
-      <!-- Enterprise -->
-      <div class="pricing-card on-scroll" style="transition-delay:0.3s;">
-        <div class="pricing-icon" style="background:rgba(245,158,11,0.1); color:var(--accent);"><i class="fas fa-building"></i></div>
-        <div class="pricing-name">Enterprise</div>
-        <div class="pricing-desc">For agencies and large companies with high-volume hiring needs.</div>
-        <div class="pricing-price">
-          <div class="pricing-amount"><sup>$</sup>149</div>
-          <div class="pricing-period">/ month · custom PHP pricing</div>
-        </div>
-        <ul class="pricing-features">
-          <li><i class="fas fa-check check"></i> Unlimited everything</li>
-          <li><i class="fas fa-check check"></i> Browse full VA directory</li>
-          <li><i class="fas fa-check check"></i> Unlimited messaging</li>
-          <li><i class="fas fa-check check"></i> <strong>5% platform service fee</strong></li>
-          <li><i class="fas fa-check check"></i> Full analytics dashboard</li>
-          <li><i class="fas fa-check check"></i> Unlimited featured listings</li>
-          <li><i class="fas fa-check check"></i> AI Match with unlimited shortlists &amp; team seats</li>
-          <li><i class="fas fa-check check"></i> Dedicated account manager</li>
-        </ul>
-        <a href="contact" class="btn btn-accent" style="width:100%;"><i class="fas fa-phone"></i> Talk to Sales</a>
-      </div>
+      <ul class="plan-features">
+        <li>Unlimited everything</li>
+        <li>Full VA directory access</li>
+        <li>Unlimited messaging</li>
+        <li>5% platform service fee</li>
+        <li>Full analytics dashboard</li>
+        <li>Unlimited featured listings</li>
+        <li>AI Match with team seats</li>
+        <li>Dedicated account manager</li>
+      </ul>
+      <div class="plan-cta"><a href="contact" class="btn btn-accent" style="width:100%; justify-content:center;">Talk to sales</a></div>
     </div>
   </div>
 </section>
 
 <!-- VA PRICING -->
-<section class="section" style="background:var(--bg);">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-user-tie"></i> For Virtual Assistants</span>
-      <h2 class="section-title">Plans designed for your career growth</h2>
-      <p class="section-sub">Start free and upgrade as your income and ambition grow.</p>
+<section class="band-white">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">For virtual assistants</span>
+      <h2>Keep more of what you earn.</h2>
+    </div>
+    <p>Start free. Upgrade to Pro once the extra visibility pays for itself — typically within one new retainer.</p>
+  </div>
+
+  <div class="price-grid on-scroll">
+    <!-- Basic -->
+    <div class="plan">
+      <span class="eyebrow">Basic</span>
+      <div class="plan-name">Land your first client</div>
+      <p class="plan-desc">Everything you need to build a profile and start applying.</p>
+      <div class="plan-price">
+        <b><sup>$</sup>0</b>
+        <span class="plan-period">per month · forever free</span>
+      </div>
+      <ul class="plan-features">
+        <li>Full VA profile</li>
+        <li>Apply to up to 5 jobs / month</li>
+        <li>Appear in search results</li>
+        <li>10% platform fee on earnings</li>
+        <li>Basic profile analytics</li>
+        <li>Free VA Academy certificates</li>
+        <li class="off">Featured profile listing</li>
+        <li class="off">Priority search placement</li>
+      </ul>
+      <div class="plan-cta"><a href="auth" class="btn btn-outline-primary" style="width:100%; justify-content:center;">Create a free profile</a></div>
     </div>
 
-    <div class="grid-3">
-      <!-- Free -->
-      <div class="pricing-card on-scroll">
-        <div class="pricing-icon" style="background:rgba(100,116,139,0.1); color:#64748B;"><i class="fas fa-star"></i></div>
-        <div class="pricing-name">Basic</div>
-        <div class="pricing-desc">Everything you need to get started and land your first client.</div>
-        <div class="pricing-price">
-          <div class="pricing-amount"><sup>$</sup>0</div>
-          <div class="pricing-period">/ month · Forever free</div>
-        </div>
-        <ul class="pricing-features">
-          <li><i class="fas fa-check check"></i> Complete VA profile</li>
-          <li><i class="fas fa-check check"></i> Apply to up to 5 jobs/month</li>
-          <li><i class="fas fa-check check"></i> Appear in search results</li>
-          <li><i class="fas fa-check check"></i> 10% platform fee on earnings</li>
-          <li><i class="fas fa-check check"></i> Basic profile analytics</li>
-          <li class="disabled"><i class="fas fa-times cross"></i> <span class="dim">Featured profile listing</span></li>
-          <li class="disabled"><i class="fas fa-times cross"></i> <span class="dim">Priority search placement</span></li>
-          <li><i class="fas fa-check check"></i> Free VA Academy certificates</li>
-        </ul>
-        <a href="auth" class="btn btn-outline-primary" style="width:100%;">Create Free Profile</a>
+    <!-- Pro (highlighted) -->
+    <div class="plan highlight">
+      <div class="plan-tag">Best for growth</div>
+      <span class="eyebrow">Pro</span>
+      <div class="plan-name">Stand out and earn more</div>
+      <p class="plan-desc">Apply without limits, feature your profile, and halve the service fee.</p>
+      <div class="plan-price">
+        <b><sup>₱</sup>599</b>
+        <span class="plan-period">per month · approx. $9.99 USD</span>
       </div>
+      <ul class="plan-features">
+        <li>Everything in Basic</li>
+        <li>Unlimited job applications</li>
+        <li>5% platform fee (vs 10%)</li>
+        <li>Featured profile badge</li>
+        <li>Priority search placement</li>
+        <li>Advanced profile analytics</li>
+        <li>Skill badges &amp; certifications</li>
+        <li class="off">Dedicated success coach</li>
+      </ul>
+      <div class="plan-cta"><a href="upgrade?plan=va_pro" class="btn btn-white" style="width:100%; justify-content:center;">Upgrade to Pro</a></div>
+      <p class="plan-foot">Monthly · cancel anytime</p>
+    </div>
 
-      <!-- Pro -->
-      <div class="pricing-card featured on-scroll" style="transition-delay:0.15s;">
-        <div class="pricing-popular">Best for Growth</div>
-        <div class="pricing-icon" style="background:rgba(79,70,229,0.1); color:var(--primary);"><i class="fas fa-rocket"></i></div>
-        <div class="pricing-name">Pro</div>
-        <div class="pricing-desc">Stand out, apply more, and earn more with reduced fees.</div>
-        <div class="pricing-price">
-          <div class="pricing-amount"><sup>₱</sup>599</div>
-          <div class="pricing-period">/ month · ≈ $9.99 USD</div>
-        </div>
-        <ul class="pricing-features">
-          <li><i class="fas fa-check check"></i> Everything in Basic</li>
-          <li><i class="fas fa-check check"></i> Unlimited job applications</li>
-          <li><i class="fas fa-check check"></i> <strong>5% platform fee</strong> (vs 10%)</li>
-          <li><i class="fas fa-check check"></i> Featured profile badge</li>
-          <li><i class="fas fa-check check"></i> Priority search placement</li>
-          <li><i class="fas fa-check check"></i> Advanced profile analytics</li>
-          <li><i class="fas fa-check check"></i> Skill badges & certifications</li>
-          <li class="disabled"><i class="fas fa-times cross"></i> <span class="dim">Dedicated success coach</span></li>
-        </ul>
-        <a href="upgrade?plan=va_pro" class="btn btn-primary" style="width:100%;">Upgrade to Pro</a>
-        <p style="text-align:center; font-size:0.75rem; color:var(--text-light); margin-top:0.75rem;">Monthly · cancel anytime</p>
+    <!-- Premium -->
+    <div class="plan">
+      <span class="eyebrow">Premium</span>
+      <div class="plan-name">For established VAs</div>
+      <p class="plan-desc">Top placement, the lowest fee, and a success coach in your corner.</p>
+      <div class="plan-price">
+        <b><sup>₱</sup>1,399</b>
+        <span class="plan-period">per month · approx. $24.99 USD</span>
       </div>
-
-      <!-- Premium -->
-      <div class="pricing-card on-scroll" style="transition-delay:0.3s;">
-        <div class="pricing-icon" style="background:rgba(245,158,11,0.1); color:var(--accent);"><i class="fas fa-crown"></i></div>
-        <div class="pricing-name">Premium</div>
-        <div class="pricing-desc">For established VAs who want to maximize their earning potential.</div>
-        <div class="pricing-price">
-          <div class="pricing-amount"><sup>₱</sup>1,399</div>
-          <div class="pricing-period">/ month · ≈ $24.99 USD</div>
-        </div>
-        <ul class="pricing-features">
-          <li><i class="fas fa-check check"></i> Everything in Pro</li>
-          <li><i class="fas fa-check check"></i> Unlimited job applications</li>
-          <li><i class="fas fa-check check"></i> <strong>3% platform fee only</strong></li>
-          <li><i class="fas fa-check check"></i> Top search placement</li>
-          <li><i class="fas fa-check check"></i> Premium gold badge</li>
-          <li><i class="fas fa-check check"></i> Full analytics suite</li>
-          <li><i class="fas fa-check check"></i> All skill certifications</li>
-          <li><i class="fas fa-check check"></i> Dedicated success coach</li>
-        </ul>
-        <a href="upgrade?plan=va_premium" class="btn btn-accent" style="width:100%;"><i class="fas fa-crown"></i> Go Premium</a>
-      </div>
+      <ul class="plan-features">
+        <li>Everything in Pro</li>
+        <li>Unlimited job applications</li>
+        <li>3% platform fee only</li>
+        <li>Top search placement</li>
+        <li>Premium gold badge</li>
+        <li>Full analytics suite</li>
+        <li>All skill certifications</li>
+        <li>Dedicated success coach</li>
+      </ul>
+      <div class="plan-cta"><a href="upgrade?plan=va_premium" class="btn btn-accent" style="width:100%; justify-content:center;">Go Premium</a></div>
     </div>
   </div>
 </section>
 
-<!-- COMPARISON TABLE -->
-<section class="section" style="background:#fff; padding-top:3rem;">
-  <div class="container" style="max-width:900px;">
-    <div class="section-header">
-      <h2 class="section-title" style="font-size:1.875rem;">Full Feature Comparison</h2>
+<!-- FULL COMPARISON -->
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Side by side</span>
+      <h2>Full VA plan comparison.</h2>
     </div>
-
-    <div style="overflow-x:auto;">
-      <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
-        <thead>
-          <tr style="border-bottom:2px solid var(--border);">
-            <th style="text-align:left; padding:1rem 0.75rem; color:var(--dark);">Feature</th>
-            <th style="text-align:center; padding:1rem 0.75rem; color:var(--dark);">Basic</th>
-            <th style="text-align:center; padding:1rem 0.75rem; color:var(--primary); background:rgba(79,70,229,0.04); border-radius:0.5rem 0.5rem 0 0;">Pro</th>
-            <th style="text-align:center; padding:1rem 0.75rem; color:var(--dark);">Premium</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:0.875rem 0.75rem; color:var(--text);">Monthly job applications</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; color:var(--text-light);">5</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; background:rgba(79,70,229,0.04); font-weight:600; color:var(--primary);">Unlimited</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; font-weight:600; color:var(--dark);">Unlimited</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:0.875rem 0.75rem; color:var(--text);">Platform fee on earnings</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; color:var(--text-light);">10%</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; background:rgba(79,70,229,0.04); font-weight:600; color:var(--success);">5%</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; font-weight:600; color:var(--success);">3%</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:0.875rem 0.75rem; color:var(--text);">Search placement</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; color:var(--text-light);">Standard</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; background:rgba(79,70,229,0.04); font-weight:600; color:var(--primary);">Priority</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; font-weight:600; color:var(--dark);">Top Placement</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:0.875rem 0.75rem; color:var(--text);">Profile badge</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; color:var(--text-light);">None</td>
-            <td style="text-align:center; padding:0.875rem 0.75rem; background:rgba(79,70,229,0.04);"><span class="badge badge-featured">Pro</span></td>
-            <td style="text-align:center; padding:0.875rem 0.75rem;"><span class="badge" style="background:rgba(245,158,11,0.15);color:var(--accent);">Premium</span></td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:0.875rem 0.75rem; color:var(--text);">Skill certifications</td>
-            <td style="text-align:center; padding:0.875rem; color:var(--danger);"><i class="fas fa-times"></i></td>
-            <td style="text-align:center; padding:0.875rem; background:rgba(79,70,229,0.04); color:var(--success);"><i class="fas fa-check"></i></td>
-            <td style="text-align:center; padding:0.875rem; color:var(--success);"><i class="fas fa-check"></i></td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:0.875rem 0.75rem; color:var(--text);">Success coach</td>
-            <td style="text-align:center; padding:0.875rem; color:var(--danger);"><i class="fas fa-times"></i></td>
-            <td style="text-align:center; padding:0.875rem; background:rgba(79,70,229,0.04); color:var(--danger);"><i class="fas fa-times"></i></td>
-            <td style="text-align:center; padding:0.875rem; color:var(--success);"><i class="fas fa-check"></i></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <p>If you're a VA deciding between Basic, Pro, and Premium — here's every line that changes.</p>
+  </div>
+  <div class="compare-wrap">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="col-head">Basic</th>
+          <th class="col-head feat">Pro</th>
+          <th class="col-head">Premium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Monthly job applications</td>
+          <td class="val">5</td>
+          <td class="feat">Unlimited</td>
+          <td class="val">Unlimited</td>
+        </tr>
+        <tr>
+          <td>Platform fee on earnings</td>
+          <td class="val">10%</td>
+          <td class="feat">5%</td>
+          <td class="val">3%</td>
+        </tr>
+        <tr>
+          <td>Search placement</td>
+          <td class="val">Standard</td>
+          <td class="feat">Priority</td>
+          <td class="val">Top placement</td>
+        </tr>
+        <tr>
+          <td>Profile badge</td>
+          <td class="val">—</td>
+          <td class="feat">Pro</td>
+          <td class="val">Premium (gold)</td>
+        </tr>
+        <tr>
+          <td>Skill certifications</td>
+          <td class="val">—</td>
+          <td class="feat">Included</td>
+          <td class="val">All</td>
+        </tr>
+        <tr>
+          <td>Dedicated success coach</td>
+          <td class="val">—</td>
+          <td class="feat">—</td>
+          <td class="val">Included</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<!-- TESTIMONIAL + GUARANTEE -->
-<section class="section" style="background:var(--bg);">
-  <div class="container">
-    <div class="grid-2">
-      <!-- Testimonial -->
-      <div class="testimonial-card">
-        <div class="t-stars">★★★★★</div>
-        <div class="t-quote">"</div>
-        <p class="t-text">Upgrading to Pro was the best investment I made for my VA career. Within the first month, my profile views tripled and I landed 2 long-term clients. The reduced fees alone paid for the subscription 10x over.</p>
-        <div class="t-author">
-          <img src="https://i.pravatar.cc/150?img=47" alt="Maria Santos" />
-          <div class="t-author-info">
-            <h4>Maria Santos</h4>
-            <p>Executive VA · Pro Member since 2024</p>
-          </div>
+<!-- QUOTE + GUARANTEE -->
+<section class="band-white">
+  <div class="combo on-scroll">
+    <div class="quote-card">
+      <blockquote>Upgrading to Pro paid for itself inside a month. Profile views tripled and I signed two retainers from the priority placement.</blockquote>
+      <div class="q-attr">
+        <img src="https://i.pravatar.cc/150?img=47" alt="Maria Santos" />
+        <div>
+          <strong>Maria Santos</strong>
+          <span>Executive VA · Pro member since 2024</span>
         </div>
       </div>
-
-      <!-- Guarantee -->
-      <div style="background:#fff; border-radius:var(--radius-xl); padding:2.5rem; border:2px solid rgba(16,185,129,0.3); display:flex; flex-direction:column; align-items:center; text-align:center; justify-content:center;">
-        <div style="width:80px; height:80px; background:rgba(16,185,129,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.5rem; margin-bottom:1.5rem; color:var(--success);">🛡️</div>
-        <h3 style="font-size:1.5rem; font-weight:800; color:var(--dark); margin-bottom:0.75rem;">30-Day Money Back Guarantee</h3>
-        <p style="color:var(--text-light); line-height:1.75; margin-bottom:1.5rem;">Try any paid plan risk-free for 30 days. If you're not completely satisfied, we'll give you a full refund — no questions asked.</p>
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center; font-size:0.875rem; color:var(--text-light);">
-          <span><i class="fas fa-check-circle" style="color:var(--success);"></i> No contracts</span>
-          <span><i class="fas fa-check-circle" style="color:var(--success);"></i> Cancel anytime</span>
-          <span><i class="fas fa-check-circle" style="color:var(--success);"></i> Full refund</span>
-        </div>
-      </div>
+    </div>
+    <div class="guarantee-card">
+      <span class="eyebrow">30-day guarantee</span>
+      <h3>Risk-free on every paid plan.</h3>
+      <p>Try any paid plan for 30 days. If it doesn't earn its keep, we refund the subscription — no questions, no exit survey.</p>
+      <ul>
+        <li>No contracts, no annual lock-in</li>
+        <li>Cancel in one click</li>
+        <li>Full refund inside 30 days</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- INCLUDED ON EVERY PLAN -->
-<section class="section" style="background:#fff;">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-gift"></i> Free on every plan</span>
-      <h2 class="section-title">Things other platforms charge for (or don't have)</h2>
-      <p class="section-sub">Starter or Enterprise, Basic or Premium, every account gets these.</p>
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Included on every plan</span>
+      <h2>The things most platforms charge extra for.</h2>
     </div>
-    <div class="grid-3">
-      <a href="ai-match" class="value-card"><div class="value-icon" style="background:rgba(124,58,237,0.1);color:var(--secondary)"><i class="fas fa-magic"></i></div><h3>AI Match</h3><p>Describe the role, get your top 5 VAs with the reason each one fits.</p></a>
-      <a href="post-job#trial" class="value-card"><div class="value-icon" style="background:rgba(16,185,129,0.1);color:var(--success)"><i class="fas fa-flask"></i></div><h3>Paid trials</h3><p>1–3 day trials with a fixed scope, paid through escrow. Low risk for clients, paid time for VAs.</p></a>
-      <a href="#guarantee" class="value-card"><div class="value-icon" style="background:rgba(79,70,229,0.1);color:var(--primary)"><i class="fas fa-sync-alt"></i></div><h3>Replacement Guarantee</h3><p>If your VA quits in the first 30 days, you get a free replacement shortlist within 48 hours.</p></a>
-      <a href="work-tools" class="value-card"><div class="value-icon" style="background:rgba(245,158,11,0.1);color:var(--accent)"><i class="fas fa-stopwatch"></i></div><h3>Work Tools</h3><p>Time tracking with optional screenshots, EOD reports, and invoices. No Hubstaff needed.</p></a>
-      <a href="compliance" class="value-card"><div class="value-icon" style="background:rgba(236,72,153,0.1);color:#EC4899"><i class="fas fa-file-signature"></i></div><h3>Contracts &amp; BIR kit</h3><p>NDA and contractor agreement templates, plus a BIR-ready earnings summary for VAs.</p></a>
-      <a href="setup-check" class="value-card"><div class="value-icon" style="background:rgba(245,158,11,0.1);color:#B45309"><i class="fas fa-bolt"></i></div><h3>Brownout-ready checks</h3><p>Speed-tested internet and verified backup power, shown right on the VA's profile.</p></a>
-    </div>
+    <p>Whether you're on Starter or Enterprise, Basic or Premium — these ship with your account.</p>
+  </div>
+  <div class="inc-grid on-scroll">
+    <a href="ai-match" class="inc">
+      <span class="n">01</span>
+      <h3>AI Match</h3>
+      <p>Describe the role and get a top five with the reason each VA fits.</p>
+    </a>
+    <a href="post-job#trial" class="inc">
+      <span class="n">02</span>
+      <h3>Paid trials</h3>
+      <p>Fixed-scope 1–3 day trials on escrow. Low risk for clients, paid time for VAs.</p>
+    </a>
+    <a href="#guarantee" class="inc">
+      <span class="n">03</span>
+      <h3>Replacement Guarantee</h3>
+      <p>If your VA quits in the first 30 days, you get a free replacement shortlist in 48 hours.</p>
+    </a>
+    <a href="work-tools" class="inc">
+      <span class="n">04</span>
+      <h3>Work Tools</h3>
+      <p>Time tracking (with optional screenshots), EOD reports, and invoices. No Hubstaff tax.</p>
+    </a>
+    <a href="compliance" class="inc">
+      <span class="n">05</span>
+      <h3>Contracts &amp; BIR kit</h3>
+      <p>NDA and contractor agreement templates, plus a BIR-ready earnings summary for VAs.</p>
+    </a>
+    <a href="setup-check" class="inc">
+      <span class="n">06</span>
+      <h3>Brownout-ready checks</h3>
+      <p>Speed-tested internet and verified backup power, shown right on the VA's profile.</p>
+    </a>
   </div>
 </section>
 
 <!-- REPLACEMENT GUARANTEE -->
-<section class="section" id="guarantee" style="background:var(--bg);">
-  <div class="container" style="max-width:1000px;">
-    <div class="grid-2" style="align-items:center; gap:3rem;">
-      <div>
-        <span class="section-badge"><i class="fas fa-sync-alt"></i> Replacement Guarantee</span>
-        <h2 class="section-title" style="font-size:2rem;">Your VA quit? We'll find the next one, free.</h2>
-        <p style="color:var(--text-light); line-height:1.8; margin-bottom:1.5rem;">Hiring takes time. If your VA leaves within 30 days of starting, for any reason, we send you a hand-picked shortlist of replacements who match the same role, hours, and budget. You don't need a new post and you don't pay the hiring fee again.</p>
-        <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.9rem;">
-          <div><i class="fas fa-check-circle" style="color:var(--success);"></i> Covers resignations, no-shows, and VAs who disappear</div>
-          <div><i class="fas fa-check-circle" style="color:var(--success);"></i> Shortlist of 3–5 vetted VAs in 48 hours</div>
-          <div><i class="fas fa-check-circle" style="color:var(--success);"></i> Unused paid-trial or escrow funds go back to you</div>
-          <div><i class="fas fa-check-circle" style="color:var(--success);"></i> Available on every client plan, including Starter</div>
-        </div>
+<section class="band-white" id="guarantee">
+  <div class="replace-grid on-scroll">
+    <div>
+      <span class="eyebrow">Replacement Guarantee</span>
+      <h2>Your VA quit? We'll find the next one — free.</h2>
+      <p>Hiring takes time. If your VA leaves within 30 days of starting, for any reason, we send a hand-picked shortlist that matches the same role, hours, and budget. No new post, no second hiring fee.</p>
+      <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.6rem;">
+        <li style="padding-left:1.1rem; position:relative; font-size:0.92rem; color:var(--ink-2);"><span style="position:absolute; left:0; top:0.55rem; width:6px; height:6px; border-radius:50%; background:var(--accent);"></span>Covers resignations, no-shows, and VAs who disappear.</li>
+        <li style="padding-left:1.1rem; position:relative; font-size:0.92rem; color:var(--ink-2);"><span style="position:absolute; left:0; top:0.55rem; width:6px; height:6px; border-radius:50%; background:var(--accent);"></span>Shortlist of 3–5 vetted VAs within 48 hours.</li>
+        <li style="padding-left:1.1rem; position:relative; font-size:0.92rem; color:var(--ink-2);"><span style="position:absolute; left:0; top:0.55rem; width:6px; height:6px; border-radius:50%; background:var(--accent);"></span>Unused trial or escrow funds come back to you.</li>
+        <li style="padding-left:1.1rem; position:relative; font-size:0.92rem; color:var(--ink-2);"><span style="position:absolute; left:0; top:0.55rem; width:6px; height:6px; border-radius:50%; background:var(--accent);"></span>Available on every client plan, including Starter.</li>
+      </ul>
+    </div>
+    <div class="replace-steps">
+      <div class="rs">
+        <span class="n">01</span>
+        <div><strong>Tell us what happened.</strong><span>One click from your hire's contract page, within 30 days of the start date.</span></div>
       </div>
-      <div class="sidebar-card" style="padding:2rem;">
-        <h3 style="font-size:1rem; color:var(--dark); margin-bottom:1.25rem;">How it works</h3>
-        <div style="display:flex; flex-direction:column; gap:1.25rem;">
-          <div style="display:flex; gap:1rem;"><div class="step-circle" style="flex-shrink:0; background:var(--grad-primary); border-color:var(--primary); color:#fff;">1</div><div><strong style="color:var(--dark);">Tell us what happened</strong><p style="font-size:0.85rem; color:var(--text-light);">One click from your hire's contract page, within 30 days of the start date.</p></div></div>
-          <div style="display:flex; gap:1rem;"><div class="step-circle" style="flex-shrink:0; background:var(--grad-primary); border-color:var(--primary); color:#fff;">2</div><div><strong style="color:var(--dark);">We rebuild your shortlist</strong><p style="font-size:0.85rem; color:var(--text-light);">AI Match plus a human recruiter pick VAs for the same role, shift, and budget.</p></div></div>
-          <div style="display:flex; gap:1rem;"><div class="step-circle" style="flex-shrink:0; background:var(--grad-primary); border-color:var(--primary); color:#fff;">3</div><div><strong style="color:var(--dark);">Pick and start a trial</strong><p style="font-size:0.85rem; color:var(--text-light);">Interview, run a paid trial, and carry on. Same contract, no extra fees.</p></div></div>
-        </div>
+      <div class="rs">
+        <span class="n">02</span>
+        <div><strong>We rebuild your shortlist.</strong><span>AI Match plus a human recruiter pick VAs for the same role, shift, and budget.</span></div>
+      </div>
+      <div class="rs">
+        <span class="n">03</span>
+        <div><strong>Pick and run a trial.</strong><span>Interview, run a paid trial, and carry on — same contract, no new fee.</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="section" style="background:#fff; padding-top:3rem;">
-  <div class="container" style="max-width:700px;">
-    <div class="section-header">
-      <h2 class="section-title" style="font-size:1.875rem;">Pricing FAQ</h2>
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Pricing FAQ</span>
+      <h2>Clearing up the small print.</h2>
     </div>
-    <div style="display:flex; flex-direction:column; gap:0.875rem;">
-      <div style="background:var(--bg); border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';" style="width:100%; padding:1.125rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          Can I switch plans at any time? <i class="fas fa-plus" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.125rem; color:var(--text-light); font-size:0.875rem; line-height:1.75; border-top:1px solid var(--border);">Yes! You can upgrade or downgrade your plan at any time. When you upgrade, you're charged the prorated difference. When you downgrade, the new rate applies at the next billing cycle.</div>
-      </div>
-      <div style="background:var(--bg); border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';" style="width:100%; padding:1.125rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          What payment methods do you accept? <i class="fas fa-plus" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.125rem; color:var(--text-light); font-size:0.875rem; line-height:1.75; border-top:1px solid var(--border);">We accept credit and debit cards, GCash, PayMaya, and GrabPay — all through PayMongo, the Philippines' leading payment platform. You'll be redirected to PayMongo's secure checkout to complete your payment, and we email you a renewal link each month before your plan expires. Enterprise plans can also be invoiced.</div>
-      </div>
-      <div style="background:var(--bg); border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';" style="width:100%; padding:1.125rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          Is the 10% fee charged on top of the VA's rate? <i class="fas fa-plus" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.125rem; color:var(--text-light); font-size:0.875rem; line-height:1.75; border-top:1px solid var(--border);">The platform fee is deducted from the VA's earnings, not added to what you pay. So if a VA charges $10/hr and you pay $10/hr, the VA receives $9/hr (on the Basic plan). This keeps costs transparent for clients.</div>
-      </div>
-      <div style="background:var(--bg); border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';" style="width:100%; padding:1.125rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          How does a paid trial work? <i class="fas fa-plus" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.125rem; color:var(--text-light); font-size:0.875rem; line-height:1.75; border-top:1px solid var(--border);">You set a fixed scope for 1–3 days and the trial cost is held in escrow. When the VA finishes, you approve and they get paid. Then you decide whether to continue. If it's not a fit, you part ways with no notice period.</div>
-      </div>
-      <div style="background:var(--bg); border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden;">
-        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block';" style="width:100%; padding:1.125rem 1.5rem; display:flex; justify-content:space-between; align-items:center; background:none; border:none; cursor:pointer; font-size:0.9rem; font-weight:600; color:var(--dark); font-family:'Poppins',sans-serif; text-align:left;">
-          What does the Replacement Guarantee cover? <i class="fas fa-plus" style="color:var(--primary); font-size:0.875rem; flex-shrink:0;"></i>
-        </button>
-        <div style="display:none; padding:0 1.5rem 1.125rem; color:var(--text-light); font-size:0.875rem; line-height:1.75; border-top:1px solid var(--border);">If your VA resigns, stops responding, or doesn't show up within 30 days of the start date, we send a free shortlist of replacements within 48 hours. It doesn't cover ending the contract yourself for reasons unrelated to the VA (like a budget cut), but you can always post again for free.</div>
-      </div>
-    </div>
+    <p>If something's still unclear, write us — pricing shouldn't be a mystery.</p>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Can I switch plans any time?</summary>
+      <p>Yes. Upgrade and you're charged the prorated difference immediately. Downgrade and the new rate takes effect at the next billing cycle. No tiers to climb, no annual lock-in.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What payment methods do you accept?</summary>
+      <p>Credit and debit cards, GCash, PayMaya, and GrabPay — all through PayMongo's secure checkout. We email a renewal link each month before your plan expires. Enterprise can be invoiced.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is the 10% fee charged on top of the VA's rate?</summary>
+      <p>No. The platform fee is deducted from the VA's earnings, not added to the client's bill. If a VA charges $10/hr and you pay $10/hr, they receive $9/hr on Basic. Pricing stays transparent for both sides.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How does a paid trial work?</summary>
+      <p>You set a fixed 1–3 day scope and the trial cost is held in escrow. When the VA finishes, you approve and they're paid. Then you decide whether to continue — or walk away with no notice.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What does the Replacement Guarantee cover?</summary>
+      <p>Resignations, no-shows, and VAs who stop responding within the first 30 days. We don't cover ending the contract yourself for reasons unrelated to the VA (like a budget cut) — but you can always post again for free.</p>
+    </details>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-section">
-  <div class="hero-grid" style="position:absolute;inset:0;opacity:0.5;"></div>
-  <div class="cta-content" style="position:relative; z-index:1;">
-    <h2 class="cta-title">Start free, scale when ready</h2>
-    <p class="cta-sub">Join thousands of VAs and businesses on Jobseekers.ph. No credit card needed to get started.</p>
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Start free. Scale when it's working.</h2>
+      <p class="cta-sub">Thousands of VAs and businesses already run on Jobseekers.ph. No credit card needed to begin.</p>
+    </div>
     <div class="cta-ctas">
-      <a href="auth" class="btn btn-white btn-lg"><i class="fas fa-user-plus"></i> Create Free Account</a>
-      <a href="contact" class="btn btn-outline-white btn-lg"><i class="fas fa-headset"></i> Talk to Us</a>
+      <a href="auth" class="btn btn-white btn-lg">Create a free account</a>
+      <a href="contact" class="btn btn-outline-white btn-lg">Talk to us</a>
     </div>
   </div>
 </section>
@@ -432,17 +902,51 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index" class="navbar-logo"><div class="logo-icon"><i class="fas fa-briefcase"></i></div>Jobseekers<span class="dot">.ph</span></a>
-      <p class="footer-desc">Philippines' leading platform connecting world-class virtual assistants with global businesses.</p>
-      <div class="footer-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div>
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
     </div>
-    <div class="footer-col"><h4>For Clients</h4><ul class="footer-links"><li><a href="find-vas">Find VAs</a></li><li><a href="post-job">Post a Job</a></li><li><a href="ai-match">AI Match</a></li><li><a href="work-tools">Work Tools</a></li><li><a href="dashboard-client">Client Dashboard</a></li><li><a href="pricing">Pricing</a></li></ul></div>
-    <div class="footer-col"><h4>For VAs</h4><ul class="footer-links"><li><a href="browse-jobs">Browse Jobs</a></li><li><a href="auth">Create Profile</a></li><li><a href="academy">VA Academy</a></li><li><a href="community">Community</a></li><li><a href="compliance">Contracts &amp; Taxes</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about">About</a></li><li><a href="contact">Contact</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Jobseekers.ph · Made with ❤️ in the Philippines</p>
-    <div class="footer-bottom-links"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
   </div>
 </footer>
 
