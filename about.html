@@ -1,14 +1,286 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us — Jobseekers.ph</title>
+  <title>About — Jobseekers.ph</title>
+  <meta name="description" content="Built by Filipinos for Filipino virtual assistants. Our mission, our team, and why we exist." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    /* ---------- About page layout ---------- */
+    .about-hero {
+      padding: 6rem 2rem 3rem;
+      background: var(--paper);
+    }
+    .about-hero .wrap { text-align: left; }
+    .about-hero .crumb {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .about-hero .crumb a { color: var(--muted); }
+    .about-hero .crumb a:hover { color: var(--ink); }
+    .about-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 22ch;
+    }
+    .about-hero h1 .accent { font-style: italic; font-weight: 400; color: var(--ink); }
+    .about-hero p.lead {
+      color: var(--ink-2);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 54ch;
+      margin: 0;
+    }
+
+    /* Story: 2-col editorial */
+    .story-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .story-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .story-grid .eyebrow { display: block; margin-bottom: 1rem; }
+    .story-grid h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      line-height: 1.1;
+      max-width: 18ch;
+      margin: 0 0 1.5rem;
+    }
+    .story-grid p {
+      color: var(--ink-2);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin: 0 0 1.25rem;
+    }
+    .story-grid p:last-child { margin-bottom: 0; }
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+    }
+    .story-card::before {
+      content: "Philippines first";
+      position: absolute;
+      top: -10px;
+      left: 1.5rem;
+      background: var(--paper);
+      padding: 0 0.6rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .story-card blockquote {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      margin: 0 0 1.5rem;
+      color: var(--ink);
+    }
+    .story-card blockquote::before { content: "\201C"; color: var(--accent); margin-right: 0.1em; }
+    .story-card .quote-attr {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .story-card .quote-attr strong { color: var(--ink); font-weight: 600; }
+    .story-tiles {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .story-tile {
+      padding: 1rem 1.25rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .story-tile b {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .story-tile span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    /* Numbers strip */
+    .nums {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 720px) { .nums { grid-template-columns: repeat(2, 1fr); } }
+    .num {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--line);
+      text-align: left;
+    }
+    .num:last-child { border-right: none; }
+    @media (max-width: 720px) {
+      .num:nth-child(2n) { border-right: none; }
+      .num:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    .num b {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .num span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Values grid */
+    .values-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    @media (max-width: 900px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .values-grid { grid-template-columns: 1fr; } }
+    .value {
+      background: #fff;
+      padding: 2rem 1.75rem;
+    }
+    .value .n {
+      font-family: 'Fraunces', serif;
+      color: var(--accent);
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+    .value h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin: 0 0 0.6rem;
+    }
+    .value p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Team grid */
+    .team-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem 1.5rem;
+    }
+    @media (max-width: 900px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+    .teammate { text-align: left; }
+    .teammate .portrait {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: var(--radius);
+      object-fit: cover;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      margin-bottom: 1rem;
+      transition: transform 0.25s ease;
+    }
+    .teammate:hover .portrait { transform: translateY(-2px); }
+    .teammate .tm-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+    .teammate .tm-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .teammate .tm-bio {
+      font-size: 0.85rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-top: 0.6rem;
+    }
+    .team-foot {
+      max-width: 1200px;
+      margin: 3rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .team-foot p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* Press lockup */
+    .press {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem 3rem;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+    }
+    .press span {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 1.25rem;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+  </style>
 </head>
 <body>
 
@@ -16,322 +288,233 @@
 <nav class="navbar" id="navbar">
   <div class="navbar-inner">
     <a href="index" class="navbar-logo">
-      <div class="logo-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="logo-icon"></div>
       Jobseekers<span class="dot">.ph</span>
     </a>
     <ul class="navbar-nav">
-      <li><a href="index">Home</a></li>
-      <li><a href="find-vas">Find VAs</a></li>
-      <li><a href="browse-jobs">Browse Jobs</a></li>
-      <li><a href="ai-match"><i class="fas fa-magic" style="color:var(--secondary);font-size:0.8em;"></i> AI Match</a></li>
-      <li><a href="how-it-works">How It Works</a></li>
+      <li><a href="find-vas">Find talent</a></li>
+      <li><a href="browse-jobs">Jobs</a></li>
+      <li><a href="ai-match">AI&nbsp;Match</a></li>
+      <li><a href="how-it-works">How it works</a></li>
       <li><a href="pricing">Pricing</a></li>
       <li class="nav-dropdown">
-        <button type="button">More <i class="fas fa-chevron-down"></i></button>
+        <button type="button">More</button>
         <div class="nav-dropdown-menu">
           <a href="academy"><i class="fas fa-graduation-cap"></i><span><strong>VA Academy</strong><small>Free courses &amp; certificates</small></span></a>
           <a href="community"><i class="fas fa-users"></i><span><strong>Community</strong><small>Forum, salary benchmarks, stories</small></span></a>
           <a href="work-tools"><i class="fas fa-stopwatch"></i><span><strong>Work Tools</strong><small>Time tracker, EOD reports, invoices</small></span></a>
           <a href="compliance"><i class="fas fa-file-signature"></i><span><strong>Contracts &amp; Taxes</strong><small>NDA, contracts, BIR summary</small></span></a>
-          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; Brownout-ready badge</small></span></a>
+          <a href="setup-check"><i class="fas fa-bolt"></i><span><strong>Setup Check</strong><small>Speed test &amp; backup-power badge</small></span></a>
           <a href="about" class="active"><i class="fas fa-info-circle"></i><span><strong>About</strong><small>Our mission &amp; team</small></span></a>
         </div>
       </li>
     </ul>
     <div class="navbar-actions">
-      <a href="auth" class="btn btn-outline-primary btn-sm">Login</a>
-      <a href="post-job" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Post a Job</a>
+      <a href="auth" class="btn btn-outline-primary btn-sm">Sign in</a>
+      <a href="post-job" class="btn btn-primary btn-sm">Post a job</a>
     </div>
-    <button class="navbar-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index">Home</a><a href="find-vas">Find VAs</a><a href="browse-jobs">Browse Jobs</a>
-  <a href="how-it-works">How It Works</a><a href="pricing">Pricing</a><a href="about">About</a><a href="contact">Contact</a>
-  <div class="mobile-menu-label">Tools &amp; Resources</div>
-  <a href="ai-match">AI Match</a><a href="academy">VA Academy</a><a href="community">Community</a>
-  <a href="work-tools">Work Tools</a><a href="compliance">Contracts &amp; Taxes</a><a href="setup-check">Setup Check</a>
-  <div class="mobile-actions"><a href="auth" class="btn btn-outline-primary">Login</a><a href="post-job" class="btn btn-primary">Post a Job</a></div>
+  <a href="find-vas">Find talent</a>
+  <a href="browse-jobs">Jobs</a>
+  <a href="how-it-works">How it works</a>
+  <a href="pricing">Pricing</a>
+  <a href="about">About</a>
+  <a href="contact">Contact</a>
+  <div class="mobile-menu-label">Resources</div>
+  <a href="ai-match">AI Match</a>
+  <a href="academy">VA Academy</a>
+  <a href="community">Community</a>
+  <a href="work-tools">Work Tools</a>
+  <a href="compliance">Contracts &amp; Taxes</a>
+  <a href="setup-check">Setup Check</a>
+  <div class="mobile-actions">
+    <a href="auth" class="btn btn-outline-primary">Sign in</a>
+    <a href="post-job" class="btn btn-primary">Post a job</a>
+  </div>
 </div>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-  <div class="page-hero-grid"></div>
-  <div class="page-hero-content">
-    <div class="breadcrumb"><a href="index">Home</a><i class="fas fa-chevron-right"></i><span>About Us</span></div>
-    <h1>Built for Filipino Talent,<br />Designed for Global Success</h1>
-    <p>We believe every Filipino VA deserves access to world-class opportunities — and every business deserves world-class support.</p>
+<!-- PAGE HEADER -->
+<section class="about-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index">Jobseekers.ph</a> &nbsp;/&nbsp; About</div>
+    <h1>Built by Filipinos, for the <span class="accent">people</span> doing the work.</h1>
+    <p class="lead">We're a team of operators who've been on both sides of the hire — and we built Jobseekers.ph to be the platform we wished existed when we started.</p>
   </div>
 </section>
 
-<!-- MISSION / VISION -->
-<section class="section" style="background:#fff;">
-  <div class="container">
-    <div class="grid-2" style="align-items:center; gap:4rem;">
-      <div class="on-scroll">
-        <span class="section-badge"><i class="fas fa-heart"></i> Our Story</span>
-        <h2 class="section-title" style="text-align:left;">We started with a simple belief</h2>
-        <p style="color:var(--text-light); line-height:1.85; margin-bottom:1.5rem; font-size:1rem;">
-          In 2020, our founder — a Filipino entrepreneur who had experienced both the frustration of finding quality remote talent and the difficulty of breaking into the global market — decided something had to change.
-        </p>
-        <p style="color:var(--text-light); line-height:1.85; margin-bottom:1.5rem; font-size:1rem;">
-          Filipino virtual assistants are among the most skilled, dedicated, and English-proficient remote workers in the world. Yet there was no platform built specifically for them — one that understood the Philippine context, celebrated Filipino talent, and connected them directly with the clients who needed them most.
-        </p>
-        <p style="color:var(--text-light); line-height:1.85; font-size:1rem;">
-          Jobseekers.ph was born from that vision. Today, we're proud to be the Philippines' #1 VA marketplace, having helped over 12,000 virtual assistants find meaningful, well-paying remote work — and helped thousands of global businesses find the incredible support they needed to grow.
-        </p>
-      </div>
-      <div class="on-scroll" style="background:var(--grad-hero); border-radius:var(--radius-2xl); padding:3rem; position:relative; overflow:hidden;">
-        <div class="hero-grid" style="position:absolute;inset:0;opacity:0.5;"></div>
-        <div style="position:relative; z-index:1;">
-          <div style="font-size:4rem; line-height:1; margin-bottom:1rem;">🇵🇭</div>
-          <h3 style="font-size:1.75rem; font-weight:800; color:#fff; margin-bottom:1rem;">Philippines-First Platform</h3>
-          <p style="color:rgba(255,255,255,0.7); line-height:1.8; margin-bottom:2rem; font-size:0.9375rem;">We're built by Filipinos, for Filipinos — with deep understanding of local culture, work ethic, and the unique strengths that make Filipino VAs exceptional.</p>
-          <div class="form-row-2">
-            <div style="background:rgba(255,255,255,0.1); border-radius:var(--radius-lg); padding:1.25rem; text-align:center; border:1px solid rgba(255,255,255,0.15);">
-              <div style="font-size:2rem; font-weight:900; color:#fff; font-family:'Poppins',sans-serif;">2020</div>
-              <div style="font-size:0.75rem; color:rgba(255,255,255,0.6);">Founded</div>
-            </div>
-            <div style="background:rgba(255,255,255,0.1); border-radius:var(--radius-lg); padding:1.25rem; text-align:center; border:1px solid rgba(255,255,255,0.15);">
-              <div style="font-size:2rem; font-weight:900; color:#fff; font-family:'Poppins',sans-serif;">PH</div>
-              <div style="font-size:0.75rem; color:rgba(255,255,255,0.6);">Proudly Local</div>
-            </div>
-          </div>
-        </div>
-      </div>
+<!-- STORY -->
+<section>
+  <div class="story-grid on-scroll">
+    <div>
+      <span class="eyebrow">Our story</span>
+      <h2>We started with a simple belief.</h2>
+      <p>In 2020, our founder — a Filipino operator who'd spent years both hiring remote talent and trying to break into the global market — got tired of watching world-class VAs get buried under race-to-the-bottom gig sites.</p>
+      <p>Filipino virtual assistants are among the most skilled, dedicated, and English-proficient remote workers anywhere. What was missing wasn't talent; it was a platform that understood the Philippine context, respected the work, and connected people directly with the clients who needed them.</p>
+      <p>Today we're the country's most-used VA marketplace, having matched more than 12,000 virtual assistants with clients across 40+ countries — and we're only getting started.</p>
     </div>
+    <aside class="story-card">
+      <blockquote>Hire the person, not the hourly rate. Then pay them what the work is worth.</blockquote>
+      <div class="quote-attr"><strong>Carlos Ramos</strong><br />Co-founder &amp; CEO</div>
+      <div class="story-tiles">
+        <div class="story-tile"><b>2020</b><span>Founded</span></div>
+        <div class="story-tile"><b>100% PH</b><span>Team</span></div>
+      </div>
+    </aside>
   </div>
 </section>
 
-<!-- STATS -->
-<section class="stats-band">
-  <div class="container">
-    <div class="stats-band-grid">
-      <div class="on-scroll" style="text-align:center">
-        <div class="stat-num counter" data-target="12000" data-suffix="+">12,000+</div>
-        <div class="stat-label">Virtual Assistants</div>
-      </div>
-      <div class="on-scroll" style="text-align:center; transition-delay:0.1s">
-        <div class="stat-num counter" data-target="5400" data-suffix="+">5,400+</div>
-        <div class="stat-label">Happy Clients</div>
-      </div>
-      <div class="on-scroll" style="text-align:center; transition-delay:0.2s">
-        <div class="stat-num counter" data-target="48000" data-suffix="+">48,000+</div>
-        <div class="stat-label">Jobs Completed</div>
-      </div>
-      <div class="on-scroll" style="text-align:center; transition-delay:0.3s">
-        <div class="stat-num counter" data-target="40" data-suffix="+">40+</div>
-        <div class="stat-label">Countries Served</div>
-      </div>
-    </div>
+<!-- NUMBERS -->
+<section class="band-white" style="padding-top:3rem; padding-bottom:3rem;">
+  <div class="nums">
+    <div class="num"><b>12,000+</b><span>Verified virtual assistants</span></div>
+    <div class="num"><b>5,400+</b><span>Clients hiring regularly</span></div>
+    <div class="num"><b>48,000+</b><span>Jobs completed</span></div>
+    <div class="num"><b>40+</b><span>Countries served</span></div>
   </div>
 </section>
 
 <!-- VALUES -->
-<section class="section" style="background:var(--bg);">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-gem"></i> Our Values</span>
-      <h2 class="section-title">What we stand for</h2>
-      <p class="section-sub">Every decision we make is guided by these core principles.</p>
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">What we stand for</span>
+      <h2>Six principles we don't bend on.</h2>
     </div>
-
-    <div class="grid-3">
-      <div class="value-card on-scroll">
-        <div class="value-icon" style="background:rgba(79,70,229,0.1); color:var(--primary)"><i class="fas fa-shield-alt"></i></div>
-        <h3>Trust & Transparency</h3>
-        <p>We believe in honest communication and clear expectations — from pricing to platform policies. No hidden fees, no surprises, no fine print games.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.1s">
-        <div class="value-icon" style="background:rgba(236,72,153,0.1); color:#EC4899"><i class="fas fa-heart"></i></div>
-        <h3>People First</h3>
-        <p>Behind every profile is a real person with real ambitions. We design every feature to genuinely improve the lives of VAs and the businesses they support.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.2s">
-        <div class="value-icon" style="background:rgba(16,185,129,0.1); color:var(--success)"><i class="fas fa-star"></i></div>
-        <h3>Excellence Always</h3>
-        <p>We set a high bar for quality on both sides. Every VA is verified, every job posting is reviewed, and every transaction is secured.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.3s">
-        <div class="value-icon" style="background:rgba(245,158,11,0.1); color:var(--accent)"><i class="fas fa-rocket"></i></div>
-        <h3>Empowerment</h3>
-        <p>We empower Filipino VAs to build sustainable careers on their own terms — choosing their clients, setting their rates, and working when they want.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.4s">
-        <div class="value-icon" style="background:rgba(6,182,212,0.1); color:#06B6D4"><i class="fas fa-globe"></i></div>
-        <h3>Global Mindset</h3>
-        <p>We bridge the gap between Filipino talent and global opportunity. Geography should never be a barrier to great work or fair pay.</p>
-      </div>
-      <div class="value-card on-scroll" style="transition-delay:0.5s">
-        <div class="value-icon" style="background:rgba(124,58,237,0.1); color:var(--secondary)"><i class="fas fa-users"></i></div>
-        <h3>Community</h3>
-        <p>We're more than a marketplace. We're a community of remote workers supporting each other with resources, mentorship, and shared success.</p>
-      </div>
+    <p>These show up in how we price, who we verify, what we build next, and how we handle the hard conversations.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value">
+      <span class="n">01</span>
+      <h3>Trust &amp; transparency</h3>
+      <p>Honest pricing, clear policies, no hidden fees. The contract reads the same as the pitch.</p>
+    </div>
+    <div class="value">
+      <span class="n">02</span>
+      <h3>People first</h3>
+      <p>Behind every profile is a real person with real ambitions. Every feature is built with that in mind.</p>
+    </div>
+    <div class="value">
+      <span class="n">03</span>
+      <h3>Excellence always</h3>
+      <p>A high bar on both sides — every VA is verified, every job is reviewed, every transaction is secured.</p>
+    </div>
+    <div class="value">
+      <span class="n">04</span>
+      <h3>Empowerment</h3>
+      <p>Filipino VAs set their own rates, choose their clients, and build sustainable careers on their own terms.</p>
+    </div>
+    <div class="value">
+      <span class="n">05</span>
+      <h3>Global mindset</h3>
+      <p>Geography shouldn't decide pay. We bridge the gap between Filipino talent and global opportunity.</p>
+    </div>
+    <div class="value">
+      <span class="n">06</span>
+      <h3>Community</h3>
+      <p>We're more than a marketplace — a community of remote workers supporting each other with resources and mentorship.</p>
     </div>
   </div>
 </section>
 
 <!-- TEAM -->
-<section class="section" style="background:#fff;">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-users"></i> The Team</span>
-      <h2 class="section-title">Meet the people behind the platform</h2>
-      <p class="section-sub">A passionate team of Filipinos building the future of remote work.</p>
+<section class="band-white">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">The team</span>
+      <h2>The people behind the platform.</h2>
     </div>
-
-    <div class="grid-4">
-      <div class="team-card on-scroll">
-        <div class="team-img-wrap">
-          <img src="https://i.pravatar.cc/150?img=12" alt="Carlos Ramos" />
-          <div class="team-overlay">
-            <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="team-social-btn"><i class="fab fa-twitter"></i></a>
-          </div>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Carlos Ramos</div>
-          <div class="team-role">CEO & Co-Founder</div>
-          <div class="team-bio">Serial entrepreneur with 12 years in PH tech. Former freelancer turned platform builder.</div>
-        </div>
-      </div>
-
-      <div class="team-card on-scroll" style="transition-delay:0.1s">
-        <div class="team-img-wrap">
-          <img src="https://i.pravatar.cc/150?img=47" alt="Ana Reyes" />
-          <div class="team-overlay">
-            <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="team-social-btn"><i class="fab fa-twitter"></i></a>
-          </div>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Ana Reyes</div>
-          <div class="team-role">COO & Co-Founder</div>
-          <div class="team-bio">Operations expert who scaled two BPO companies before co-founding Jobseekers.ph.</div>
-        </div>
-      </div>
-
-      <div class="team-card on-scroll" style="transition-delay:0.2s">
-        <div class="team-img-wrap">
-          <img src="https://i.pravatar.cc/150?img=32" alt="Miguel Santos" />
-          <div class="team-overlay">
-            <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="team-social-btn"><i class="fab fa-github"></i></a>
-          </div>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Miguel Santos</div>
-          <div class="team-role">CTO</div>
-          <div class="team-bio">Full-stack engineer with background in building marketplace platforms at scale.</div>
-        </div>
-      </div>
-
-      <div class="team-card on-scroll" style="transition-delay:0.3s">
-        <div class="team-img-wrap">
-          <img src="https://i.pravatar.cc/150?img=5" alt="Jessa Lim" />
-          <div class="team-overlay">
-            <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="team-social-btn"><i class="fab fa-instagram"></i></a>
-          </div>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Jessa Lim</div>
-          <div class="team-role">Head of Marketing</div>
-          <div class="team-bio">Brand strategist who grew multiple Philippine startups to national recognition.</div>
-        </div>
-      </div>
-
-      <div class="team-card on-scroll" style="transition-delay:0.1s">
-        <div class="team-img-wrap">
-          <img src="https://i.pravatar.cc/150?img=25" alt="Grace Torres" />
-          <div class="team-overlay">
-            <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
-          </div>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Grace Torres</div>
-          <div class="team-role">Head of Trust & Safety</div>
-          <div class="team-bio">Former compliance officer ensuring all VAs and clients are verified and protected.</div>
-        </div>
-      </div>
-
-      <div class="team-card on-scroll" style="transition-delay:0.2s">
-        <div class="team-img-wrap">
-          <img src="https://i.pravatar.cc/150?img=16" alt="Leo Cruz" />
-          <div class="team-overlay">
-            <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" class="team-social-btn"><i class="fab fa-twitter"></i></a>
-          </div>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Leo Cruz</div>
-          <div class="team-role">Product Designer</div>
-          <div class="team-bio">UX/UI designer passionate about creating beautiful, intuitive products for Filipino users.</div>
-        </div>
-      </div>
-
-      <div class="team-card on-scroll" style="transition-delay:0.3s">
-        <div class="team-img-wrap">
-          <img src="https://i.pravatar.cc/150?img=9" alt="Diana Flores" />
-          <div class="team-overlay">
-            <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
-          </div>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Diana Flores</div>
-          <div class="team-role">Head of VA Success</div>
-          <div class="team-bio">Dedicated to helping VAs maximize their careers with coaching, resources, and community.</div>
-        </div>
-      </div>
-
-      <div class="team-card on-scroll" style="transition-delay:0.4s">
-        <div class="team-img-wrap">
-          <img src="https://i.pravatar.cc/150?img=41" alt="Ben Villanueva" />
-          <div class="team-overlay">
-            <a href="#" class="team-social-btn"><i class="fab fa-linkedin-in"></i></a>
-          </div>
-        </div>
-        <div class="team-info">
-          <div class="team-name">Ben Villanueva</div>
-          <div class="team-role">Client Success Manager</div>
-          <div class="team-bio">Ensures every client finds and retains the perfect VA for their specific needs.</div>
-        </div>
-      </div>
+    <p>A fully Filipino team of operators, engineers, and designers building the future of remote work from Manila and Cebu.</p>
+  </div>
+  <div class="team-grid">
+    <div class="teammate on-scroll">
+      <img class="portrait" src="https://i.pravatar.cc/320?img=12" alt="Carlos Ramos" />
+      <div class="tm-name">Carlos Ramos</div>
+      <div class="tm-role">CEO &amp; Co-founder</div>
+      <p class="tm-bio">Twelve years in PH tech. Former freelancer turned platform builder.</p>
     </div>
-
-    <div style="text-align:center; margin-top:2.5rem;">
-      <p style="color:var(--text-light); margin-bottom:1rem;">Want to join our team?</p>
-      <a href="#" class="btn btn-outline-primary"><i class="fas fa-briefcase"></i> View Open Positions</a>
+    <div class="teammate on-scroll">
+      <img class="portrait" src="https://i.pravatar.cc/320?img=47" alt="Ana Reyes" />
+      <div class="tm-name">Ana Reyes</div>
+      <div class="tm-role">COO &amp; Co-founder</div>
+      <p class="tm-bio">Scaled two BPOs before co-founding Jobseekers.ph.</p>
     </div>
+    <div class="teammate on-scroll">
+      <img class="portrait" src="https://i.pravatar.cc/320?img=32" alt="Miguel Santos" />
+      <div class="tm-name">Miguel Santos</div>
+      <div class="tm-role">CTO</div>
+      <p class="tm-bio">Full-stack engineer with a background in marketplace platforms at scale.</p>
+    </div>
+    <div class="teammate on-scroll">
+      <img class="portrait" src="https://i.pravatar.cc/320?img=5" alt="Jessa Lim" />
+      <div class="tm-name">Jessa Lim</div>
+      <div class="tm-role">Head of Marketing</div>
+      <p class="tm-bio">Brand strategist who grew multiple PH startups to national recognition.</p>
+    </div>
+    <div class="teammate on-scroll">
+      <img class="portrait" src="https://i.pravatar.cc/320?img=25" alt="Grace Torres" />
+      <div class="tm-name">Grace Torres</div>
+      <div class="tm-role">Head of Trust &amp; Safety</div>
+      <p class="tm-bio">Former compliance officer. Keeps VAs and clients verified and protected.</p>
+    </div>
+    <div class="teammate on-scroll">
+      <img class="portrait" src="https://i.pravatar.cc/320?img=16" alt="Leo Cruz" />
+      <div class="tm-name">Leo Cruz</div>
+      <div class="tm-role">Product Designer</div>
+      <p class="tm-bio">UX/UI designer building beautiful, intuitive tools for Filipino users.</p>
+    </div>
+    <div class="teammate on-scroll">
+      <img class="portrait" src="https://i.pravatar.cc/320?img=9" alt="Diana Flores" />
+      <div class="tm-name">Diana Flores</div>
+      <div class="tm-role">Head of VA Success</div>
+      <p class="tm-bio">Coaching, resources, and community to help VAs grow their careers.</p>
+    </div>
+    <div class="teammate on-scroll">
+      <img class="portrait" src="https://i.pravatar.cc/320?img=41" alt="Ben Villanueva" />
+      <div class="tm-name">Ben Villanueva</div>
+      <div class="tm-role">Client Success</div>
+      <p class="tm-bio">Makes sure every client finds and keeps the right VA for the job.</p>
+    </div>
+  </div>
+  <div class="team-foot">
+    <p>We're hiring across engineering, design, and client success.</p>
+    <a href="#" class="btn btn-outline-primary">View open roles</a>
   </div>
 </section>
 
-<!-- PRESS / AWARDS -->
-<section class="section" style="background:var(--bg); padding-bottom:4rem;">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-award"></i> Recognition</span>
-      <h2 class="section-title">In the News</h2>
+<!-- PRESS -->
+<section>
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">In the press</span>
+      <h2>Recognised where it counts.</h2>
     </div>
-    <div style="display:flex; justify-content:center; align-items:center; gap:3rem; flex-wrap:wrap; opacity:0.45; filter:grayscale(1);">
-      <span style="font-family:'Poppins',sans-serif; font-weight:800; font-size:1.5rem; color:var(--dark);">TechCrunch</span>
-      <span style="font-family:'Poppins',sans-serif; font-weight:800; font-size:1.5rem; color:var(--dark);">Forbes</span>
-      <span style="font-family:'Poppins',sans-serif; font-weight:800; font-size:1.5rem; color:var(--dark);">CNN Philippines</span>
-      <span style="font-family:'Poppins',sans-serif; font-weight:800; font-size:1.5rem; color:var(--dark);">Business Insider</span>
-      <span style="font-family:'Poppins',sans-serif; font-weight:800; font-size:1.5rem; color:var(--dark);">Rappler</span>
-    </div>
+  </div>
+  <div class="press">
+    <span>TechCrunch</span>
+    <span>Forbes</span>
+    <span>CNN Philippines</span>
+    <span>Business Insider</span>
+    <span>Rappler</span>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-section">
-  <div class="hero-grid" style="position:absolute;inset:0;opacity:0.5;"></div>
-  <div class="cta-content" style="position:relative; z-index:1;">
-    <h2 class="cta-title">Join the Jobseekers.ph community</h2>
-    <p class="cta-sub">Be part of the movement transforming remote work in the Philippines. Start for free today.</p>
+  <div class="cta-content">
+    <div>
+      <h2 class="cta-title">Come build with us.</h2>
+      <p class="cta-sub">Hiring Filipino talent? Looking for remote work worth doing? Start here, free.</p>
+    </div>
     <div class="cta-ctas">
-      <a href="auth" class="btn btn-white btn-lg"><i class="fas fa-user-plus"></i> Sign Up Free</a>
-      <a href="contact" class="btn btn-outline-white btn-lg"><i class="fas fa-envelope"></i> Get in Touch</a>
+      <a href="auth" class="btn btn-white btn-lg">Create an account</a>
+      <a href="contact" class="btn btn-outline-white btn-lg">Get in touch</a>
     </div>
   </div>
 </section>
@@ -340,17 +523,51 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index" class="navbar-logo"><div class="logo-icon"><i class="fas fa-briefcase"></i></div>Jobseekers<span class="dot">.ph</span></a>
-      <p class="footer-desc">Philippines' leading platform connecting world-class virtual assistants with global businesses.</p>
-      <div class="footer-social"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div>
+      <a href="index" class="navbar-logo">Jobseekers<span class="dot">.ph</span></a>
+      <p class="footer-desc">The Philippines' home for verified virtual assistants and the clients who hire them.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
     </div>
-    <div class="footer-col"><h4>For Clients</h4><ul class="footer-links"><li><a href="find-vas">Find VAs</a></li><li><a href="post-job">Post a Job</a></li><li><a href="ai-match">AI Match</a></li><li><a href="work-tools">Work Tools</a></li><li><a href="dashboard-client">Client Dashboard</a></li><li><a href="pricing">Pricing</a></li></ul></div>
-    <div class="footer-col"><h4>For VAs</h4><ul class="footer-links"><li><a href="browse-jobs">Browse Jobs</a></li><li><a href="auth">Create Profile</a></li><li><a href="academy">VA Academy</a></li><li><a href="community">Community</a></li><li><a href="compliance">Contracts &amp; Taxes</a></li></ul></div>
-    <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="about">About</a></li><li><a href="contact">Contact</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li></ul></div>
+    <div class="footer-col">
+      <h4>For clients</h4>
+      <ul class="footer-links">
+        <li><a href="find-vas">Find VAs</a></li>
+        <li><a href="post-job">Post a job</a></li>
+        <li><a href="ai-match">AI Match</a></li>
+        <li><a href="pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For VAs</h4>
+      <ul class="footer-links">
+        <li><a href="browse-jobs">Browse jobs</a></li>
+        <li><a href="auth">Create profile</a></li>
+        <li><a href="academy">VA Academy</a></li>
+        <li><a href="setup-check">Setup Check</a></li>
+        <li><a href="community">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="about">About</a></li>
+        <li><a href="contact">Contact</a></li>
+        <li><a href="privacy">Privacy</a></li>
+        <li><a href="terms">Terms</a></li>
+      </ul>
+    </div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Jobseekers.ph · Made with ❤️ in the Philippines</p>
-    <div class="footer-bottom-links"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+  <div class="footer-bottom" style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+    <p>© 2026 Jobseekers.ph · Made in the Philippines.</p>
+    <div class="footer-bottom-links" style="display:flex; gap:1.5rem;">
+      <a href="privacy">Privacy</a>
+      <a href="terms">Terms</a>
+      <a href="privacy#cookies">Cookies</a>
+    </div>
   </div>
 </footer>
 
