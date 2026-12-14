@@ -136,11 +136,17 @@
 </div>
 <script>
 (function(){
+  function toRoleHome(role) {
+    const target = role === 'va' ? 'dashboard-va' : 'dashboard-client';
+    const sub = role === 'va' ? 'talent' : 'client';
+    const onProd = location.hostname.endsWith('.jobseekers.ph') || location.hostname === 'jobseekers.ph';
+    return onProd ? (location.protocol + '//' + sub + '.jobseekers.ph/' + target) : target;
+  }
   fetch('/api/me').then(r => r.json()).then(d => {
-    if (!d.ok || !d.user) return;
-    // Admins land here only if an older auth.html pointed them at the wrong
-    // dashboard. Bounce them to the admin console immediately.
+    if (!d.ok || !d.user) { location.replace('auth?next=dashboard-va'); return; }
     if (d.user.role === 'admin') { location.replace('admin'); return; }
+    // Wrong-role gate: this page is VA-only. Clients get bounced to their own dashboard.
+    if (d.user.role !== 'va') { location.replace(toRoleHome(d.user.role)); return; }
 
     const fn = (d.user.firstName || '').trim();
     const ln = (d.user.lastName || '').trim();

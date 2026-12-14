@@ -37,11 +37,17 @@
 </div>
 <script>
 (function(){
+  function toRoleHome(role) {
+    const target = role === 'va' ? 'dashboard-va' : 'dashboard-client';
+    const sub = role === 'va' ? 'talent' : 'client';
+    const onProd = location.hostname.endsWith('.jobseekers.ph') || location.hostname === 'jobseekers.ph';
+    return onProd ? (location.protocol + '//' + sub + '.jobseekers.ph/' + target) : target;
+  }
   fetch('/api/me').then(r => r.json()).then(d => {
-    if (!d.ok || !d.user) return;
-    // Admins land here only if an older auth.html pointed them at the wrong
-    // dashboard. Bounce them to the admin console immediately.
+    if (!d.ok || !d.user) { location.replace('auth?next=dashboard-client'); return; }
     if (d.user.role === 'admin') { location.replace('admin'); return; }
+    // Wrong-role gate: this page is client-only. VAs get bounced to their own dashboard.
+    if (d.user.role !== 'client') { location.replace(toRoleHome(d.user.role)); return; }
     // Welcome header uses the user's real first name.
     const nameEl = document.getElementById('dashWelcomeName');
     if (nameEl) nameEl.textContent = (d.user.firstName || '').trim() || 'there';
